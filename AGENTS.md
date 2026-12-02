@@ -163,7 +163,10 @@ npm run build          # build de produção (gera local/dist)
 
 ## 9. Estado atual / handoff  ⟵ ATUALIZE AO FIM DE CADA SESSÃO
 
-_Última atualização: 2026-09-27_
+_Última atualização: 2026-12-02_
+
+- **Atlas VP (2026-12-02)** aparece na grade oculta após nove toques no dock e abre
+  `https://atlas-vp.engnata.eu/` em outra aba, ao lado do Solution Atlas.
 - **SITES VENDAS NO CATÁLOGO (branch `feat/app-sites-vendas`, 2026-09-27):** ícone e card
   "Sites Vendas" abrem o construtor de lojas em `https://sites.engnata.eu/` na mesma aba. É site
   standalone, só em pt-BR, com código no repo `SiteVendaTemplate`: aqui não há pasta, página
