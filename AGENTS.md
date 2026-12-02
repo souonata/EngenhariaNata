@@ -165,6 +165,8 @@ npm run build          # build de produção (gera local/dist)
 
 _Última atualização: 2026-12-02_
 
+- **Câmeras (2026-12-02)** aparece na grade oculta após nove toques no dock e
+  abre o visualizador privado do Engenharia Nata, protegido pelo próprio servidor.
 - **Atlas VP (2026-12-02)** aparece na grade oculta após nove toques no dock e abre
   `https://atlas-vp.engnata.eu/` em outra aba, ao lado do Solution Atlas.
 - **SITES VENDAS NO CATÁLOGO (branch `feat/app-sites-vendas`, 2026-09-27):** ícone e card
