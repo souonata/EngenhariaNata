@@ -163,8 +163,11 @@ npm run build          # build de produção (gera local/dist)
 
 ## 9. Estado atual / handoff  ⟵ ATUALIZE AO FIM DE CADA SESSÃO
 
-_Última atualização: 2026-12-02_
+_Última atualização: 2026-12-06_
 
+- **Diário Lichia Bonsai (2026-12-02):** registro em PT e IT da mudança da muda para Turate em
+  27/10/2026 e da instalação dentro de casa sob a lâmpada de cultivo. A galeria usa três WebP das
+  fotos de 02/12/2026. Os JPGs originais ficam na pasta local `lichiabonsai/fotos/RAW/`.
 - **Câmeras (2026-12-02)** aparece na grade oculta após nove toques no dock e
   abre o visualizador privado do Engenharia Nata, protegido pelo próprio servidor.
 - **Atlas VP (2026-12-02)** aparece na grade oculta após nove toques no dock e abre
