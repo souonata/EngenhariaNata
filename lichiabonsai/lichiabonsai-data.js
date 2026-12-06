@@ -77,6 +77,31 @@ export const PLANO_PET = {
 // LINHA DO TEMPO — adicione novas entradas no topo (mais recente primeiro).
 export const TIMELINE = [
   {
+    data: '2026-12-02',
+    titulo: {
+      pt: 'Primeiro inverno sob a lâmpada em Turate',
+      it: 'Primo inverno sotto la lampada a Turate',
+    },
+    texto: {
+      pt: 'Em 27 de outubro, levamos a muda de lichia para Turate e a instalamos dentro de casa, sob a lâmpada de cultivo. As fotos de 2 de dezembro mostram a muda pouco mais de um mês depois, no vaso junto à janela. De perto, dá para ver as folhas verde-claras e suas nervuras bem marcadas.',
+      it: 'Il 27 ottobre abbiamo portato la piantina di litchi a Turate e l’abbiamo sistemata in casa, sotto la lampada da coltivazione. Le foto del 2 dicembre mostrano la piantina poco più di un mese dopo, nel vaso accanto alla finestra. Da vicino si vedono le foglie verde chiaro e le loro nervature ben evidenti.',
+    },
+    fotos: [
+      {
+        arquivo: '2026-12-02-vista-geral.webp',
+        legenda: { pt: 'Vista lateral da muda de lichia no vaso', it: 'Vista laterale della piantina di litchi nel vaso' },
+      },
+      {
+        arquivo: '2026-12-02-estacao-cultivo.webp',
+        legenda: { pt: 'A lâmpada de cultivo acesa sobre o vaso junto à janela', it: 'La lampada da coltivazione accesa sopra il vaso accanto alla finestra' },
+      },
+      {
+        arquivo: '2026-12-02-vista-do-topo.webp',
+        legenda: { pt: 'Folhas verde-claras vistas de cima', it: 'Foglie verde chiaro viste dall’alto' },
+      },
+    ],
+  },
+  {
     data: '2026-10-11',
     titulo: { pt: 'Para dentro de casa, com 13 cm e 15 folhas', it: 'In casa, a 13 cm e con 15 foglie' },
     texto: {
