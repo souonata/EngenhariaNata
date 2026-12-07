@@ -113,7 +113,9 @@ function photoButton(row){
     if(row.analysis?.photos?.length)return `<small><button type="button" data-photos="${esc(row.id)}">${tr('Fotos e ambientes')}</button></small>`;
     const labels={illustrative:'Galeria ilustrativa do anunciante',restricted:'Cópia da galeria restrita na fonte',external:'Fotos conferidas na fonte',pending:'Galeria aguardando verificação',missing:'Galeria indisponível'};
     const label=labels[row.mediaStatus]||(RESEARCH.localCatalog?'Galeria aguardando verificação':'');
-    return label?`<small>${esc(tr(label))}</small>`:'';
+    const gallery=safeURL(row.galleryUrl);
+    const galleryLink=gallery?`<small><a href="${esc(gallery)}" target="_blank" rel="noopener noreferrer">${esc(tr('Ver fotos na fonte ↗'))}</a></small>`:'';
+    return (label?`<small>${esc(tr(label))}</small>`:'')+galleryLink;
 }
 function openPhotos(id){
     const listing=RESEARCH.rows.find(row=>row.id===id);
