@@ -8,7 +8,7 @@ import localization from './dashboard-localization.mjs?raw';
 import translations from './dashboard-translations.json';
 import currentTranslations from './current-listings-translations.json';
 import { buildDashboardDocument } from './dashboard-document.mjs';
-import { listingLink } from './research-model.mjs';
+import { listingLink, walkingRouteTo, withinWalkingScope } from './research-model.mjs';
 
 async function loadResearch() {
     let rows = [];
@@ -30,26 +30,27 @@ async function loadResearch() {
         }
     }
 
+    const walkingReference = current.walkingReference;
     const active = new Map(current.rows.map(row => [row.id, { ...row, checkedAt: row.checkedAt || current.checkedAt }]));
     const idsByUrl = new Map(current.rows.map(row => [listingLink(row.url), row.id]));
     for (const row of rows) {
         const url = listingLink(row?.url);
         if (url && (row.linkStatus === 'verified' || active.has(row.id))) {
             const id = idsByUrl.get(url) ?? row.id;
-            active.set(id, { ...active.get(id), ...row, id });
+            const snapshot = active.get(id);
+            const walk = walkingRouteTo(row.walk, walkingReference) ? row.walk :
+                row.address === snapshot?.address ? snapshot?.walk : undefined;
+            active.set(id, { ...snapshot, ...row, id, walk });
         }
     }
-    const activeRows = [...active.values()];
-    const available = activeRows.filter(row => row.linkStatus === 'verified' && !['expirado', 'removido', 'reservado'].includes(row.availabilityStatus));
-    const archive = research.rows.map(row => ({
-        ...row,
-        archiveOnly: true,
-        linkStatus: listingLink(row.url) ? 'unverified' : 'generic'
-    }));
+    const available = [...active.values()].filter(row => row.linkStatus === 'verified' &&
+        !['expirado', 'removido', 'reservado'].includes(row.availabilityStatus) &&
+        withinWalkingScope(row, walkingReference));
     return {
         ...research,
         ...current,
         scope: 'Cantão de Lucerna',
+        workplaceWalk: true,
         coverage,
         coverageTotals: {
             listings: available.length,
@@ -60,7 +61,7 @@ async function loadResearch() {
         version: '2026-12-07',
         localCatalog,
         sources: [...(current.sources || []), ...research.sources],
-        rows: [...activeRows, ...archive]
+        rows: available
     };
 }
 

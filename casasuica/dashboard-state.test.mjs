@@ -17,6 +17,31 @@ function create(saved, locale = 'pt-BR', research = data) {
     } });
 }
 
+test('workplace scope migrates saved commute settings and keeps the active limit on reset', () => {
+    const saved = JSON.stringify({
+        list: [{ id: 'my-choice', title: 'Favorito', status: 'Salvo' }], prefs: {}, checks: [],
+        researchFilters: { mode: 'archive', travelMode: 'transit', maxMinutes: 45, maxWalkMinutes: 35, maxTransitMinutes: 20, sort: 'bike', maxPrice: 2400 }
+    });
+    const reference = { ...data.walkingReference, name: 'Lam Research', address: 'Langsägestrasse 2, 6010 Kriens', maxMinutes: 60 };
+    const dom = create(saved, 'pt-BR', { ...data, rows: [], workplaceWalk: true, walkingReference: reference });
+    const { document, localStorage } = dom.window;
+    const filters = () => JSON.parse(localStorage.getItem('casa-suica-v1')).researchFilters;
+    assert.equal(filters().maxPrice, 2400);
+    assert.equal(filters().maxMinutes, 60);
+    assert.equal(filters().maxWalkMinutes, null);
+    assert.equal(filters().maxTransitMinutes, null);
+    assert.equal(filters().mode, 'candidates');
+    assert.equal(filters().sort, 'walk');
+    assert.equal(document.getElementById('research-travel-mode').value, 'walk');
+    assert.equal(document.getElementById('research-minutes').disabled, true);
+    assert.equal(document.querySelector('#research-mode option[value="archive"]'), null);
+    assert.equal(JSON.parse(localStorage.getItem('casa-suica-v1')).list[0].id, 'my-choice');
+    dom.window.resetResearchFilters();
+    assert.equal(filters().maxMinutes, 60);
+    assert.equal(filters().travelMode, 'walk');
+    dom.window.close();
+});
+
 test('local source coverage distinguishes the agency inventory from analyzed galleries', () => {
     const research = {
         ...data, localCatalog: true,

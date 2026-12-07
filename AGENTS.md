@@ -173,6 +173,10 @@ _Última atualização: 2026-12-07_
   acompanha a triagem dos sites e a verificação de fichas individuais.
   A [rotina local](casasuica/local/README.md) e a [importação de feeds](casasuica/source-tools/README.md)
   descrevem como ampliar a pesquisa e incluir galerias com permissão de uso.
+- **Casa Suíça 1.9.0 (2026-12-07)** limita a busca ativa e seus arquivos exportados a imóveis
+  com trajeto de até 60 minutos a pé da Lam Research, Langsägestrasse 2, Kriens. A rota usa
+  o endereço oficial da entrada, o cadastro suíço de endereços e a rede pedonal do
+  OpenStreetMap. O SQLite, as galerias e a seleção pessoal preservam seus dados.
 - **Custo de Vida suíço 1.1.1 (2026-12-07):** ação na aba Premissas para aplicar
   CHF 2.500 de aluguel base a um orçamento salvo, com recálculo de totais e projeções.
   Os CHF 250 de encargos continuam em campo próprio. Coberto pelo teste do painel.

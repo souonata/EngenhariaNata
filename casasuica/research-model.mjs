@@ -4,6 +4,20 @@ export const REGIONAL_FILTERS = Object.freeze({ ...DEFAULT_FILTERS, currency: 'C
 
 export const SORT_LABELS = Object.freeze({ town: 'Cidade', rent: 'Preço', area: 'Área', bedrooms: 'Quartos', bathrooms: 'Banheiros', floor: 'Andar', garden: 'Jardim', pets: 'Cão', walk: 'A pé', transit: 'Transporte público', bike: 'Bicicleta', status: 'Situação' });
 
+export function walkingRouteTo(walk, reference) {
+    const destination = reference?.destination;
+    return Number.isFinite(destination?.latitude) && Number.isFinite(destination?.longitude) &&
+        walk?.confirmed === true && walk.approximate === false &&
+        walk.originBasis === 'address' && Number.isFinite(walk.durationSeconds) && walk.durationSeconds >= 0 &&
+        walk.minutes === Math.ceil(walk.durationSeconds / 60) &&
+        walk.destinationCoordinates?.latitude === destination.latitude &&
+        walk.destinationCoordinates?.longitude === destination.longitude;
+}
+
+export function withinWalkingScope(row, reference) {
+    return walkingRouteTo(row.walk, reference) && row.walk.minutes <= reference.maxMinutes;
+}
+
 export function listingLink(value) {
     try {
         const url = new URL(value);

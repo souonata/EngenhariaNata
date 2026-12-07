@@ -1,5 +1,19 @@
 {
   "checkedAt": "07/12/2026",
+  "walkingReference": {
+    "destination": {
+      "latitude": 47.03740692138672,
+      "longitude": 8.292214393615723
+    },
+    "name": "Lam Research",
+    "address": "Langsägestrasse 2, 6010 Kriens",
+    "maxMinutes": 60,
+    "profile": "foot",
+    "checkedAt": "2026-12-07",
+    "source": "https://routing.openstreetmap.de/",
+    "addressSource": "https://api3.geo.admin.ch/rest/services/ech/MapServer/ch.swisstopo.amtliches-gebaeudeadressverzeichnis/100217183",
+    "method": "OSRM pedestrian network from official Swiss building addresses; for grouped listings the longest route is retained; seconds rounded up to whole minutes"
+  },
   "rows": [
     {
       "id": "luzern-neustadtstrasse25-arlewo",
@@ -24,7 +38,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 24,
+        "durationSeconds": 1386.8,
+        "distanceMeters": 1733.3,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.044393151,
+          "longitude": 8.308890417
+        },
+        "resolvedOrigin": "Neustadtstrasse 25, 6003 Luzern",
+        "originAddressId": "100228525",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 20.44162934,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.044393151%2C8.308890417%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-langensandstrasse25-arlewo",
@@ -49,7 +85,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 45,
+        "durationSeconds": 2661.2,
+        "distanceMeters": 3323.4,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.0369031,
+          "longitude": 8.328941584
+        },
+        "resolvedOrigin": "Langensandstrasse 25, 6005 Luzern",
+        "originAddressId": "101156248",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 8.949057825,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.0369031%2C8.328941584%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-bruenigstrasse21-arlewo",
@@ -74,7 +132,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 26,
+        "durationSeconds": 1522.8,
+        "distanceMeters": 1902.8,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.042653235,
+          "longitude": 8.311227974
+        },
+        "resolvedOrigin": "Brünigstrasse 21, 6005 Luzern",
+        "originAddressId": "102099976",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 0.3766990269,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.042653235%2C8.311227974%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-museggstrasse12-flatfox",
@@ -104,7 +184,29 @@
         "endDate": "2027-04-02"
       },
       "mediaStatus": "pending",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 39,
+        "durationSeconds": 2312.3,
+        "distanceMeters": 2889.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.055663584,
+          "longitude": 8.309534816
+        },
+        "resolvedOrigin": "Museggstrasse 12, 6004 Luzern",
+        "originAddressId": "100222242",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 10.82471561,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.055663584%2C8.309534816%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-wesemlinstrasse4-livit",
@@ -134,7 +236,29 @@
         "endDate": "2027-03-31"
       },
       "mediaStatus": "illustrative",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 47,
+        "durationSeconds": 2783.7,
+        "distanceMeters": 3476,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.059955588,
+          "longitude": 8.309536373
+        },
+        "resolvedOrigin": "Wesemlinstrasse 4, 6006 Luzern",
+        "originAddressId": "100211274",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 9.355512412,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.059955588%2C8.309536373%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "hochdorf-bankstrasse13-arlewo",
@@ -159,7 +283,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Hochdorf"
+      "municipality": "Hochdorf",
+      "walk": {
+        "minutes": 238,
+        "durationSeconds": 14240.8,
+        "distanceMeters": 17808.2,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.169658364,
+          "longitude": 8.290737698
+        },
+        "resolvedOrigin": "Bankstrasse 13, 6280 Hochdorf",
+        "originAddressId": "102222164",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 5.723430459,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.169658364%2C8.290737698%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "emmen-feldbreiteweg3-arlewo",
@@ -184,7 +330,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 79,
+        "durationSeconds": 4682.4,
+        "distanceMeters": 5873.5,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.07647247,
+          "longitude": 8.29027728
+        },
+        "resolvedOrigin": "Feldbreiteweg 3, 6032 Emmen",
+        "originAddressId": "101895333",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 18.99445037,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.07647247%2C8.29027728%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "emmenbruecke-krauerstrasse4-arlewo",
@@ -209,7 +377,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 79,
+        "durationSeconds": 4721.9,
+        "distanceMeters": 5909.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.07553492,
+          "longitude": 8.274997076
+        },
+        "resolvedOrigin": "Krauerstrasse 4, 6020 Emmenbrücke",
+        "originAddressId": "102383749",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 12.09380622,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.07553492%2C8.274997076%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "emmenbruecke-sedelstrasse17a-icasa",
@@ -234,7 +424,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 71,
+        "durationSeconds": 4233.8,
+        "distanceMeters": 5336,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.070415297,
+          "longitude": 8.287348925
+        },
+        "resolvedOrigin": "Sedelstrasse 17a, 6020 Emmenbrücke",
+        "originAddressId": "101910769",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 39.82422609,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.070415297%2C8.287348925%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "ebikon-hoeflistrasse8-icasa",
@@ -259,7 +471,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Ebikon"
+      "municipality": "Ebikon",
+      "walk": {
+        "minutes": 100,
+        "durationSeconds": 5973.9,
+        "distanceMeters": 7464.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.082066854,
+          "longitude": 8.345767916
+        },
+        "resolvedOrigin": "Höflistrasse 8, 6030 Ebikon",
+        "originAddressId": "100137418",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 14.9324967,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.082066854%2C8.345767916%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "ebikon-schachenweidstrasse10-icasa",
@@ -284,7 +518,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Ebikon"
+      "municipality": "Ebikon",
+      "walk": {
+        "minutes": 85,
+        "durationSeconds": 5096.8,
+        "distanceMeters": 6367.3,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.076714313,
+          "longitude": 8.335406575
+        },
+        "resolvedOrigin": "Schachenweidstrasse 10, 6030 Ebikon",
+        "originAddressId": "101922013",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 13.45859658,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.076714313%2C8.335406575%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "horw-hinterbachstrasse3-icasa",
@@ -310,7 +566,29 @@
       "checkedAt": "07/12/2026",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Horw"
+      "municipality": "Horw",
+      "walk": {
+        "minutes": 54,
+        "durationSeconds": 3205.3,
+        "distanceMeters": 4005.9,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.007578739,
+          "longitude": 8.304501017
+        },
+        "resolvedOrigin": "Hinterbachstrasse 3, 6048 Horw",
+        "originAddressId": "102219881",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 8.713476373,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.007578739%2C8.304501017%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "horw-homegate4003644800",
@@ -340,7 +618,29 @@
         "maxMonths": 14
       },
       "mediaStatus": "pending",
-      "municipality": "Horw"
+      "municipality": "Horw",
+      "walk": {
+        "minutes": 44,
+        "durationSeconds": 2600.9,
+        "distanceMeters": 3250,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.01783481,
+          "longitude": 8.311772331
+        },
+        "resolvedOrigin": "Kantonsstrasse 85, 6048 Horw",
+        "originAddressId": "100190298",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 19.57554455,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.01783481%2C8.311772331%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "kriens-nidfeldstrasse2v-icasa",
@@ -369,7 +669,29 @@
         "minMonths": 6
       },
       "mediaStatus": "pending",
-      "municipality": "Kriens"
+      "municipality": "Kriens",
+      "walk": {
+        "minutes": 19,
+        "durationSeconds": 1119.7,
+        "distanceMeters": 1405.6,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.029313559,
+          "longitude": 8.29604822
+        },
+        "resolvedOrigin": "Nidfeldstrasse 2v, 6010 Kriens",
+        "originAddressId": "102537099",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 14.64239729,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.029313559%2C8.29604822%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "kriens-mattenhof2a-wincasa",
@@ -395,7 +717,29 @@
       "checkedAt": "07/12/2026",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Kriens"
+      "municipality": "Kriens",
+      "walk": {
+        "minutes": 23,
+        "durationSeconds": 1343.6,
+        "distanceMeters": 1679,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.027746098,
+          "longitude": 8.301459979
+        },
+        "resolvedOrigin": "Am Mattenhof 2a, 6010 Kriens",
+        "originAddressId": "102411516",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 3.597029578,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.027746098%2C8.301459979%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "obernau-schuetzenrain22-4003671851",
@@ -421,7 +765,29 @@
       "checkedAt": "07/12/2026",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Kriens"
+      "municipality": "Kriens",
+      "walk": {
+        "minutes": 44,
+        "durationSeconds": 2624.3,
+        "distanceMeters": 3280.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.035443294,
+          "longitude": 8.252376934
+        },
+        "resolvedOrigin": "Schützenrain 22, 6012 Obernau",
+        "originAddressId": "102223077",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 19.99908004,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035443294%2C8.252376934%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "obernau-obernauerstrasse88-homegate",
@@ -445,7 +811,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Kriens"
+      "municipality": "Kriens",
+      "walk": {
+        "minutes": 37,
+        "durationSeconds": 2194.5,
+        "distanceMeters": 2743.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.035817639,
+          "longitude": 8.258309372
+        },
+        "resolvedOrigin": "Obernauerstrasse 88, 6012 Obernau",
+        "originAddressId": "102220324",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 66.33572471,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035817639%2C8.258309372%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "sursee-oberstadt16-schmid",
@@ -470,7 +858,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Sursee"
+      "municipality": "Sursee",
+      "walk": {
+        "minutes": 335,
+        "durationSeconds": 20046.2,
+        "distanceMeters": 25062.9,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.171869986,
+          "longitude": 8.110647869
+        },
+        "resolvedOrigin": "Oberstadt 16, 6210 Sursee",
+        "originAddressId": "100233943",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 0.07580730854,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.171869986%2C8.110647869%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "sursee-buchenstrasse15b-flatfox",
@@ -545,7 +955,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Meggen"
+      "municipality": "Meggen",
+      "walk": {
+        "minutes": 101,
+        "durationSeconds": 6046.2,
+        "distanceMeters": 7556.8,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.042002861,
+          "longitude": 8.367209399
+        },
+        "resolvedOrigin": "Altegghalde 1, 6045 Meggen",
+        "originAddressId": "100226993",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 19.20719314,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.042002861%2C8.367209399%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "schongau-betterhomes1420317",
@@ -619,7 +1051,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Flühli"
+      "municipality": "Flühli",
+      "walk": {
+        "minutes": 609,
+        "durationSeconds": 36482.6,
+        "distanceMeters": 44453,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 46.820644727,
+          "longitude": 8.037869701
+        },
+        "resolvedOrigin": "Pater Damasusweg 12, 6174 Sörenberg",
+        "originAddressId": "100133414",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 12.31045105,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=46.820644727%2C8.037869701%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-gerbergasse6-livit",
@@ -651,7 +1105,29 @@
         "renewal": "no"
       },
       "mediaStatus": "pending",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 35,
+        "durationSeconds": 2068.5,
+        "distanceMeters": 2584.4,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.053144076,
+          "longitude": 8.30808753
+        },
+        "resolvedOrigin": "Gerbergasse 6, 6004 Luzern",
+        "originAddressId": "100207699",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 3.312248218,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.053144076%2C8.30808753%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "livit-0340-01-0102",
@@ -676,7 +1152,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "illustrative",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 95,
+        "durationSeconds": 5689.3,
+        "distanceMeters": 7118.5,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.084450572,
+          "longitude": 8.269870384
+        },
+        "resolvedOrigin": "Hohrütistrasse 41, 6020 Emmenbrücke",
+        "originAddressId": "100136440",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 56.73425217,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.084450572%2C8.269870384%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "livit-1930-05-0201",
@@ -707,7 +1205,29 @@
         "maxMonths": 12
       },
       "mediaStatus": "illustrative",
-      "municipality": "Horw"
+      "municipality": "Horw",
+      "walk": {
+        "minutes": 29,
+        "durationSeconds": 1698.4,
+        "distanceMeters": 2122.4,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.033987286,
+          "longitude": 8.311520731
+        },
+        "resolvedOrigin": "Bireggring 12, 6005 Luzern",
+        "originAddressId": "101918550",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 8.017321138,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.033987286%2C8.311520731%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "livit-2084-06-0048",
@@ -733,7 +1253,29 @@
       "checkedAt": "07/12/2026",
       "pets": "Sim",
       "mediaStatus": "illustrative",
-      "municipality": "Sursee"
+      "municipality": "Sursee",
+      "walk": {
+        "minutes": 327,
+        "durationSeconds": 19560.9,
+        "distanceMeters": 24366.3,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.1664624,
+          "longitude": 8.104935497
+        },
+        "resolvedOrigin": "Christoph-Schnyder-Strasse 40, 6210 Sursee",
+        "originAddressId": "100140042",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 20.78027127,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.1664624%2C8.104935497%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "livit-2664-01-0204",
@@ -758,7 +1300,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "illustrative",
-      "municipality": "Hitzkirch"
+      "municipality": "Hitzkirch",
+      "walk": {
+        "minutes": 330,
+        "durationSeconds": 19788.6,
+        "distanceMeters": 24966.9,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.225080853,
+          "longitude": 8.261147276
+        },
+        "resolvedOrigin": "Bahnhofstrasse 12d, 6285 Hitzkirch",
+        "originAddressId": "102243096",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 16.61220045,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.225080853%2C8.261147276%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "livit-3929-01-0001",
@@ -784,7 +1348,29 @@
       "checkedAt": "07/12/2026",
       "pets": "Sim",
       "mediaStatus": "illustrative",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 95,
+        "durationSeconds": 5679.4,
+        "distanceMeters": 7106,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.081044583,
+          "longitude": 8.264997588
+        },
+        "resolvedOrigin": "Listrigstrasse 12, 6020 Emmenbrücke",
+        "originAddressId": "102224385",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 9.798150142,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.081044583%2C8.264997588%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "livit-3929-01-0019",
@@ -810,7 +1396,29 @@
       "checkedAt": "07/12/2026",
       "pets": "Sim",
       "mediaStatus": "illustrative",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 95,
+        "durationSeconds": 5679.4,
+        "distanceMeters": 7106,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.081044583,
+          "longitude": 8.264997588
+        },
+        "resolvedOrigin": "Listrigstrasse 12, 6020 Emmenbrücke",
+        "originAddressId": "102224385",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 9.798150142,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.081044583%2C8.264997588%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "livit-4925-04-0302",
@@ -836,7 +1444,29 @@
       "checkedAt": "07/12/2026",
       "pets": "Não",
       "mediaStatus": "illustrative",
-      "municipality": "Dagmersellen"
+      "municipality": "Dagmersellen",
+      "walk": {
+        "minutes": 497,
+        "durationSeconds": 29811.5,
+        "distanceMeters": 37108.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.212842437,
+          "longitude": 7.987726582
+        },
+        "resolvedOrigin": "Baselstrasse 9c, 6252 Dagmersellen",
+        "originAddressId": "103081846",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 30.85028809,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.212842437%2C7.987726582%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "livit-5269-05-0026",
@@ -861,7 +1491,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "illustrative",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 97,
+        "durationSeconds": 5816.7,
+        "distanceMeters": 7303.2,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.0721247,
+          "longitude": 8.258168931
+        },
+        "resolvedOrigin": "Neuhofstrasse 11, 6020 Emmenbrücke",
+        "originAddressId": "101017885",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 8.179342466,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.0721247%2C8.258168931%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "livit-6588-02-0402",
@@ -887,7 +1539,29 @@
       "checkedAt": "07/12/2026",
       "pets": "Sim",
       "mediaStatus": "illustrative",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 47,
+        "durationSeconds": 2787,
+        "distanceMeters": 3480.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.060116366,
+          "longitude": 8.309531546
+        },
+        "resolvedOrigin": "Wesemlinstrasse 2, 6006 Luzern",
+        "originAddressId": "100211273",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 5.55498641,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.060116366%2C8.309531546%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "livit-6588-02-0701",
@@ -917,7 +1591,29 @@
         "endDate": "2027-08-31"
       },
       "mediaStatus": "illustrative",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 47,
+        "durationSeconds": 2787,
+        "distanceMeters": 3480.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.060116366,
+          "longitude": 8.309531546
+        },
+        "resolvedOrigin": "Wesemlinstrasse 2, 6006 Luzern",
+        "originAddressId": "100211273",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 5.55498641,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.060116366%2C8.309531546%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "livit-7569-02-0033",
@@ -943,7 +1639,35 @@
       "checkedAt": "07/12/2026",
       "pets": "Não",
       "mediaStatus": "illustrative",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 50,
+        "durationSeconds": 2951.6,
+        "distanceMeters": 3688.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.035311873,
+          "longitude": 8.332225335
+        },
+        "resolvedOrigin": "Matthofring 19, 6005 Luzern",
+        "originAddressId": "100218790",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 17.29778608,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035311873%2C8.332225335%3B47.03740692138672%2C8.292214393615723",
+        "possibleOrigins": [
+          "Matthofring 19, 6005 Luzern",
+          "Matthofring 21, 6005 Luzern",
+          "Matthofring 23, 6005 Luzern"
+        ],
+        "conservativeAcrossOrigins": true
+      }
     },
     {
       "id": "sursee-sonnhalde24-gewerbe",
@@ -970,7 +1694,29 @@
       "garden": "A confirmar",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Sursee"
+      "municipality": "Sursee",
+      "walk": {
+        "minutes": 330,
+        "durationSeconds": 19763.9,
+        "distanceMeters": 24710.3,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.171510547,
+          "longitude": 8.115869604
+        },
+        "resolvedOrigin": "Sonnhaldestrasse 24, 6210 Sursee",
+        "originAddressId": "101925660",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 13.82556703,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.171510547%2C8.115869604%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "wikon-luzernerstrasse25-4003614873",
@@ -997,7 +1743,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "pending",
-      "municipality": "Wikon"
+      "municipality": "Wikon",
+      "walk": {
+        "minutes": 597,
+        "durationSeconds": 35790.5,
+        "distanceMeters": 44059.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.269771995,
+          "longitude": 7.959671279
+        },
+        "resolvedOrigin": "Luzernerstrasse 25, 4806 Wikon",
+        "originAddressId": "100193701",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 6.38775672,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.269771995%2C7.959671279%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "willisau-ettiswiler14-4003628053",
@@ -1024,7 +1792,29 @@
       "garden": "A confirmar",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Willisau"
+      "municipality": "Willisau",
+      "walk": {
+        "minutes": 395,
+        "durationSeconds": 23643.5,
+        "distanceMeters": 28829.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.124140503,
+          "longitude": 7.995124159
+        },
+        "resolvedOrigin": "Ettiswilerstrasse 14, 6130 Willisau",
+        "originAddressId": "101470253",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 4.576343212,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.124140503%2C7.995124159%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "willisau-ettiswiler14-4003582626",
@@ -1051,7 +1841,29 @@
       "garden": "A confirmar",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Willisau"
+      "municipality": "Willisau",
+      "walk": {
+        "minutes": 395,
+        "durationSeconds": 23643.5,
+        "distanceMeters": 28829.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.124140503,
+          "longitude": 7.995124159
+        },
+        "resolvedOrigin": "Ettiswilerstrasse 14, 6130 Willisau",
+        "originAddressId": "101470253",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 4.576343212,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.124140503%2C7.995124159%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "wauwil-poststrasse10-4003627517",
@@ -1078,7 +1890,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "pending",
-      "municipality": "Wauwil"
+      "municipality": "Wauwil",
+      "walk": {
+        "minutes": 440,
+        "durationSeconds": 26356,
+        "distanceMeters": 32789.2,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.184669977,
+          "longitude": 8.023728659
+        },
+        "resolvedOrigin": "Poststrasse 10, 6242 Wauwil",
+        "originAddressId": "103308233",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 6.139151606,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.184669977%2C8.023728659%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "wauwil-poststrasse10-4003392910",
@@ -1105,7 +1939,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "pending",
-      "municipality": "Wauwil"
+      "municipality": "Wauwil",
+      "walk": {
+        "minutes": 440,
+        "durationSeconds": 26356,
+        "distanceMeters": 32789.2,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.184669977,
+          "longitude": 8.023728659
+        },
+        "resolvedOrigin": "Poststrasse 10, 6242 Wauwil",
+        "originAddressId": "103308233",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 6.139151606,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.184669977%2C8.023728659%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "schuepfheim-industriestrasse9-4003614820",
@@ -1132,7 +1988,29 @@
       "garden": "Compartilhado",
       "pets": "A confirmar",
       "mediaStatus": "pending",
-      "municipality": "Schüpfheim"
+      "municipality": "Schüpfheim",
+      "walk": {
+        "minutes": 414,
+        "durationSeconds": 24830,
+        "distanceMeters": 30725.5,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 46.949406946,
+          "longitude": 8.012645446
+        },
+        "resolvedOrigin": "Industriestrasse 9, 6170 Schüpfheim",
+        "originAddressId": "100166057",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 8.55272162,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=46.949406946%2C8.012645446%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "willisau-gulp2-truvag",
@@ -1159,7 +2037,29 @@
       "garden": "A confirmar",
       "pets": "Sim",
       "mediaStatus": "restricted",
-      "municipality": "Willisau"
+      "municipality": "Willisau",
+      "walk": {
+        "minutes": 403,
+        "durationSeconds": 24120.5,
+        "distanceMeters": 29277.6,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.120908984,
+          "longitude": 7.987643466
+        },
+        "resolvedOrigin": "Gulpstrasse 2, 6130 Willisau",
+        "originAddressId": "100192002",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 6.018736744,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.120908984%2C7.987643466%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "willisau-ettiswiler19-truvag",
@@ -1186,7 +2086,29 @@
       "garden": "A confirmar",
       "pets": "Não",
       "mediaStatus": "restricted",
-      "municipality": "Willisau"
+      "municipality": "Willisau",
+      "walk": {
+        "minutes": 395,
+        "durationSeconds": 23641.6,
+        "distanceMeters": 28827,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.124566072,
+          "longitude": 7.995043744
+        },
+        "resolvedOrigin": "Ettiswilerstrasse 19, 6130 Willisau",
+        "originAddressId": "100159956",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 16.93092238,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.124566072%2C7.995043744%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "willisau-guetschrain6-truvag",
@@ -1213,7 +2135,29 @@
       "garden": "A confirmar",
       "pets": "Não",
       "mediaStatus": "restricted",
-      "municipality": "Willisau"
+      "municipality": "Willisau",
+      "walk": {
+        "minutes": 396,
+        "durationSeconds": 23713.4,
+        "distanceMeters": 28904.2,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.123334592,
+          "longitude": 7.992268554
+        },
+        "resolvedOrigin": "Gütschrain 6, 6130 Willisau",
+        "originAddressId": "101064869",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 9.269992198,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.123334592%2C7.992268554%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "reiden-ausserdorf27-truvag",
@@ -1240,7 +2184,29 @@
       "garden": "A confirmar",
       "pets": "Não",
       "mediaStatus": "restricted",
-      "municipality": "Reiden"
+      "municipality": "Reiden",
+      "walk": {
+        "minutes": 540,
+        "durationSeconds": 32348.9,
+        "distanceMeters": 40279.8,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.229932649,
+          "longitude": 7.95861226
+        },
+        "resolvedOrigin": "Ausserdorf 27, 6262 Langnau b. Reiden",
+        "originAddressId": "100168971",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 13.89200865,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.229932649%2C7.95861226%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "reiden-gaesslistrasse1-truvag",
@@ -1267,7 +2233,29 @@
       "garden": "A confirmar",
       "pets": "Não",
       "mediaStatus": "restricted",
-      "municipality": "Reiden"
+      "municipality": "Reiden",
+      "walk": {
+        "minutes": 556,
+        "durationSeconds": 33307.6,
+        "distanceMeters": 40955.8,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.246425899,
+          "longitude": 7.973489557
+        },
+        "resolvedOrigin": "Gässlistrasse 1, 6260 Reiden",
+        "originAddressId": "100192160",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 9.263854055,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.246425899%2C7.973489557%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "egolzwil-moosmatt4-truvag",
@@ -1294,7 +2282,29 @@
       "garden": "A confirmar",
       "pets": "Não",
       "mediaStatus": "restricted",
-      "municipality": "Egolzwil"
+      "municipality": "Egolzwil",
+      "walk": {
+        "minutes": 452,
+        "durationSeconds": 27097,
+        "distanceMeters": 33715.3,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.184589546,
+          "longitude": 8.010535487
+        },
+        "resolvedOrigin": "Moosmatt 4, 6243 Egolzwil",
+        "originAddressId": "100169066",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 15.90442365,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.184589546%2C8.010535487%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "fischbach-ahornweg10-truvag",
@@ -1321,7 +2331,29 @@
       "garden": "A confirmar",
       "pets": "Não",
       "mediaStatus": "restricted",
-      "municipality": "Fischbach"
+      "municipality": "Fischbach",
+      "walk": {
+        "minutes": 515,
+        "durationSeconds": 30874.6,
+        "distanceMeters": 37824.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.152674611,
+          "longitude": 7.909895316
+        },
+        "resolvedOrigin": "Ahornweg 10, 6145 Fischbach LU",
+        "originAddressId": "102518345",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 21.79226361,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.152674611%2C7.909895316%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "buttisholz-obergumele-truvag",
@@ -1375,7 +2407,29 @@
       "garden": "Privativo com área verde",
       "pets": "Não",
       "mediaStatus": "restricted",
-      "municipality": "Triengen"
+      "municipality": "Triengen",
+      "walk": {
+        "minutes": 429,
+        "durationSeconds": 25691.2,
+        "distanceMeters": 32284.3,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.237147452,
+          "longitude": 8.073240771
+        },
+        "resolvedOrigin": "Murhubelweg 6, 6234 Triengen",
+        "originAddressId": "103386503",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 7.589535435,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.237147452%2C8.073240771%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "sursee-industriestrasse7-truvag",
@@ -1402,7 +2456,29 @@
       "garden": "A confirmar",
       "pets": "Não",
       "mediaStatus": "restricted",
-      "municipality": "Sursee"
+      "municipality": "Sursee",
+      "walk": {
+        "minutes": 341,
+        "durationSeconds": 20424.6,
+        "distanceMeters": 25445.6,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.174192212,
+          "longitude": 8.096309672
+        },
+        "resolvedOrigin": "Industriestrasse 7, 6210 Sursee",
+        "originAddressId": "101806819",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 1.765746477,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.174192212%2C8.096309672%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "sursee-badstrasse4-truvag",
@@ -1429,7 +2505,29 @@
       "garden": "A confirmar",
       "pets": "Não",
       "mediaStatus": "restricted",
-      "municipality": "Sursee"
+      "municipality": "Sursee",
+      "walk": {
+        "minutes": 335,
+        "durationSeconds": 20046.8,
+        "distanceMeters": 25063.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.170814573,
+          "longitude": 8.111393622
+        },
+        "resolvedOrigin": "Badstrasse 4, 6210 Sursee",
+        "originAddressId": "100232404",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 6.330167704,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.170814573%2C8.111393622%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "sursee-centralstrasse20-truvag",
@@ -1456,7 +2554,29 @@
       "garden": "A confirmar",
       "pets": "Não",
       "mediaStatus": "restricted",
-      "municipality": "Sursee"
+      "municipality": "Sursee",
+      "walk": {
+        "minutes": 343,
+        "durationSeconds": 20543.7,
+        "distanceMeters": 25684.6,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.170960341,
+          "longitude": 8.103706206
+        },
+        "resolvedOrigin": "Centralstrasse 20, 6210 Sursee",
+        "originAddressId": "100232436",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 11.59464101,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.170960341%2C8.103706206%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "schuepfheim-schwaendistrasse10-entlebucher",
@@ -1483,7 +2603,29 @@
       "garden": "Compartilhado",
       "pets": "Não",
       "mediaStatus": "pending",
-      "municipality": "Schüpfheim"
+      "municipality": "Schüpfheim",
+      "walk": {
+        "minutes": 402,
+        "durationSeconds": 24094.6,
+        "distanceMeters": 29814,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 46.953219126,
+          "longitude": 8.021156115
+        },
+        "resolvedOrigin": "Schwändistrasse 10, 6170 Schüpfheim",
+        "originAddressId": "102223201",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 9.351794773,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=46.953219126%2C8.021156115%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "mosen-aescherstrasse21-4003680881",
@@ -1510,7 +2652,29 @@
       "garden": "A confirmar",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Hitzkirch"
+      "municipality": "Hitzkirch",
+      "walk": {
+        "minutes": 377,
+        "durationSeconds": 22611.3,
+        "distanceMeters": 28495.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.244953285,
+          "longitude": 8.229069526
+        },
+        "resolvedOrigin": "Aescherstrasse 21, 6295 Mosen",
+        "originAddressId": "100135228",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 15.41247773,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.244953285%2C8.229069526%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "mosen-aescherstrasse21-4003680935",
@@ -1537,7 +2701,29 @@
       "garden": "A confirmar",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Hitzkirch"
+      "municipality": "Hitzkirch",
+      "walk": {
+        "minutes": 377,
+        "durationSeconds": 22611.3,
+        "distanceMeters": 28495.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.244953285,
+          "longitude": 8.229069526
+        },
+        "resolvedOrigin": "Aescherstrasse 21, 6295 Mosen",
+        "originAddressId": "100135228",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 15.41247773,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.244953285%2C8.229069526%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "kriens-bleicherain5-bb",
@@ -1562,7 +2748,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Kriens"
+      "municipality": "Kriens",
+      "walk": {
+        "minutes": 17,
+        "durationSeconds": 1016.2,
+        "distanceMeters": 1270.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.037165388,
+          "longitude": 8.279078616
+        },
+        "resolvedOrigin": "Bleicherainstrasse 5, 6010 Kriens",
+        "originAddressId": "100214891",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 16.95773738,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.037165388%2C8.279078616%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-rosenberghalde3-bb",
@@ -1587,7 +2795,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 50,
+        "durationSeconds": 2978.2,
+        "distanceMeters": 3722,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.061133364,
+          "longitude": 8.304094227
+        },
+        "resolvedOrigin": "Rosenberghalde 3, 6004 Luzern",
+        "originAddressId": "102293592",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 3.364111609,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.061133364%2C8.304094227%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "ohmstal-loerzligen4-bb",
@@ -1612,7 +2842,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Schötz"
+      "municipality": "Schötz",
+      "walk": {
+        "minutes": 476,
+        "durationSeconds": 28534.2,
+        "distanceMeters": 34668.9,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.161859615,
+          "longitude": 7.949417519
+        },
+        "resolvedOrigin": "Lörzigen 4, 6143 Ohmstal",
+        "originAddressId": "101160422",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 19.34236906,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.161859615%2C7.949417519%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "littau-unterwilrain38-bb",
@@ -1637,7 +2889,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 42,
+        "durationSeconds": 2494.4,
+        "distanceMeters": 2938.3,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.049824951,
+          "longitude": 8.276134577
+        },
+        "resolvedOrigin": "Unterwilrain 38, 6014 Luzern",
+        "originAddressId": "100214033",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 3.040820597,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.049824951%2C8.276134577%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "nebikon-kirchstrasse4-bb",
@@ -1662,7 +2936,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Nebikon"
+      "municipality": "Nebikon",
+      "walk": {
+        "minutes": 477,
+        "durationSeconds": 28587.5,
+        "distanceMeters": 35102,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.191139013,
+          "longitude": 7.976631854
+        },
+        "resolvedOrigin": "Kirchstrasse 4, 6244 Nebikon",
+        "originAddressId": "100195373",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 43.16386988,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.191139013%2C7.976631854%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "kottwil-guetschhalde12b-4003620510",
@@ -1689,7 +2985,29 @@
       "garden": "Privativo com área verde",
       "pets": "Sim, sob acordo",
       "mediaStatus": "pending",
-      "municipality": "Ettiswil"
+      "municipality": "Ettiswil",
+      "walk": {
+        "minutes": 391,
+        "durationSeconds": 23426.1,
+        "distanceMeters": 28633.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.161729069,
+          "longitude": 8.04615623
+        },
+        "resolvedOrigin": "Gütschhalde 12b, 6217 Kottwil",
+        "originAddressId": "102467356",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 4.329183291,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.161729069%2C8.04615623%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "schoetz-casa-moderna-1d70163172",
@@ -1743,7 +3061,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "pending",
-      "municipality": "Ballwil"
+      "municipality": "Ballwil",
+      "walk": {
+        "minutes": 206,
+        "durationSeconds": 12324,
+        "distanceMeters": 15430.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.152348322,
+          "longitude": 8.318384701
+        },
+        "resolvedOrigin": "Margrethenpark 3, 6275 Ballwil",
+        "originAddressId": "102609358",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 3.467182525,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.152348322%2C8.318384701%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "retschwil-schoenegg4-4003640741",
@@ -1770,7 +3110,29 @@
       "garden": "Privativo com área verde",
       "pets": "Não",
       "mediaStatus": "pending",
-      "municipality": "Hitzkirch"
+      "municipality": "Hitzkirch",
+      "walk": {
+        "minutes": 332,
+        "durationSeconds": 19886.6,
+        "distanceMeters": 25089.3,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.22621101,
+          "longitude": 8.266025744
+        },
+        "resolvedOrigin": "Schöneggstrasse 4, 6285 Hitzkirch",
+        "originAddressId": "100134178",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 23.04056181,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.22621101%2C8.266025744%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "hitzkirch-seeblick-properti",
@@ -1824,7 +3186,29 @@
       "garden": "A confirmar",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Hitzkirch"
+      "municipality": "Hitzkirch",
+      "walk": {
+        "minutes": 317,
+        "durationSeconds": 19001.6,
+        "distanceMeters": 23758,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.216197621,
+          "longitude": 8.265370863
+        },
+        "resolvedOrigin": "Hitzkircherstrasse 6, 6284 Gelfingen",
+        "originAddressId": "103232606",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 7.613490692,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.216197621%2C8.265370863%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "hitzkirch-cornelistrasse1-118929638",
@@ -1851,7 +3235,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "pending",
-      "municipality": "Hitzkirch"
+      "municipality": "Hitzkirch",
+      "walk": {
+        "minutes": 327,
+        "durationSeconds": 19619.6,
+        "distanceMeters": 24733.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.224014892,
+          "longitude": 8.262633121
+        },
+        "resolvedOrigin": "Cornelistrasse 1, 6285 Hitzkirch",
+        "originAddressId": "100192622",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 19.80264181,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.224014892%2C8.262633121%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "escholzmatt-chappelebode2-4003636450",
@@ -1878,7 +3284,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "pending",
-      "municipality": "Escholzmatt-Marbach"
+      "municipality": "Escholzmatt-Marbach",
+      "walk": {
+        "minutes": 516,
+        "durationSeconds": 30906.6,
+        "distanceMeters": 38340.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 46.916906011,
+          "longitude": 7.934873595
+        },
+        "resolvedOrigin": "Chappelebode 2, 6182 Escholzmatt",
+        "originAddressId": "102145864",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 6.832887397,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=46.916906011%2C7.934873595%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "escholzmatt-temporario-4003613456",
@@ -1937,7 +3365,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "pending",
-      "municipality": "Wolhusen"
+      "municipality": "Wolhusen",
+      "walk": {
+        "minutes": 274,
+        "durationSeconds": 16403.9,
+        "distanceMeters": 20220.4,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.063791,
+          "longitude": 8.071107509
+        },
+        "resolvedOrigin": "Schlössliring 2, 6110 Wolhusen",
+        "originAddressId": "102359096",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 21.78697848,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.063791%2C8.071107509%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "ums-69492",
@@ -2051,7 +3501,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 50,
+        "durationSeconds": 2991.5,
+        "distanceMeters": 3736.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.060714638,
+          "longitude": 8.311176996
+        },
+        "resolvedOrigin": "Wesemlinring 18, 6006 Luzern",
+        "originAddressId": "100208302",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 9.143331078,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.060714638%2C8.311176996%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "dagmersellen-lindengarten5-4003670142",
@@ -2078,7 +3550,29 @@
       "garden": "A confirmar",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Dagmersellen"
+      "municipality": "Dagmersellen",
+      "walk": {
+        "minutes": 504,
+        "durationSeconds": 30225.8,
+        "distanceMeters": 37625.9,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.21630323,
+          "longitude": 7.983626226
+        },
+        "resolvedOrigin": "Lindengarten 5, 6252 Dagmersellen",
+        "originAddressId": "102125459",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 22.51808248,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.21630323%2C7.983626226%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "eschenbach-inwil-4003362809",
@@ -2130,7 +3624,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Weggis"
+      "municipality": "Weggis",
+      "walk": {
+        "minutes": 225,
+        "durationSeconds": 13476.6,
+        "distanceMeters": 16796.5,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.027286195,
+          "longitude": 8.455506622
+        },
+        "resolvedOrigin": "Obstbaumstrasse 8, 6353 Weggis",
+        "originAddressId": "101648628",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 6.191006473,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.027286195%2C8.455506622%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "wincasa-beromuenster-spittelgass-11",
@@ -2155,7 +3671,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Beromünster"
+      "municipality": "Beromünster",
+      "walk": {
+        "minutes": 313,
+        "durationSeconds": 18767.7,
+        "distanceMeters": 23390.6,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.204251817,
+          "longitude": 8.195607558
+        },
+        "resolvedOrigin": "Spittelgass 11, 6215 Beromünster",
+        "originAddressId": "102068908",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 4.444575096,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.204251817%2C8.195607558%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "lukb-beromuenster-flaecke-15",
@@ -2180,7 +3718,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Beromünster"
+      "municipality": "Beromünster",
+      "walk": {
+        "minutes": 317,
+        "durationSeconds": 18995,
+        "distanceMeters": 23674.4,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.206323379,
+          "longitude": 8.191919329
+        },
+        "resolvedOrigin": "Fläcke 15, 6215 Beromünster",
+        "originAddressId": "100224504",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 2.68932241,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.206323379%2C8.191919329%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-renggstrasse8-wgl",
@@ -2205,7 +3765,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "illustrative",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 58,
+        "durationSeconds": 3478,
+        "distanceMeters": 4137.9,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.048751605,
+          "longitude": 8.258634468
+        },
+        "resolvedOrigin": "Renggstrasse 8, 6014 Luzern",
+        "originAddressId": "100216505",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 10.05278202,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.048751605%2C8.258634468%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-hinterbramberg9-wogeno",
@@ -2230,7 +3812,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 41,
+        "durationSeconds": 2447.2,
+        "distanceMeters": 3058,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.057422145,
+          "longitude": 8.300831
+        },
+        "resolvedOrigin": "Hinterbramberg 9, 6004 Luzern",
+        "originAddressId": "100207326",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 16.96409108,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.057422145%2C8.300831%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "emmen-untergrundhof24-wogeno",
@@ -2255,7 +3859,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 94,
+        "durationSeconds": 5612.8,
+        "distanceMeters": 7014,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.081046603,
+          "longitude": 8.308732737
+        },
+        "resolvedOrigin": "Unter-Grundhof 24, 6032 Emmen",
+        "originAddressId": "101014159",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 7.119076915,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.081046603%2C8.308732737%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "kriens-roggernhalde6-blk",
@@ -2281,7 +3907,29 @@
       "checkedAt": "07/12/2026",
       "priceSourceUrl": "https://www.blk-kriens.ch/#element_24191971",
       "mediaStatus": "pending",
-      "municipality": "Kriens"
+      "municipality": "Kriens",
+      "walk": {
+        "minutes": 23,
+        "durationSeconds": 1357.6,
+        "distanceMeters": 1696.5,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.026074846,
+          "longitude": 8.287628726
+        },
+        "resolvedOrigin": "Roggernhalde 6, 6010 Kriens",
+        "originAddressId": "100214199",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 3.620492657,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.026074846%2C8.287628726%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "kriens-roggernhalde9-blk",
@@ -2307,7 +3955,29 @@
       "checkedAt": "07/12/2026",
       "priceSourceUrl": "https://www.blk-kriens.ch/#element_24191970",
       "mediaStatus": "pending",
-      "municipality": "Kriens"
+      "municipality": "Kriens",
+      "walk": {
+        "minutes": 24,
+        "durationSeconds": 1425.4,
+        "distanceMeters": 1781,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.026664615,
+          "longitude": 8.287450998
+        },
+        "resolvedOrigin": "Roggernhalde 9, 6010 Kriens",
+        "originAddressId": "100214192",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 4.140623996,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.026664615%2C8.287450998%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "malters-oberfeld2-pbm",
@@ -2333,7 +4003,29 @@
       "checkedAt": "07/12/2026",
       "priceSourceUrl": "https://baugenossenschaft-pilatus.ch/de/home#c153",
       "mediaStatus": "pending",
-      "municipality": "Malters"
+      "municipality": "Malters",
+      "walk": {
+        "minutes": 137,
+        "durationSeconds": 8199.6,
+        "distanceMeters": 10117.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.03706458,
+          "longitude": 8.176406493
+        },
+        "resolvedOrigin": "Oberfeld 2, 6102 Malters",
+        "originAddressId": "101088289",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 13.26535645,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.03706458%2C8.176406493%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "malters-oberfeld8-pbm",
@@ -2359,7 +4051,29 @@
       "checkedAt": "07/12/2026",
       "priceSourceUrl": "https://baugenossenschaft-pilatus.ch/de/home#c154",
       "mediaStatus": "pending",
-      "municipality": "Malters"
+      "municipality": "Malters",
+      "walk": {
+        "minutes": 137,
+        "durationSeconds": 8164.2,
+        "distanceMeters": 10072.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.03705227,
+          "longitude": 8.177071896
+        },
+        "resolvedOrigin": "Oberfeld 8, 6102 Malters",
+        "originAddressId": "101277107",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 14.41365508,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.03705227%2C8.177071896%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-industriestrasse13-i137602-wohnwerk",
@@ -2384,7 +4098,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 25,
+        "durationSeconds": 1441.4,
+        "distanceMeters": 1801.4,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.040958167,
+          "longitude": 8.311964614
+        },
+        "resolvedOrigin": "Industriestrasse 13, 6005 Luzern",
+        "originAddressId": "103521381",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 23.26445334,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.040958167%2C8.311964614%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "emmenbruecke-erlenstrasse87-regimo",
@@ -2409,7 +4145,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 96,
+        "durationSeconds": 5700.2,
+        "distanceMeters": 7131.3,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.072808093,
+          "longitude": 8.260497397
+        },
+        "resolvedOrigin": "Erlenstrasse 87, 6020 Emmenbrücke",
+        "originAddressId": "101924339",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 4.363428552,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.072808093%2C8.260497397%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "emmenbruecke-grudligweg19-brun",
@@ -2434,7 +4192,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 91,
+        "durationSeconds": 5440,
+        "distanceMeters": 6807.3,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.082954224,
+          "longitude": 8.275814404
+        },
+        "resolvedOrigin": "Grudligweg 19, 6020 Emmenbrücke",
+        "originAddressId": "102034139",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 5.013992412,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.082954224%2C8.275814404%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-zuerichstrasse16-gewerbe",
@@ -2459,7 +4239,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 43,
+        "durationSeconds": 2557.5,
+        "distanceMeters": 3193.6,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.05819371,
+          "longitude": 8.309832067
+        },
+        "resolvedOrigin": "Zürichstrasse 16, 6004 Luzern",
+        "originAddressId": "102895132",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 5.499507009,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.05819371%2C8.309832067%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "emmenbruecke-benziwil25-verima",
@@ -2485,7 +4287,29 @@
       "checkedAt": "07/12/2026",
       "pets": "Não",
       "mediaStatus": "pending",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 102,
+        "durationSeconds": 6074.9,
+        "distanceMeters": 7601.6,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.089148529,
+          "longitude": 8.278901332
+        },
+        "resolvedOrigin": "Benziwil 25, 6020 Emmenbrücke",
+        "originAddressId": "100132284",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 37.97805412,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.089148529%2C8.278901332%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-hirtenhofring19-giopp",
@@ -2510,7 +4334,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 37,
+        "durationSeconds": 2210.9,
+        "distanceMeters": 2763,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.035918972,
+          "longitude": 8.321134643
+        },
+        "resolvedOrigin": "Hirtenhofring 19, 6005 Luzern",
+        "originAddressId": "100220124",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 9.025391143,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035918972%2C8.321134643%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "vitznau-oberdorfstrasse8-502-bv",
@@ -2535,7 +4381,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Vitznau"
+      "municipality": "Vitznau",
+      "walk": {
+        "minutes": 244,
+        "durationSeconds": 14617.6,
+        "distanceMeters": 18271.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.009382818,
+          "longitude": 8.486357264
+        },
+        "resolvedOrigin": "Oberdorfstrasse 8, 6354 Vitznau",
+        "originAddressId": "103578467",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 17.99925846,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.009382818%2C8.486357264%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "vitznau-oberdorfstrasse8-101-bv",
@@ -2560,7 +4428,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Vitznau"
+      "municipality": "Vitznau",
+      "walk": {
+        "minutes": 244,
+        "durationSeconds": 14617.6,
+        "distanceMeters": 18271.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.009382818,
+          "longitude": 8.486357264
+        },
+        "resolvedOrigin": "Oberdorfstrasse 8, 6354 Vitznau",
+        "originAddressId": "103578467",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 17.99925846,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.009382818%2C8.486357264%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "vitznau-oberdorfstrasse8-103-bv",
@@ -2585,7 +4475,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Vitznau"
+      "municipality": "Vitznau",
+      "walk": {
+        "minutes": 244,
+        "durationSeconds": 14617.6,
+        "distanceMeters": 18271.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.009382818,
+          "longitude": 8.486357264
+        },
+        "resolvedOrigin": "Oberdorfstrasse 8, 6354 Vitznau",
+        "originAddressId": "103578467",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 17.99925846,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.009382818%2C8.486357264%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "aesch-alemannenweg3-4003612624",
@@ -2610,7 +4522,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Aesch (LU)"
+      "municipality": "Aesch (LU)",
+      "walk": {
+        "minutes": 385,
+        "durationSeconds": 23046.4,
+        "distanceMeters": 29038.4,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.258869205,
+          "longitude": 8.239803247
+        },
+        "resolvedOrigin": "Alemannenweg 3, 6287 Aesch LU",
+        "originAddressId": "102443015",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 36.78644575,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.258869205%2C8.239803247%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "udligenswil-betterhomes-b613de38",
@@ -2660,7 +4594,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Root"
+      "municipality": "Root",
+      "walk": {
+        "minutes": 154,
+        "durationSeconds": 9198.6,
+        "distanceMeters": 11550,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.105774696,
+          "longitude": 8.383446221
+        },
+        "resolvedOrigin": "Ledipark 1a, 6037 Root",
+        "originAddressId": "102384216",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 14.7125217,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.105774696%2C8.383446221%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "vitznau-rigiweg2-immoargo-4003403101",
@@ -2686,7 +4642,29 @@
       "checkedAt": "07/12/2026",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Vitznau"
+      "municipality": "Vitznau",
+      "walk": {
+        "minutes": 243,
+        "durationSeconds": 14548.7,
+        "distanceMeters": 18185.4,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.011182031,
+          "longitude": 8.485044251
+        },
+        "resolvedOrigin": "Rigiweg 2, 6354 Vitznau",
+        "originAddressId": "101912895",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 11.63666516,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.011182031%2C8.485044251%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "sempach-hueltschern4-4003643552",
@@ -2711,7 +4689,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Sempach"
+      "municipality": "Sempach",
+      "walk": {
+        "minutes": 219,
+        "durationSeconds": 13133.5,
+        "distanceMeters": 16298.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.132853068,
+          "longitude": 8.194611445
+        },
+        "resolvedOrigin": "Hültschern 4, 6204 Sempach",
+        "originAddressId": "102225673",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 9.343581188,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.132853068%2C8.194611445%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "nottwil-oberdorfstrasse14-86462416",
@@ -2736,7 +4736,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Nottwil"
+      "municipality": "Nottwil",
+      "walk": {
+        "minutes": 260,
+        "durationSeconds": 15590.1,
+        "distanceMeters": 19402.9,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.131779019,
+          "longitude": 8.138503305
+        },
+        "resolvedOrigin": "Oberdorfstrasse 14, 6207 Nottwil",
+        "originAddressId": "102226217",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 2.572475852,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.131779019%2C8.138503305%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "adligenswil-betterhomes-4003643655",
@@ -2792,7 +4814,29 @@
         "renewal": "no"
       },
       "mediaStatus": "pending",
-      "municipality": "Buchrain"
+      "municipality": "Buchrain",
+      "walk": {
+        "minutes": 125,
+        "durationSeconds": 7480.2,
+        "distanceMeters": 9245.9,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.095316963,
+          "longitude": 8.356004567
+        },
+        "resolvedOrigin": "Buchfeldstrasse 15, 6033 Buchrain",
+        "originAddressId": "100135933",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 13.77012093,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.095316963%2C8.356004567%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "greppen-residence-4003499029",
@@ -2868,7 +4912,29 @@
       "checkedAt": "07/12/2026",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Aesch (LU)"
+      "municipality": "Aesch (LU)",
+      "walk": {
+        "minutes": 385,
+        "durationSeconds": 23084.4,
+        "distanceMeters": 29085.9,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.258533389,
+          "longitude": 8.237767681
+        },
+        "resolvedOrigin": "Kirchgasse 4, 6287 Aesch LU",
+        "originAddressId": "102227291",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 6.688898232,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.258533389%2C8.237767681%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-bleicherstrasse23-172-felberweber",
@@ -2894,7 +4960,29 @@
       "checkedAt": "07/12/2026",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 20,
+        "durationSeconds": 1141.5,
+        "distanceMeters": 1426.4,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.042852213,
+          "longitude": 8.306692947
+        },
+        "resolvedOrigin": "Bleicherstrasse 23, 6003 Luzern",
+        "originAddressId": "102195497",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 8.381690081,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.042852213%2C8.306692947%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-kreuzbuchstrasse99-haffer",
@@ -2921,7 +5009,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "restricted",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 80,
+        "durationSeconds": 4774.3,
+        "distanceMeters": 5966.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.052255633,
+          "longitude": 8.34673158
+        },
+        "resolvedOrigin": "Kreuzbuchstrasse 99, 6006 Luzern",
+        "originAddressId": "100227468",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 15.78719799,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.052255633%2C8.34673158%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-gibraltarstrasse12-falck",
@@ -2948,7 +5058,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "restricted",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 27,
+        "durationSeconds": 1613.5,
+        "distanceMeters": 2016.5,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.05012322,
+          "longitude": 8.299262354
+        },
+        "resolvedOrigin": "Gibraltarstrasse 12, 6003 Luzern",
+        "originAddressId": "101671670",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 8.603784212,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.05012322%2C8.299262354%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-zumbachweg10-falck",
@@ -2975,7 +5107,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "restricted",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 47,
+        "durationSeconds": 2767.8,
+        "distanceMeters": 3459.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.034397171,
+          "longitude": 8.328589478
+        },
+        "resolvedOrigin": "Zumbachweg 10, 6005 Luzern",
+        "originAddressId": "100224176",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 7.008214391,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.034397171%2C8.328589478%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "gisikon-weitblick4-falck",
@@ -3002,7 +5156,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "restricted",
-      "municipality": "Gisikon"
+      "municipality": "Gisikon",
+      "walk": {
+        "minutes": 191,
+        "durationSeconds": 11439.8,
+        "distanceMeters": 14352.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.127035515,
+          "longitude": 8.399515387
+        },
+        "resolvedOrigin": "Weitblick 4, 6038 Gisikon",
+        "originAddressId": "101478567",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 14.04345236,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.127035515%2C8.399515387%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "eschenbach-seetalstrasse2-falck",
@@ -3029,7 +5205,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "restricted",
-      "municipality": "Eschenbach (LU)"
+      "municipality": "Eschenbach (LU)",
+      "walk": {
+        "minutes": 177,
+        "durationSeconds": 10576.5,
+        "distanceMeters": 13240.6,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.133968265,
+          "longitude": 8.319963514
+        },
+        "resolvedOrigin": "Seetalstrasse 2, 6274 Eschenbach LU",
+        "originAddressId": "102991852",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 6.526492403,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.133968265%2C8.319963514%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "kriens-schuetzenheimweg10-falck",
@@ -3056,7 +5254,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "restricted",
-      "municipality": "Kriens"
+      "municipality": "Kriens",
+      "walk": {
+        "minutes": 42,
+        "durationSeconds": 2502.1,
+        "distanceMeters": 3128.3,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.035240798,
+          "longitude": 8.255421998
+        },
+        "resolvedOrigin": "Schützenheimweg 10, 6012 Obernau",
+        "originAddressId": "102615759",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 17.46360048,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035240798%2C8.255421998%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "emmen-gerliswilstrasse87-falck",
@@ -3110,7 +5330,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "restricted",
-      "municipality": "Luzern"
+      "municipality": "Luzern",
+      "walk": {
+        "minutes": 58,
+        "durationSeconds": 3442.2,
+        "distanceMeters": 4093.5,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.051387449,
+          "longitude": 8.262443769
+        },
+        "resolvedOrigin": "Matthöhering 17, 6014 Luzern",
+        "originAddressId": "100217756",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 2.92013921,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.051387449%2C8.262443769%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "altishofen-eichbuehlstrasse19-woba",
@@ -3135,7 +5377,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Altishofen"
+      "municipality": "Altishofen",
+      "walk": {
+        "minutes": 500,
+        "durationSeconds": 29996.6,
+        "distanceMeters": 36840.9,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.203656677,
+          "longitude": 7.964347977
+        },
+        "resolvedOrigin": "Eichbühlstrasse 19, 6246 Altishofen",
+        "originAddressId": "101753238",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 4.70823403,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.203656677%2C7.964347977%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "altishofen-widenbach5-woba",
@@ -3160,7 +5424,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Altishofen"
+      "municipality": "Altishofen",
+      "walk": {
+        "minutes": 494,
+        "durationSeconds": 29589.8,
+        "distanceMeters": 36332.1,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.200223305,
+          "longitude": 7.967799881
+        },
+        "resolvedOrigin": "Widenbach 5, 6246 Altishofen",
+        "originAddressId": "102223226",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 5.027329108,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.200223305%2C7.967799881%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "geuensee-postmatte7-redinvest",
@@ -3185,7 +5471,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Geuensee"
+      "municipality": "Geuensee",
+      "walk": {
+        "minutes": 356,
+        "durationSeconds": 21317.9,
+        "distanceMeters": 26694.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.199394686,
+          "longitude": 8.108614395
+        },
+        "resolvedOrigin": "Postmatte 7, 6232 Geuensee",
+        "originAddressId": "100234283",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 26.71840653,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.199394686%2C8.108614395%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "geuensee-flavioweg2-vanoli",
@@ -3210,7 +5518,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Geuensee"
+      "municipality": "Geuensee",
+      "walk": {
+        "minutes": 359,
+        "durationSeconds": 21496.5,
+        "distanceMeters": 26875.9,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.196419421,
+          "longitude": 8.105866343
+        },
+        "resolvedOrigin": "Flavioweg 2, 6232 Geuensee",
+        "originAddressId": "103545566",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 24.71554051,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.196419421%2C8.105866343%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "ruswil-wolhuserstrasse13-tivag",
@@ -3236,7 +5566,29 @@
       "checkedAt": "07/12/2026",
       "pets": "Não",
       "mediaStatus": "pending",
-      "municipality": "Ruswil"
+      "municipality": "Ruswil",
+      "walk": {
+        "minutes": 225,
+        "durationSeconds": 13480.7,
+        "distanceMeters": 16394.5,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.08289423,
+          "longitude": 8.124402471
+        },
+        "resolvedOrigin": "Wolhuserstrasse 13, 6017 Ruswil",
+        "originAddressId": "102224504",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 18.55898535,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.08289423%2C8.124402471%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "ruswil-rueediswilerstrasse34-miko",
@@ -3261,7 +5613,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Ruswil"
+      "municipality": "Ruswil",
+      "walk": {
+        "minutes": 231,
+        "durationSeconds": 13807.4,
+        "distanceMeters": 16802.6,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.085520631,
+          "longitude": 8.119778617
+        },
+        "resolvedOrigin": "Rüediswilerstrasse 34, 6017 Ruswil",
+        "originAddressId": "102807411",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 6.664366368,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.085520631%2C8.119778617%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "ruswil-quarto-4003529240",
@@ -3313,7 +5687,29 @@
       "garden": "A confirmar",
       "pets": "Não",
       "mediaStatus": "restricted",
-      "municipality": "Kriens"
+      "municipality": "Kriens",
+      "walk": {
+        "minutes": 42,
+        "durationSeconds": 2480,
+        "distanceMeters": 3100.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.035147928,
+          "longitude": 8.255037638
+        },
+        "resolvedOrigin": "Schützenheimweg 12, 6012 Obernau",
+        "originAddressId": "102615760",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 18.56934507,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035147928%2C8.255037638%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "schoetz-burgallee3-falck",
@@ -3340,7 +5736,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "restricted",
-      "municipality": "Schötz"
+      "municipality": "Schötz",
+      "walk": {
+        "minutes": 445,
+        "durationSeconds": 26695.3,
+        "distanceMeters": 32714.2,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.166377271,
+          "longitude": 7.987484654
+        },
+        "resolvedOrigin": "Burgallee 3, 6247 Schötz",
+        "originAddressId": "102361494",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 9.971727614,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.166377271%2C7.987484654%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "meggen-oberrain3-falck",
@@ -3394,7 +5812,29 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "restricted",
-      "municipality": "Kriens"
+      "municipality": "Kriens",
+      "walk": {
+        "minutes": 42,
+        "durationSeconds": 2502.1,
+        "distanceMeters": 3128.3,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.035240798,
+          "longitude": 8.255421998
+        },
+        "resolvedOrigin": "Schützenheimweg 10, 6012 Obernau",
+        "originAddressId": "102615759",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 17.46360048,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035240798%2C8.255421998%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "emmenbruecke-gerliswilstrasse41-viventia",
@@ -3418,7 +5858,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 75,
+        "durationSeconds": 4487.2,
+        "distanceMeters": 5616,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.073896519,
+          "longitude": 8.277190436
+        },
+        "resolvedOrigin": "Gerliswilstrasse 41, 6020 Emmenbrücke",
+        "originAddressId": "100189577",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 0.3235004123,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.073896519%2C8.277190436%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "emmenbruecke-riffigstrasse12-truvag",
@@ -3443,7 +5905,29 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "restricted",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 91,
+        "durationSeconds": 5430.3,
+        "distanceMeters": 6794.7,
+        "approximate": false,
+        "confirmed": true,
+        "originBasis": "address",
+        "originCoordinates": {
+          "latitude": 47.080816271,
+          "longitude": 8.269015347
+        },
+        "resolvedOrigin": "Riffigstrasse 12, 6020 Emmenbrücke",
+        "originAddressId": "102222132",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 24.51657052,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.080816271%2C8.269015347%3B47.03740692138672%2C8.292214393615723"
+      }
     }
   ]
 }
