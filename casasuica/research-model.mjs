@@ -7,11 +7,11 @@ export const SORT_LABELS = Object.freeze({ town: 'Cidade', rent: 'Preço', area:
 export function listingLink(value) {
     try {
         const url = new URL(value);
-        const path = url.pathname.toLowerCase().replace(/\/+$/, '');
-        if (url.protocol !== 'https:' || url.username || url.password || !path || /(?:^|\/)(?:trefferliste|resultats|listing-results|search|suche|freie-wohnungen)(?:\/|$)/.test(path) || url.searchParams.has('expired')) {
+        const path = decodeURIComponent(url.pathname).toLowerCase().replace(/\/+$/, '');
+        if (url.protocol !== 'https:' || url.username || url.password || !path || /(?:^|\/)(?:trefferliste|resultats|listing-results|search|suche)(?:\/|$)/.test(path) || url.searchParams.has('expired')) {
             return '';
         }
-        if (/\/(?:gemeinde|ort)-[^/]+$/.test(path) || /\/(?:mieten|rent|louer|immobilien|mietobjekte|wohnung|home|index\.html)$/.test(path)) {
+        if (/\/(?:gemeinde|ort)-[^/]+$/.test(path) || /\/(?:mieten|rent|louer|immobilien|mietobjekte|wohnung|freie-wohnungen|home|index\.html)$/.test(path)) {
             return '';
         }
         return url.href;

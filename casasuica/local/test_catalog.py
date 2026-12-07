@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from catalog import Catalog, main, listing_url
+from catalog import Catalog, ImageDownloader, main, listing_url
 from vision import COMPARE_SCHEMA, MODEL, analyze_gallery, compare_room_pair
 
 
@@ -41,6 +41,43 @@ def matching_bathroom(_prompt, schema, _photos):
     return photo_analysis()
 
 
+class RobotsTests(unittest.TestCase):
+    def downloader(self, robots):
+        downloader = ImageDownloader()
+        downloader.request = lambda *_: robots.encode()
+        return downloader
+
+    def test_prefers_more_specific_allow_and_disallow(self):
+        downloader = self.downloader(
+            "User-agent: *\nDisallow: /media/\nAllow: /media/images/offers/\n"
+            "Disallow: /media/images/offers/private/\n",
+        )
+        self.assertTrue(downloader.allowed("https://example.ch/media/images/offers/a.jpg"))
+        self.assertFalse(downloader.allowed("https://example.ch/media/images/other.jpg"))
+        self.assertFalse(downloader.allowed("https://example.ch/media/images/offers/private/a.jpg"))
+
+    def test_honors_deny_all_and_selects_explicit_product(self):
+        downloader = self.downloader("User-agent: *\nDisallow: /\n")
+        self.assertFalse(downloader.allowed("https://example.ch/media/image.jpg"))
+        self.assertFalse(downloader.allowed("https://example.ch/"))
+        downloader = self.downloader(
+            "User-agent: *\nAllow: /\nUser-agent: CASASUICACATALOG\nDisallow: /\n"
+            "User-agent: casasuicacatalog\nAllow: /public/\n",
+        )
+        self.assertFalse(downloader.allowed("https://example.ch/media/image.jpg"))
+        self.assertTrue(downloader.allowed("https://example.ch/public/image.jpg"))
+
+    def test_matches_wildcards_and_equivalent_escapes(self):
+        downloader = self.downloader(
+            "User-agent: *\nDisallow: /*.gif$\nDisallow: /offres/%C3%A9t%C3%A9\n"
+            "Allow: /offres/été/public\nDisallow: /offres/été/public\n",
+        )
+        self.assertFalse(downloader.allowed("https://example.ch/media/image.gif"))
+        self.assertTrue(downloader.allowed("https://example.ch/media/image.gif?width=200"))
+        self.assertFalse(downloader.allowed("https://example.ch/offres/%c3%a9t%c3%a9/private.jpg"))
+        self.assertTrue(downloader.allowed("https://example.ch/offres/%c3%a9t%c3%a9/public.jpg"))
+
+
 class CatalogTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
@@ -52,6 +89,14 @@ class CatalogTests(unittest.TestCase):
         for name in ("angle-1.png", "angle-2.png", "angle-3.png"):
             (self.root / name).write_bytes(PNG + name.encode())
         (self.root / "duplicate.png").write_bytes((self.root / "angle-1.png").read_bytes())
+
+    def test_private_coverage_requires_a_valid_summary(self):
+        path = self.catalog.path / "coverage.json"
+        self.assertIsNone(self.catalog.coverage())
+        path.write_text("invalid JSON")
+        self.assertIsNone(self.catalog.coverage())
+        path.write_text(json.dumps({"summary": {"organizations": 342}, "agencies": []}))
+        self.assertEqual(self.catalog.coverage()["summary"]["organizations"], 342)
 
     def test_exact_limit_accepted_other_conditions_rejected(self):
         self.catalog.import_row(listing(), self.manifest, None)
@@ -169,10 +214,12 @@ class VisionTests(unittest.TestCase):
 
     def test_missing_model_descriptions_fail_before_catalog_update(self):
         files = [{"id": "one"}, {"id": "two"}]
-        bad = photo_analysis()
-        bad["description"] = "1"
-        with self.assertRaises(ValueError):
-            analyze_gallery(files, lambda *_: bad)
+        for invalid in ("1", "Texto quebrado 混合文字 do modelo."):
+            with self.subTest(invalid=invalid):
+                bad = photo_analysis()
+                bad["description"] = invalid
+                with self.assertRaises(ValueError):
+                    analyze_gallery(files, lambda *_: bad)
 
     def test_repeated_category_in_a_photo_counts_one_room(self):
         files = [{"id": "one"}]
@@ -199,6 +246,14 @@ class VisionTests(unittest.TestCase):
         self.assertEqual(result["rooms"][0]["photoIds"], ["one", "two"])
         self.assertTrue(result["rooms"][1]["possibleDuplicate"])
         self.assertEqual(len(result["photos"]), 3)
+
+    def test_tub_and_shower_over_it_do_not_imply_a_separate_shower(self):
+        files = [{"id": "one"}, {"id": "two"}]
+        same = matching_bathroom(None, COMPARE_SCHEMA, files)
+        responses = iter([photo_analysis("tub"), photo_analysis("shower_over_tub"), same, same])
+        result = analyze_gallery(files, lambda *_: next(responses))
+        self.assertEqual(result["observedBathroomCount"], 1)
+        self.assertEqual(result["rooms"][0]["bathFixture"], "shower_over_tub")
 
     def test_conflicting_comparison_keeps_both_photos_unmerged(self):
         first, second = {"id": "one"}, {"id": "two"}

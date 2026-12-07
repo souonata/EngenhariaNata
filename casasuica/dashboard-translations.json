@@ -553,6 +553,8 @@
     "Outro ambiente": "Altro ambiente",
     "Ambiente indeterminado": "Ambiente da identificare",
     "Ducha independente visível": "Doccia separata visibile",
+    "A fonte publicou somente o exterior do edifício.": "La fonte ha pubblicato solo l’esterno dell’edificio.",
+    "Ducha sobre a banheira": "Doccia sopra la vasca",
     "Banheira visível": "Vasca da bagno visibile",
     "Ducha independente e banheira visíveis": "Doccia separata e vasca da bagno visibili",
     "Ducha ou banheira ainda indeterminada": "Doccia o vasca da verificare",
@@ -570,7 +572,18 @@
     "Pode ser outro ângulo de um ambiente já listado": "Potrebbe essere un’altra angolazione di un ambiente già elencato",
     "Depósito": "Ripostiglio",
     "Análise conferida visualmente": "Analisi verificata visivamente",
-    "Estimativa da IA, a conferir": "Stima dell’IA da verificare"
+    "Estimativa da IA, a conferir": "Stima dell’IA da verificare",
+    "Cantão de Lucerna": "Cantone di Lucerna",
+    "{listings} anúncios com link individual em {towns} localidades.": "{listings} annunci con link diretto in {towns} località.",
+    "{agencies} organizações no inventário · {sites} sites consultados nesta rodada.": "{agencies} organizzazioni nell’inventario · {sites} siti consultati in questa verifica.",
+    "{galleries} anúncios com galeria local · {analyses} com análise visual.": "{galleries} annunci con galleria locale · {analyses} con analisi visiva.",
+    "Relatório de cobertura · JSON": "Rapporto sulla copertura · JSON",
+    "Galeria ilustrativa do anunciante": "Galleria illustrativa dell’inserzionista",
+    "Cópia da galeria restrita na fonte": "Copia della galleria limitata dalla fonte",
+    "Galeria aguardando verificação": "Galleria in attesa di verifica",
+    "Galeria indisponível": "Galleria non disponibile",
+    "Imediata": "Disponibilità immediata",
+    "Fonte do preço ↗": "Fonte del prezzo ↗"
   },
   "sv-SE": {
     "Casa Suíça — Nosso próximo lar": "Hem i Schweiz — Vårt nästa hem",
@@ -1126,6 +1139,8 @@
     "Outro ambiente": "Annat utrymme",
     "Ambiente indeterminado": "Oidentifierat rum",
     "Ducha independente visível": "Separat dusch syns",
+    "A fonte publicou somente o exterior do edifício.": "Källan har bara publicerat bilder av byggnadens utsida.",
+    "Ducha sobre a banheira": "Dusch över badkaret",
     "Banheira visível": "Badkar syns",
     "Ducha independente e banheira visíveis": "Separat dusch och badkar syns",
     "Ducha ou banheira ainda indeterminada": "Dusch eller badkar behöver bekräftas",
@@ -1143,6 +1158,17 @@
     "Pode ser outro ângulo de um ambiente já listado": "Kan vara en annan vinkel av ett rum som redan visas",
     "Depósito": "Förråd",
     "Análise conferida visualmente": "Analysen har granskats visuellt",
-    "Estimativa da IA, a conferir": "AI-uppskattning att kontrollera"
+    "Estimativa da IA, a conferir": "AI-uppskattning att kontrollera",
+    "Cantão de Lucerna": "Kantonen Luzern",
+    "{listings} anúncios com link individual em {towns} localidades.": "{listings} annonser med direktlänk på {towns} orter.",
+    "{agencies} organizações no inventário · {sites} sites consultados nesta rodada.": "{agencies} organisationer i registret · {sites} webbplatser kontrollerade denna gång.",
+    "{galleries} anúncios com galeria local · {analyses} com análise visual.": "{galleries} annonser med lokalt bildgalleri · {analyses} med bildanalys.",
+    "Relatório de cobertura · JSON": "Rapport om täckning · JSON",
+    "Galeria ilustrativa do anunciante": "Annonsörens exempelbilder",
+    "Cópia da galeria restrita na fonte": "Källan begränsar kopiering av galleriet",
+    "Galeria aguardando verificação": "Galleriet väntar på kontroll",
+    "Galeria indisponível": "Galleriet är inte tillgängligt",
+    "Imediata": "Tillgänglig direkt",
+    "Fonte do preço ↗": "Källa för hyran ↗"
   }
 }

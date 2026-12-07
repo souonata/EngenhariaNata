@@ -79,7 +79,11 @@ for (const locale of Object.keys(expected)) {
         assert.equal(doc.getElementById('budgetstat').textContent, 'CHF ' + new Intl.NumberFormat(locale).format(3500));
         assert.ok(doc.getElementById('research-caption').textContent.includes('CHF'));
         assert.equal(JSON.parse(dashboard.window.localStorage.getItem('casa-suica-v1')).researchCatalog.rows.length, research.rows.length + current.rows.length);
-        assert.equal(doc.querySelectorAll('#research-rows a[href^="https://"]').length, current.rows.length);
+        const listingText = translations[locale]?.['Ver anúncio ↗'] ?? 'Ver anúncio ↗';
+        const links = [...doc.querySelectorAll('#research-rows a')]
+            .filter(link => link.textContent === listingText)
+            .map(link => link.getAttribute('href'));
+        assert.deepEqual(links.sort(), current.rows.map(row => listingLink(row.url)).sort());
         host.window.close(); dashboard.window.close();
     });
 }
