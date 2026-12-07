@@ -4,10 +4,13 @@ import { readFileSync } from 'node:fs';
 import { JSDOM } from '../local/node_modules/jsdom/lib/api.js';
 import { i18n } from '../src/core/i18n.js';
 import { buildDashboardDocument } from './dashboard-document.mjs';
+import { listingLink } from './research-model.mjs';
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const template = read('./dashboard-source.txt');
 const research = JSON.parse(read('./research-data.json'));
+const current = JSON.parse(read('./current-listings.json'));
+const currentTranslations = JSON.parse(read('./current-listings-translations.json'));
 const model = read('./research-model.mjs');
 const localization = read('./dashboard-localization.mjs');
 const translations = JSON.parse(read('./dashboard-translations.json'));
@@ -25,7 +28,7 @@ function create(locale, saved) {
         }
     } });
 }
-function fromHost(language, switchBeforeUnlock) {
+async function fromHost(language, switchBeforeUnlock) {
     const host = new JSDOM(read('./index.html'), { url: 'https://engnata.eu/casasuica/', runScripts: 'outside-only' });
     const descriptors = Object.fromEntries(['window', 'document', 'sessionStorage'].map(name => [name, Object.getOwnPropertyDescriptor(globalThis, name)]));
     try {
@@ -40,7 +43,7 @@ function fromHost(language, switchBeforeUnlock) {
                     i18n.inicializar(this.config.traducoes); this.config.callbacks.aoInicializar();
                 }
             },
-            i18n, traducoes: gateTranslations, dashboardTemplate: template, research, researchModel: model, localization, translations, buildDashboardDocument
+            i18n, traducoes: gateTranslations, dashboardTemplate: template, research, current, currentTranslations, researchModel: model, localization, translations, buildDashboardDocument, listingLink
         });
         // Run the actual gate code; only shared boot/theme/network setup is replaced.
         host.window.eval(read('./casasuica-script.js').replace(/^import .*;\n/gm, ''));
@@ -49,6 +52,7 @@ function fromHost(language, switchBeforeUnlock) {
         }
         host.window.document.getElementById('swiss-password').value = 'swiss';
         host.window.document.getElementById('swiss-gate').dispatchEvent(new host.window.Event('submit', { cancelable: true }));
+        await Promise.resolve();
         const source = host.window.document.getElementById('swiss-frame').srcdoc;
         return { host, dashboard: new JSDOM(source, { url: 'https://engnata.eu/casasuica/', runScripts: 'dangerously' }) };
     } finally {
@@ -62,8 +66,8 @@ function fromHost(language, switchBeforeUnlock) {
     }
 }
 for (const locale of Object.keys(expected)) {
-    test('inherits engnata.eu session language through the real unlock code: ' + locale, () => {
-        const { host, dashboard } = fromHost(locale), doc = dashboard.window.document;
+    test('inherits engnata.eu session language through the real unlock code: ' + locale, async () => {
+        const { host, dashboard } = await fromHost(locale), doc = dashboard.window.document;
         assert.equal(host.window.document.documentElement.lang, locale);
         assert.equal(host.window.document.title, gateTranslations[locale].documentTitle);
         assert.equal(doc.documentElement.lang, locale);
@@ -72,14 +76,15 @@ for (const locale of Object.keys(expected)) {
         assert.equal(doc.querySelector('#filter option[value="Salvo"]').textContent, expected[locale].saved);
         assert.ok(doc.querySelector('[data-sort="rent"]').getAttribute('aria-label').includes(expected[locale].rent));
         assert.equal(doc.querySelectorAll('#quick-portals a').length, 4);
-        assert.equal(doc.getElementById('budgetstat').textContent, 'EUR ' + new Intl.NumberFormat(locale).format(3000));
+        assert.equal(doc.getElementById('budgetstat').textContent, 'CHF ' + new Intl.NumberFormat(locale).format(3500));
         assert.ok(doc.getElementById('research-caption').textContent.includes('CHF'));
-        assert.equal(JSON.parse(dashboard.window.localStorage.getItem('casa-suica-v1')).researchCatalog.rows.length, research.rows.length);
+        assert.equal(JSON.parse(dashboard.window.localStorage.getItem('casa-suica-v1')).researchCatalog.rows.length, research.rows.length + current.rows.length);
+        assert.equal(doc.querySelectorAll('#research-rows a[href^="https://"]').length, current.rows.length);
         host.window.close(); dashboard.window.close();
     });
 }
-test('reads the latest host selection at unlock, including a gate language change', () => {
-    const { host, dashboard } = fromHost('it-IT', 'sv-SE');
+test('reads the latest host selection at unlock, including a gate language change', async () => {
+    const { host, dashboard } = await fromHost('it-IT', 'sv-SE');
     assert.equal(dashboard.window.document.documentElement.lang, 'sv-SE');
     assert.equal(dashboard.window.document.querySelector('h1').textContent, expected['sv-SE'].heading);
     host.window.close(); dashboard.window.close();
@@ -174,7 +179,7 @@ test('a database refresh still translates untouched generated notes saved on an 
     const initial = create('pt-BR');
     initial.window.saveResearch(research.rows[0].id);
     const saved = JSON.parse(initial.window.localStorage.getItem('casa-suica-v1'));
-    saved.list[0].notes = saved.list[0].notes.replace('Pesquisa de ' + research.checkedAt, 'Pesquisa de 31/10/2026');
+    saved.list[0].notes = saved.list[0].notes.replace(/^Pesquisa de \d{2}\/\d{2}\/\d{4}/, 'Pesquisa de 31/10/2026');
     initial.window.close();
     const localized = create('it-IT', JSON.stringify(saved));
     const text = localized.window.document.getElementById('allentries').textContent;

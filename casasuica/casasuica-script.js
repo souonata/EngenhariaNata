@@ -2,10 +2,55 @@ import { App, i18n } from '../src/core/app.js';
 import traducoes from '../src/i18n/casasuica.json';
 import dashboardTemplate from './dashboard-source.txt?raw';
 import research from './research-data.json';
+import current from './current-listings.json';
 import researchModel from './research-model.mjs?raw';
 import localization from './dashboard-localization.mjs?raw';
 import translations from './dashboard-translations.json';
+import currentTranslations from './current-listings-translations.json';
 import { buildDashboardDocument } from './dashboard-document.mjs';
+import { listingLink } from './research-model.mjs';
+
+async function loadResearch() {
+    let rows = [];
+    let localCatalog = false;
+    if (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
+        try {
+            const response = await fetch('/casasuica/_catalog.json', { cache: 'no-store', signal: AbortSignal.timeout(3000) });
+            if (response.ok && response.headers.get('content-type')?.includes('application/json')) {
+                const catalog = await response.json();
+                if (Array.isArray(catalog.rows)) {
+                    rows = catalog.rows;
+                    localCatalog = true;
+                }
+            }
+        } catch {
+            // The public snapshot also works when the local catalog is unavailable.
+        }
+    }
+
+    const active = new Map(current.rows.map(row => [listingLink(row.url), { ...row, checkedAt: row.checkedAt || current.checkedAt }]));
+    for (const row of rows) {
+        const url = listingLink(row?.url);
+        if (url && row.linkStatus === 'verified') {
+            active.set(url, { ...row, id: active.get(url)?.id ?? row.id });
+        }
+    }
+    const archive = research.rows.map(row => ({
+        ...row,
+        archiveOnly: true,
+        linkStatus: listingLink(row.url) ? 'unverified' : 'generic'
+    }));
+    return {
+        ...research,
+        ...current,
+        scope: 'Cantão de Lucerna, com anúncios verificados em 14 localidades',
+        coverageNote: 'Consulta inicial de 25 anúncios em 14 localidades. A cobertura depende das fontes consultadas e dos feeds disponíveis.',
+        version: '2026-12-07',
+        localCatalog,
+        sources: [...(current.sources || []), ...research.sources],
+        rows: [...active.values(), ...archive]
+    };
+}
 
 // Convenience gate for a static app. Passwords and browser data are not sent to a server.
 class CasaSuicaApp extends App {
@@ -24,7 +69,9 @@ class CasaSuicaApp extends App {
         const shell = document.getElementById('swiss-shell');
         const dashboard = document.getElementById('swiss-dashboard');
         const frame = document.getElementById('swiss-frame');
+        let unlockRequest = 0;
         const lock = () => {
+            unlockRequest++;
             form.reset();
             password.removeAttribute('aria-invalid');
             error.hidden = true;
@@ -36,7 +83,7 @@ class CasaSuicaApp extends App {
         };
 
         lock();
-        form.addEventListener('submit', event => {
+        form.addEventListener('submit', async event => {
             event.preventDefault();
             const valid = password.value === 'swiss';
             password.value = '';
@@ -48,9 +95,15 @@ class CasaSuicaApp extends App {
             }
             password.removeAttribute('aria-invalid');
             error.hidden = true;
+            const locale = i18n.obterIdiomaAtual();
+            const request = ++unlockRequest;
+            const catalog = await loadResearch();
+            if (request !== unlockRequest) {
+                return;
+            }
             frame.srcdoc = buildDashboardDocument({
-                template: dashboardTemplate, research, model: researchModel,
-                localization, translations, locale: i18n.obterIdiomaAtual()
+                template: dashboardTemplate, research: catalog, model: researchModel,
+                localization, locale, translations: { [locale]: { ...translations[locale], ...currentTranslations[locale] } }
             });
             shell.hidden = true;
             dashboard.hidden = false;
