@@ -1,5 +1,8 @@
 {
   "it-IT": {
+    "Até {minutes} min a pé de {name} · {address}": "Fino a {minutes} min a piedi da {name} · {address}",
+    "Os tempos são estimados pela rede de caminhada do OpenStreetMap a partir do endereço do imóvel.": "I tempi sono stimati sulla rete pedonale di OpenStreetMap a partire dall’indirizzo dell’alloggio.",
+    "Nenhum anúncio atende aos filtros selecionados.": "Nessun annuncio corrisponde ai filtri selezionati.",
     "Casa Suíça — Nosso próximo lar": "Casa Svizzera — La nostra prossima casa",
     "Casa Suíça": "Casa Svizzera",
     "Um novo capítulo, juntos.": "Un nuovo capitolo, insieme.",
@@ -586,6 +589,9 @@
     "Fonte do preço ↗": "Fonte del prezzo ↗"
   },
   "sv-SE": {
+    "Até {minutes} min a pé de {name} · {address}": "Högst {minutes} min till fots till {name} · {address}",
+    "Os tempos são estimados pela rede de caminhada do OpenStreetMap a partir do endereço do imóvel.": "Tiderna uppskattas via gångvägnätet i OpenStreetMap från bostadens adress.",
+    "Nenhum anúncio atende aos filtros selecionados.": "Inga annonser matchar de valda filtren.",
     "Casa Suíça — Nosso próximo lar": "Hem i Schweiz — Vårt nästa hem",
     "Casa Suíça": "Hem i Schweiz",
     "Um novo capítulo, juntos.": "Ett nytt kapitel, tillsammans.",

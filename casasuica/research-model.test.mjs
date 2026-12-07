@@ -1,11 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluateProperty as evaluateModel, filterResearchRows as filterModel, DEFAULT_FILTERS as WALK_DEFAULT_FILTERS, estimateBicycleMinutes } from './research-model.mjs';
+import { evaluateProperty as evaluateModel, filterResearchRows as filterModel, DEFAULT_FILTERS as WALK_DEFAULT_FILTERS, estimateBicycleMinutes, withinWalkingScope } from './research-model.mjs';
 // Existing transit/currency cases keep their original explicit search scenario.
 const DEFAULT_FILTERS = { ...WALK_DEFAULT_FILTERS, travelMode: 'transit', maxMinutes: 45, leaseMonths: '0' };
 const evaluateProperty = (row, filters = DEFAULT_FILTERS) => evaluateModel(row, filters);
 const filterResearchRows = (rows, filters = DEFAULT_FILTERS) => filterModel(rows, filters);
 const row = { id: 'a', town: 'Horw', rent: 2758.2, totalConfirmed: true, bedrooms: 2, bathrooms: 1, garden: 'Privativo com área verde', pets: 'Sim', commute: { minutes: 45, confirmed: true }, availabilityStatus: 'observado' };
+test('workplace scope includes exactly one hour on foot and requires a routed address at the workplace destination', () => {
+    const destination = { latitude: 47.0374, longitude: 8.2922 };
+    const ref = { destination, maxMinutes: 60 };
+    const walk = { durationSeconds: 3600, minutes: 60, confirmed: true, approximate: false, originBasis: 'address', destinationCoordinates: destination };
+    assert.equal(withinWalkingScope({ walk }, ref), true);
+    for (const invalid of [null, { ...walk, durationSeconds: 3600.1, minutes: 61 },
+        { ...walk, approximate: true }, { ...walk, originBasis: 'city-center' },
+        { ...walk, destinationCoordinates: { ...destination, latitude: 47.038 } }]) {
+        assert.equal(withinWalkingScope({ walk: invalid }, ref), false);
+    }
+});
 test('EUR 3000 converts to CHF 2758.20; both exact limits are inclusive', () => assert.equal(evaluateProperty(row).confirmed, true));
 test('CHF 2758.21 exceeds the EUR limit', () => assert.ok(evaluateProperty({ ...row, rent: 2758.21 }).excluded.includes('Acima do preço máximo')));
 test('CHF filter does not apply currency conversion', () => assert.equal(evaluateProperty({ ...row, rent: 3000 }, { ...DEFAULT_FILTERS, currency: 'CHF' }).confirmed, true));

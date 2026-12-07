@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { JSDOM } from '../local/node_modules/jsdom/lib/api.js';
 import { i18n } from '../src/core/i18n.js';
 import { buildDashboardDocument } from './dashboard-document.mjs';
-import { listingLink } from './research-model.mjs';
+import { listingLink, walkingRouteTo, withinWalkingScope } from './research-model.mjs';
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const template = read('./dashboard-source.txt');
@@ -43,7 +43,7 @@ async function fromHost(language, switchBeforeUnlock) {
                     i18n.inicializar(this.config.traducoes); this.config.callbacks.aoInicializar();
                 }
             },
-            i18n, traducoes: gateTranslations, dashboardTemplate: template, research, current, currentTranslations, researchModel: model, localization, translations, buildDashboardDocument, listingLink
+            i18n, traducoes: gateTranslations, dashboardTemplate: template, research, current, currentTranslations, researchModel: model, localization, translations, buildDashboardDocument, listingLink, walkingRouteTo, withinWalkingScope
         });
         // Run the actual gate code; only shared boot/theme/network setup is replaced.
         host.window.eval(read('./casasuica-script.js').replace(/^import .*;\n/gm, ''));
@@ -78,12 +78,15 @@ for (const locale of Object.keys(expected)) {
         assert.equal(doc.querySelectorAll('#quick-portals a').length, 4);
         assert.equal(doc.getElementById('budgetstat').textContent, 'CHF ' + new Intl.NumberFormat(locale).format(3500));
         assert.ok(doc.getElementById('research-caption').textContent.includes('CHF'));
-        assert.equal(JSON.parse(dashboard.window.localStorage.getItem('casa-suica-v1')).researchCatalog.rows.length, research.rows.length + current.rows.length);
+        const inRange = current.rows.filter(row => withinWalkingScope(row, current.walkingReference));
+        assert.ok(inRange.length > 0 && inRange.length < current.rows.length);
+        assert.equal(JSON.parse(dashboard.window.localStorage.getItem('casa-suica-v1')).researchCatalog.rows.length, inRange.length);
+        assert.match(doc.getElementById('research-destination').textContent, /Lam Research.*Langsägestrasse 2/);
         const listingText = translations[locale]?.['Ver anúncio ↗'] ?? 'Ver anúncio ↗';
         const links = [...doc.querySelectorAll('#research-rows a')]
             .filter(link => link.textContent === listingText)
             .map(link => link.getAttribute('href'));
-        assert.deepEqual(links.sort(), current.rows.map(row => listingLink(row.url)).sort());
+        assert.deepEqual(links.sort(), inRange.map(row => listingLink(row.url)).sort());
         host.window.close(); dashboard.window.close();
     });
 }
