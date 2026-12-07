@@ -57,7 +57,9 @@ async function loadResearch() {
             listings: available.length,
             towns: new Set(available.map(row => row.town)).size,
             galleries: available.filter(row => row.analysis?.photos?.length).length,
-            analyses: available.filter(row => row.analysis?.status === 'ready').length
+            analyses: available.filter(row => row.analysis?.status === 'ready').length,
+            reviewedInteriors: available.filter(row => row.interiorReview).length,
+            knownFixtures: available.filter(row => row.interiorReview?.fixture && row.interiorReview.fixture !== 'unknown').length
         },
         version: '2026-12-07',
         localCatalog,

@@ -1,5 +1,15 @@
 {
   "it-IT": {
+    "Fotografia de {name}": "Fotografia di {name}",
+    "Ducha independente": "Doccia separata",
+    "Banheira": "Vasca da bagno",
+    "Ducha independente e banheira": "Doccia separata e vasca",
+    "Tipo de banho a confirmar": "Tipo di bagno da verificare",
+    "Ficha indisponível na revisão mais recente": "Annuncio non disponibile all’ultima verifica",
+    "Fonte da conferência {n} ↗": "Fonte della verifica {n} ↗",
+    "Conferência de ambientes e banho": "Verifica di ambienti e bagno",
+    "Fotos conferidas na fonte": "Foto verificate alla fonte",
+    "{reviewed} imóveis revisados · {known} com ducha ou banheira identificada.": "{reviewed} alloggi verificati · in {known} è stata identificata una doccia o una vasca.",
     "Até {minutes} min a pé de {name} · {address}": "Fino a {minutes} min a piedi da {name} · {address}",
     "Caminhada estimada pela rede do OpenStreetMap. O símbolo ≈ indica partida no centro da localidade.": "Percorso a piedi stimato sulla rete di OpenStreetMap. Il simbolo ≈ indica la partenza dal centro della località.",
     "Caminhada aproximada a partir do centro da localidade": "Percorso a piedi approssimativo dal centro della località",
@@ -591,6 +601,16 @@
     "Fonte do preço ↗": "Fonte del prezzo ↗"
   },
   "sv-SE": {
+    "Fotografia de {name}": "Fotografi av {name}",
+    "Ducha independente": "Separat dusch",
+    "Banheira": "Badkar",
+    "Ducha independente e banheira": "Separat dusch och badkar",
+    "Tipo de banho a confirmar": "Typ av badutrustning behöver bekräftas",
+    "Ficha indisponível na revisão mais recente": "Annonsen var inte tillgänglig vid senaste kontrollen",
+    "Fonte da conferência {n} ↗": "Källa för kontroll {n} ↗",
+    "Conferência de ambientes e banho": "Kontroll av rum och badutrustning",
+    "Fotos conferidas na fonte": "Bilder granskade hos källan",
+    "{reviewed} imóveis revisados · {known} com ducha ou banheira identificada.": "{reviewed} bostäder granskade · dusch eller badkar identifierat i {known}.",
     "Até {minutes} min a pé de {name} · {address}": "Högst {minutes} min till fots till {name} · {address}",
     "Caminhada estimada pela rede do OpenStreetMap. O símbolo ≈ indica partida no centro da localidade.": "Gångtiden uppskattas med OpenStreetMaps gångvägnät. Symbolen ≈ anger start i ortens centrum.",
     "Caminhada aproximada a partir do centro da localidade": "Ungefärlig gångtid från ortens centrum",

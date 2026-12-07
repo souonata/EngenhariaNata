@@ -180,6 +180,10 @@ _Última atualização: 2026-12-07_
 - **Casa Suíça 1.9.1 (2026-12-07)** calcula a caminhada desde o centro da localidade para
   os anúncios sem rota pelo endereço. O símbolo ≈ identifica a estimativa no painel.
   Rotas pelo endereço têm prioridade e o limite de 60 minutos se aplica às duas origens.
+- **Casa Suíça 1.10.0 (2026-12-07)** registra a conferência de ambientes e banho dos
+  37 imóveis no limite de caminhada. A ficha mostra a classificação, as fontes e, quando
+  há fotos da unidade, a contagem mínima observada. Fotos de unidades semelhantes não
+  confirmam os equipamentos do imóvel anunciado.
 - **Custo de Vida suíço 1.1.1 (2026-12-07):** ação na aba Premissas para aplicar
   CHF 2.500 de aluguel base a um orçamento salvo, com recálculo de totais e projeções.
   Os CHF 250 de encargos continuam em campo próprio. Coberto pelo teste do painel.
