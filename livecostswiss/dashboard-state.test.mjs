@@ -21,8 +21,13 @@ function change(w, id, value, event = 'input') {
     field.value = value;
     field.dispatchEvent(new w.Event(event));
 }
+function amount(element) {
+    return Number(element.textContent.replace(/[^\d-]/g, ''));
+}
 test('dashboard renders costs, pie and salary scenarios without remote dependencies', () => {
     const dom = dashboard(), w = dom.window, doc = w.document;
+    assert.equal(doc.getElementById('kb-rent').value, '2500');
+    assert.equal(amount(doc.querySelector('#kb-cost-table td')), 2500);
     assert.match(doc.getElementById('kb-net').textContent, /6.689/);
     assert.match(doc.getElementById('kb-cost-total').textContent, /5.846/);
     assert.ok(doc.querySelectorAll('#kb-cost-table tr').length >= 20);
@@ -54,6 +59,27 @@ test('theme, rent, family and custom costs survive reopening without touching Ca
     assert.equal(d.documentElement.dataset.kbTheme, 'light');
     change(reopened.window, 'kb-theme', 'auto', 'change');
     assert.equal(d.documentElement.hasAttribute('data-kb-theme'), false);
+    reopened.window.close();
+});
+test('default rent action recalculates and saves CHF 2,500 with the existing budget', () => {
+    const saved = JSON.stringify({ privateContent: { rent: 2100, child: 1, fx: 1 } });
+    const dom = dashboard(saved), w = dom.window, doc = w.document;
+    const total = '#kb-cost-total th.kb-num';
+    const savings = doc.getElementById('kb-save');
+    const previousCost = amount(doc.querySelector(total));
+    const previousSavings = amount(savings);
+    assert.equal(doc.getElementById('kb-rent').value, '2100');
+    doc.getElementById('kb-default-rent').click();
+    assert.equal(doc.getElementById('kb-rent').value, '2500');
+    assert.equal(amount(doc.querySelector(total)), previousCost + 400);
+    assert.equal(amount(savings), previousSavings - 400);
+    const updated = w.localStorage.getItem('livecost-swiss-v1');
+    assert.equal(JSON.parse(updated).modelContent.rentCHF, 2500);
+    dom.window.close();
+    const reopened = dashboard(updated);
+    assert.equal(reopened.window.document.getElementById('kb-rent').value, '2500');
+    assert.equal(reopened.window.document.getElementById('kb-child').value, '1');
+    assert.equal(reopened.window.document.getElementById('kb-fx').value, '1');
     reopened.window.close();
 });
 test('malformed stored JSON falls back to usable defaults', () => {
