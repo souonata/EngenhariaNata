@@ -42,6 +42,21 @@ test('workplace scope migrates saved commute settings and keeps the active limit
     dom.window.close();
 });
 
+test('walking estimates from locality centers show an approximation and the origin of the route', () => {
+    const row = {
+        ...data.rows[0], id: 'locality-center', rent: 1500, availabilityStatus: 'ativo',
+        walk: { minutes: 55, approximate: true, confirmed: false, originBasis: 'city-center', resolvedOrigin: 'Obernau' }
+    };
+    const dom = create(null, 'pt-BR', { ...data, rows: [row], workplaceWalk: true, walkingReference: { ...data.walkingReference, maxMinutes: 60 } });
+    const { document } = dom.window;
+    const listing = document.querySelector('[data-property-id="locality-center"]');
+    assert.equal(listing.querySelector('[data-column="walk"]').textContent, '≈ 55 min');
+    assert.match(listing.textContent, /Caminhada aproximada a partir do centro da localidade/);
+    assert.match(listing.querySelector('details').textContent, /Origem estimada: Obernau/);
+    assert.match(document.getElementById('research-method').textContent, /símbolo ≈ indica partida no centro da localidade/);
+    dom.window.close();
+});
+
 test('local source coverage distinguishes the agency inventory from analyzed galleries', () => {
     const research = {
         ...data, localCatalog: true,

@@ -1,7 +1,9 @@
 {
   "it-IT": {
     "Até {minutes} min a pé de {name} · {address}": "Fino a {minutes} min a piedi da {name} · {address}",
-    "Os tempos são estimados pela rede de caminhada do OpenStreetMap a partir do endereço do imóvel.": "I tempi sono stimati sulla rete pedonale di OpenStreetMap a partire dall’indirizzo dell’alloggio.",
+    "Caminhada estimada pela rede do OpenStreetMap. O símbolo ≈ indica partida no centro da localidade.": "Percorso a piedi stimato sulla rete di OpenStreetMap. Il simbolo ≈ indica la partenza dal centro della località.",
+    "Caminhada aproximada a partir do centro da localidade": "Percorso a piedi approssimativo dal centro della località",
+    "Origem estimada: {origin}": "Partenza stimata: {origin}",
     "Nenhum anúncio atende aos filtros selecionados.": "Nessun annuncio corrisponde ai filtri selezionati.",
     "Casa Suíça — Nosso próximo lar": "Casa Svizzera — La nostra prossima casa",
     "Casa Suíça": "Casa Svizzera",
@@ -590,7 +592,9 @@
   },
   "sv-SE": {
     "Até {minutes} min a pé de {name} · {address}": "Högst {minutes} min till fots till {name} · {address}",
-    "Os tempos são estimados pela rede de caminhada do OpenStreetMap a partir do endereço do imóvel.": "Tiderna uppskattas via gångvägnätet i OpenStreetMap från bostadens adress.",
+    "Caminhada estimada pela rede do OpenStreetMap. O símbolo ≈ indica partida no centro da localidade.": "Gångtiden uppskattas med OpenStreetMaps gångvägnät. Symbolen ≈ anger start i ortens centrum.",
+    "Caminhada aproximada a partir do centro da localidade": "Ungefärlig gångtid från ortens centrum",
+    "Origem estimada: {origin}": "Beräknad startpunkt: {origin}",
     "Nenhum anúncio atende aos filtros selecionados.": "Inga annonser matchar de valda filtren.",
     "Casa Suíça — Nosso próximo lar": "Hem i Schweiz — Vårt nästa hem",
     "Casa Suíça": "Hem i Schweiz",

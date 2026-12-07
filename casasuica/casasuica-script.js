@@ -38,8 +38,9 @@ async function loadResearch() {
         if (url && (row.linkStatus === 'verified' || active.has(row.id))) {
             const id = idsByUrl.get(url) ?? row.id;
             const snapshot = active.get(id);
-            const walk = walkingRouteTo(row.walk, walkingReference) ? row.walk :
-                row.address === snapshot?.address ? snapshot?.walk : undefined;
+            const snapshotWalk = row.address === snapshot?.address && walkingRouteTo(snapshot?.walk, walkingReference) ? snapshot.walk : undefined;
+            const localWalk = walkingRouteTo(row.walk, walkingReference) ? row.walk : undefined;
+            const walk = snapshotWalk?.confirmed && !localWalk?.confirmed ? snapshotWalk : localWalk ?? snapshotWalk;
             active.set(id, { ...snapshot, ...row, id, walk });
         }
     }

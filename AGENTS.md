@@ -177,6 +177,9 @@ _Última atualização: 2026-12-07_
   com trajeto de até 60 minutos a pé da Lam Research, Langsägestrasse 2, Kriens. A rota usa
   o endereço oficial da entrada, o cadastro suíço de endereços e a rede pedonal do
   OpenStreetMap. O SQLite, as galerias e a seleção pessoal preservam seus dados.
+- **Casa Suíça 1.9.1 (2026-12-07)** calcula a caminhada desde o centro da localidade para
+  os anúncios sem rota pelo endereço. O símbolo ≈ identifica a estimativa no painel.
+  Rotas pelo endereço têm prioridade e o limite de 60 minutos se aplica às duas origens.
 - **Custo de Vida suíço 1.1.1 (2026-12-07):** ação na aba Premissas para aplicar
   CHF 2.500 de aluguel base a um orçamento salvo, com recálculo de totais e projeções.
   Os CHF 250 de encargos continuam em campo próprio. Coberto pelo teste do painel.

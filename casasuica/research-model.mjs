@@ -6,9 +6,10 @@ export const SORT_LABELS = Object.freeze({ town: 'Cidade', rent: 'Preço', area:
 
 export function walkingRouteTo(walk, reference) {
     const destination = reference?.destination;
+    const fromAddress = walk?.originBasis === 'address' && walk.confirmed === true && walk.approximate === false;
+    const fromCenter = walk?.originBasis === 'city-center' && walk.confirmed === false && walk.approximate === true;
     return Number.isFinite(destination?.latitude) && Number.isFinite(destination?.longitude) &&
-        walk?.confirmed === true && walk.approximate === false &&
-        walk.originBasis === 'address' && Number.isFinite(walk.durationSeconds) && walk.durationSeconds >= 0 &&
+        (fromAddress || fromCenter) && Number.isFinite(walk.durationSeconds) && walk.durationSeconds >= 0 &&
         walk.minutes === Math.ceil(walk.durationSeconds / 60) &&
         walk.destinationCoordinates?.latitude === destination.latitude &&
         walk.destinationCoordinates?.longitude === destination.longitude;
@@ -162,7 +163,11 @@ export function evaluateProperty(row, filters = DEFAULT_FILTERS) {
     const within = known.filter(c => c.minutes <= Number(filters.maxMinutes));
     if (within.length) {
         if (!within.some(c => c.confirmed && !c.approximate)) {
-            pending.push(travelMode === 'walk' ? 'Caminhada aproximada: origem sem endereço exato' : travelMode === 'bike' ? 'Tempo de bicicleta aproximado' : 'Tempo aproximado / trecho desde a porta não verificado');
+            if (travelMode === 'walk') {
+                pending.push(row.walk?.originBasis === 'city-center' ? 'Caminhada aproximada a partir do centro da localidade' : 'Caminhada aproximada: origem sem endereço exato');
+            } else {
+                pending.push(travelMode === 'bike' ? 'Tempo de bicicleta aproximado' : 'Tempo aproximado / trecho desde a porta não verificado');
+            }
         }
     } else if (known.length === choices.length) {
         excluded.push('Trajeto consultado acima do limite');

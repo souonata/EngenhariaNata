@@ -12,7 +12,8 @@
     "checkedAt": "2026-12-07",
     "source": "https://routing.openstreetmap.de/",
     "addressSource": "https://api3.geo.admin.ch/rest/services/ech/MapServer/ch.swisstopo.amtliches-gebaeudeadressverzeichnis/100217183",
-    "method": "OSRM pedestrian network from official Swiss building addresses; for grouped listings the longest route is retained; seconds rounded up to whole minutes"
+    "method": "OSRM pedestrian network from official Swiss building addresses or swissNAMES3D locality centers. Center routes are approximate. For grouped addresses the longest route is retained. Seconds are rounded up to whole minutes.",
+    "localitySource": "https://www.swisstopo.admin.ch/en/landscape-model-swissnames3d-update-20260429"
   },
   "rows": [
     {
@@ -905,7 +906,30 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Sursee"
+      "municipality": "Sursee",
+      "walk": {
+        "minutes": 341,
+        "durationSeconds": 20402,
+        "distanceMeters": 25507.8,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.17356491088867,
+          "longitude": 8.105998992919922
+        },
+        "resolvedOrigin": "Sursee",
+        "originPlaceId": "385896",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Sursee&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 12.54666837,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.17356491088867%2C8.105998992919922%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "wolhusen-maisonette-betterhomes1420695",
@@ -930,7 +954,30 @@
       "checkedAt": "07/12/2026",
       "garden": "Compartilhado",
       "mediaStatus": "pending",
-      "municipality": "Wolhusen"
+      "municipality": "Wolhusen",
+      "walk": {
+        "minutes": 266,
+        "durationSeconds": 15903.9,
+        "distanceMeters": 19595.9,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.05911636352539,
+          "longitude": 8.072416305541992
+        },
+        "resolvedOrigin": "Wolhusen",
+        "originPlaceId": "247884",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Wolhusen&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 23.6605697,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.05911636352539%2C8.072416305541992%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "meggen-altegghalde1-immomax",
@@ -1002,7 +1049,30 @@
       "checkedAt": "07/12/2026",
       "garden": "Privativo com área verde",
       "mediaStatus": "pending",
-      "municipality": "Schongau"
+      "municipality": "Schongau",
+      "walk": {
+        "minutes": 418,
+        "durationSeconds": 25058.7,
+        "distanceMeters": 31553.2,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.26716995239258,
+          "longitude": 8.265327453613281
+        },
+        "resolvedOrigin": "Schongau",
+        "originPlaceId": "110093",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Schongau&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 2.149096843,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.26716995239258%2C8.265327453613281%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "doppleschwand-homegate4003621490",
@@ -1027,7 +1097,30 @@
       "checkedAt": "07/12/2026",
       "garden": "Privativo com área verde",
       "mediaStatus": "pending",
-      "municipality": "Doppleschwand"
+      "municipality": "Doppleschwand",
+      "walk": {
+        "minutes": 330,
+        "durationSeconds": 19792.2,
+        "distanceMeters": 24208.6,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.01939010620117,
+          "longitude": 8.054896354675293
+        },
+        "resolvedOrigin": "Doppleschwand",
+        "originPlaceId": "440714",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Doppleschwand&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 8.010897466,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.01939010620117%2C8.054896354675293%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "soerenberg-paterdamasusweg12-homegate",
@@ -2380,7 +2473,30 @@
       "garden": "A confirmar",
       "pets": "Não",
       "mediaStatus": "restricted",
-      "municipality": "Buttisholz"
+      "municipality": "Buttisholz",
+      "walk": {
+        "minutes": 287,
+        "durationSeconds": 17181.7,
+        "distanceMeters": 21020.8,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.1140022277832,
+          "longitude": 8.092637062072754
+        },
+        "resolvedOrigin": "Buttisholz",
+        "originPlaceId": "27736",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Buttisholz&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 7.794150347,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.1140022277832%2C8.092637062072754%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "triengen-murhubel6-truvag",
@@ -3034,7 +3150,30 @@
       "garden": "A confirmar",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Schötz"
+      "municipality": "Schötz",
+      "walk": {
+        "minutes": 443,
+        "durationSeconds": 26551.3,
+        "distanceMeters": 32534,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.17018508911133,
+          "longitude": 7.987978458404541
+        },
+        "resolvedOrigin": "Schötz",
+        "originPlaceId": "27018",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Sch%C3%B6tz&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 0.2691205144,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.17018508911133%2C7.987978458404541%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "ballwil-margrethenpark3-4003598402",
@@ -3159,7 +3298,30 @@
       "garden": "A confirmar",
       "pets": "Sim",
       "mediaStatus": "pending",
-      "municipality": "Hitzkirch"
+      "municipality": "Hitzkirch",
+      "walk": {
+        "minutes": 330,
+        "durationSeconds": 19746.2,
+        "distanceMeters": 24913.9,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.22480392456055,
+          "longitude": 8.261027336120605
+        },
+        "resolvedOrigin": "Hitzkirch",
+        "originPlaceId": "441502",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Hitzkirch&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 1.304624964,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.22480392456055%2C8.261027336120605%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "hitzkirch-hitzkircherstrasse6-4003561119",
@@ -3337,7 +3499,30 @@
         "endDate": "2027-01-31"
       },
       "mediaStatus": "pending",
-      "municipality": "Escholzmatt-Marbach"
+      "municipality": "Escholzmatt-Marbach",
+      "walk": {
+        "minutes": 520,
+        "durationSeconds": 31195.7,
+        "distanceMeters": 38701.6,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 46.91340255737305,
+          "longitude": 7.935355186462402
+        },
+        "resolvedOrigin": "Escholzmatt",
+        "originPlaceId": "164495",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Escholzmatt&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 13.57531461,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=46.91340255737305%2C7.935355186462402%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "wolhusen-schloessliring2-6098699",
@@ -3416,7 +3601,30 @@
         "endDate": "2027-02-24"
       },
       "mediaStatus": "pending",
-      "municipality": "Horw"
+      "municipality": "Horw",
+      "walk": {
+        "minutes": 44,
+        "durationSeconds": 2583.1,
+        "distanceMeters": 3227.7,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.017765045166016,
+          "longitude": 8.311285972595215
+        },
+        "resolvedOrigin": "Horw",
+        "originPlaceId": "190595",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Horw&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 7.641778657,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.017765045166016%2C8.311285972595215%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "ums-70227",
@@ -3447,7 +3655,30 @@
         "endDate": "2027-06-30"
       },
       "mediaStatus": "pending",
-      "municipality": "Kriens"
+      "municipality": "Kriens",
+      "walk": {
+        "minutes": 15,
+        "durationSeconds": 850.5,
+        "distanceMeters": 1062.2,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.031314849853516,
+          "longitude": 8.286063194274902
+        },
+        "resolvedOrigin": "Kriens",
+        "originPlaceId": "220723",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Kriens&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 2.334284466,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.031314849853516%2C8.286063194274902%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "ums-69193",
@@ -3476,7 +3707,30 @@
         "endDate": "2026-12-31"
       },
       "mediaStatus": "pending",
-      "municipality": "Kriens"
+      "municipality": "Kriens",
+      "walk": {
+        "minutes": 46,
+        "durationSeconds": 2746.5,
+        "distanceMeters": 3433.6,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.032997131347656,
+          "longitude": 8.253252029418945
+        },
+        "resolvedOrigin": "Obernau",
+        "originPlaceId": "135673",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Obernau&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 15.06872645,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.032997131347656%2C8.253252029418945%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-wesemlinring18-welcome",
@@ -3599,7 +3853,30 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "pending",
-      "municipality": "Eschenbach (LU)"
+      "municipality": "Eschenbach (LU)",
+      "walk": {
+        "minutes": 173,
+        "durationSeconds": 10370.8,
+        "distanceMeters": 12983.4,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.1319694519043,
+          "longitude": 8.321067810058594
+        },
+        "resolvedOrigin": "Eschenbach",
+        "originPlaceId": "331731",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Eschenbach&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 14.57275461,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.1319694519043%2C8.321067810058594%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "averis-weggis-obstbaumstrasse-8",
@@ -4569,7 +4846,30 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Udligenswil"
+      "municipality": "Udligenswil",
+      "walk": {
+        "minutes": 159,
+        "durationSeconds": 9481.4,
+        "distanceMeters": 11848.6,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.09033203125,
+          "longitude": 8.399879455566406
+        },
+        "resolvedOrigin": "Udligenswil",
+        "originPlaceId": "303682",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Udligenswil&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 5.667732183,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.09033203125%2C8.399879455566406%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "root-ledipark1a-4003677699",
@@ -4783,7 +5083,30 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Adligenswil"
+      "municipality": "Adligenswil",
+      "walk": {
+        "minutes": 105,
+        "durationSeconds": 6281.5,
+        "distanceMeters": 7849.5,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.07162857055664,
+          "longitude": 8.366079330444336
+        },
+        "resolvedOrigin": "Adligenswil",
+        "originPlaceId": "220508",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Adligenswil&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 0.9705012369,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.07162857055664%2C8.366079330444336%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "buchrain-buchfeldstrasse15-4003660525",
@@ -4861,7 +5184,30 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Greppen"
+      "municipality": "Greppen",
+      "walk": {
+        "minutes": 208,
+        "durationSeconds": 12465.3,
+        "distanceMeters": 15503.7,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.05657958984375,
+          "longitude": 8.4304780960083
+        },
+        "resolvedOrigin": "Greppen",
+        "originPlaceId": "218628",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Greppen&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 0.8078328446,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.05657958984375%2C8.4304780960083%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "root-honau-kantonsstrasse11-4003587174",
@@ -4886,7 +5232,30 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Root"
+      "municipality": "Root",
+      "walk": {
+        "minutes": 201,
+        "durationSeconds": 12010.6,
+        "distanceMeters": 15230.4,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.13173294067383,
+          "longitude": 8.40599536895752
+        },
+        "resolvedOrigin": "Honau",
+        "originPlaceId": "439656",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Honau&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 23.58436741,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.13173294067383%2C8.40599536895752%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "aesch-kirchgasse4-4003661253",
@@ -5303,7 +5672,30 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "restricted",
-      "municipality": "Emmen"
+      "municipality": "Emmen",
+      "walk": {
+        "minutes": 82,
+        "durationSeconds": 4861.2,
+        "distanceMeters": 6083.8,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.07655334472656,
+          "longitude": 8.273947715759277
+        },
+        "resolvedOrigin": "Emmenbrücke",
+        "originPlaceId": "193211",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Emmenbr%C3%BCcke&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 3.010406388,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.07655334472656%2C8.273947715759277%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "luzern-matthoehering17-falck",
@@ -5660,7 +6052,30 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "mediaStatus": "pending",
-      "municipality": "Ruswil"
+      "municipality": "Ruswil",
+      "walk": {
+        "minutes": 226,
+        "durationSeconds": 13521.6,
+        "distanceMeters": 16445.5,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.08462905883789,
+          "longitude": 8.124252319335938
+        },
+        "resolvedOrigin": "Ruswil",
+        "originPlaceId": "440673",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Ruswil&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 11.25507343,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.08462905883789%2C8.124252319335938%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "kriens-schuetzenheimweg12-falck",
@@ -5785,7 +6200,30 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "restricted",
-      "municipality": "Meggen"
+      "municipality": "Meggen",
+      "walk": {
+        "minutes": 114,
+        "durationSeconds": 6801.1,
+        "distanceMeters": 8500,
+        "approximate": true,
+        "confirmed": false,
+        "originBasis": "city-center",
+        "originCoordinates": {
+          "latitude": 47.048091888427734,
+          "longitude": 8.375066757202148
+        },
+        "resolvedOrigin": "Meggen",
+        "originPlaceId": "109645",
+        "originSource": "https://api3.geo.admin.ch/rest/services/ech/SearchServer?type=locations&searchText=Meggen&origins=gazetteer&sr=4326&limit=35",
+        "destinationCoordinates": {
+          "latitude": 47.03740692138672,
+          "longitude": 8.292214393615723
+        },
+        "checkedAt": "2026-12-07",
+        "snapDistanceMeters": 10.41982425,
+        "method": "osrm-foot-network",
+        "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.048091888427734%2C8.375066757202148%3B47.03740692138672%2C8.292214393615723"
+      }
     },
     {
       "id": "kriens-schuetzenheimweg10-45-falck",
