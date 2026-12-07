@@ -1,6 +1,24 @@
 export const DEFAULT_FILTERS = Object.freeze({ currency: 'EUR', maxPrice: 3000, chfPerEur: 0.9194, minBedrooms: 2, minBathrooms: 0, minArea: 0, maxFloor: null, maxTransitMinutes: null, maxBikeMinutes: null, maxWalkMinutes: null, maxMinutes: 40, travelMode: 'walk', leaseMonths: '12', allowRenewal: true, garden: 'any', groundFloorOnly: false, includeUnknown: true, mode: 'candidates', town: '', sort: 'rent', sortDirection: 'asc' });
 
+export const REGIONAL_FILTERS = Object.freeze({ ...DEFAULT_FILTERS, currency: 'CHF', maxPrice: 3500, minBedrooms: 0, travelMode: 'none', leaseMonths: '0', requirePets: false, propertyType: '' });
+
 export const SORT_LABELS = Object.freeze({ town: 'Cidade', rent: 'Preço', area: 'Área', bedrooms: 'Quartos', bathrooms: 'Banheiros', floor: 'Andar', garden: 'Jardim', pets: 'Cão', walk: 'A pé', transit: 'Transporte público', bike: 'Bicicleta', status: 'Situação' });
+
+export function listingLink(value) {
+    try {
+        const url = new URL(value);
+        const path = url.pathname.toLowerCase().replace(/\/+$/, '');
+        if (url.protocol !== 'https:' || url.username || url.password || !path || /(?:^|\/)(?:trefferliste|resultats|listing-results|search|suche|freie-wohnungen)(?:\/|$)/.test(path) || url.searchParams.has('expired')) {
+            return '';
+        }
+        if (/\/(?:gemeinde|ort)-[^/]+$/.test(path) || /\/(?:mieten|rent|louer|immobilien|mietobjekte|wohnung|home|index\.html)$/.test(path)) {
+            return '';
+        }
+        return url.href;
+    } catch {
+        return '';
+    }
+}
 
 export function evaluateLease(row, filters) {
     const months = Number(filters.leaseMonths || 0), lease = row.lease || {};
@@ -114,12 +132,17 @@ export function evaluateProperty(row, filters = DEFAULT_FILTERS) {
             excluded.push('Não é térreo');
         }
     }
-    if (row.pets === 'Não') {
-        excluded.push('Animais proibidos');
-    } else if (!String(row.pets || '').startsWith('Sim')) {
-        pending.push('Permissão para cão a confirmar');
+    if (filters.requirePets !== false) {
+        if (row.pets === 'Não') {
+            excluded.push('Animais proibidos');
+        } else if (!String(row.pets || '').startsWith('Sim')) {
+            pending.push('Permissão para cão a confirmar');
+        }
     }
     const travelMode = filters.travelMode || 'walk';
+    if (travelMode === 'none') {
+        return { excluded, pending, confirmed: !excluded.length && !pending.length };
+    }
     const choices = travelMode === 'walk' ? [row.walk] : travelMode === 'bike' ? [row.bike] : travelMode === 'either' ? [row.commute, row.bike] : [row.commute];
     const known = choices.filter(c => Number.isFinite(c?.minutes));
     const within = known.filter(c => c.minutes <= Number(filters.maxMinutes));
@@ -137,10 +160,13 @@ export function evaluateProperty(row, filters = DEFAULT_FILTERS) {
 
 export function filterResearchRows(rows, filters = DEFAULT_FILTERS) {
     return rows.map(row => ({ row, ...evaluateProperty(row, filters) })).filter(result => {
-        if (filters.mode === 'archive') {
-            return !filters.town || result.row.town === filters.town;
+        if ((filters.town && result.row.town !== filters.town) || (filters.propertyType && result.row.propertyType !== filters.propertyType)) {
+            return false;
         }
-        if (result.excluded.length || (filters.town && result.row.town !== filters.town)) {
+        if (filters.mode === 'archive') {
+            return true;
+        }
+        if (result.excluded.length || result.row.archiveOnly) {
             return false;
         }
         return filters.mode === 'confirmed' || !filters.includeUnknown ? result.confirmed : true;

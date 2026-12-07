@@ -2,12 +2,12 @@
   "pt-BR": {
     "titulo": "Casa Suíça",
     "eyebrow": "NOSSO PRÓXIMO LAR",
-    "descricao": "Nossa busca por uma casa na região de Kriens e Lucerna.",
+    "descricao": "Imóveis residenciais para alugar no cantão de Lucerna.",
     "password": "Senha de acesso",
     "wrongPassword": "Senha incorreta. Tente novamente.",
     "unlock": "Desbloquear",
     "lock": "Bloquear novamente",
-    "privacy": "O painel funciona aqui no Engenharia NATA, sem login. Os imóveis ficam salvos neste navegador. Exporte backups para guardar ou transferir sua seleção.",
+    "privacy": "A seleção pessoal fica neste navegador. A versão local também exibe fotos e análises guardadas no computador.",
     "back": "← Engenharia NATA",
     "frameTitle": "Casa Suíça — painel de busca de imóveis",
     "documentTitle": "Casa Suíça — Engenharia NATA"
@@ -15,12 +15,12 @@
   "it-IT": {
     "titulo": "Casa Svizzera",
     "eyebrow": "LA NOSTRA PROSSIMA CASA",
-    "descricao": "La nostra ricerca di una casa nella regione di Kriens e Lucerna.",
+    "descricao": "Immobili residenziali in affitto nel cantone di Lucerna.",
     "password": "Password di accesso",
     "wrongPassword": "Password errata. Riprova.",
     "unlock": "Sblocca",
     "lock": "Blocca di nuovo",
-    "privacy": "Il pannello funziona qui su Engenharia NATA, senza login. Gli immobili vengono salvati in questo browser. Esporta un backup per conservare o trasferire la selezione.",
+    "privacy": "La selezione personale resta in questo browser. La versione locale mostra anche foto e analisi salvate sul computer.",
     "back": "← Engenharia NATA",
     "frameTitle": "Casa Svizzera — ricerca immobiliare",
     "documentTitle": "Casa Svizzera — Engenharia NATA"
@@ -28,12 +28,12 @@
   "sv-SE": {
     "titulo": "Hem i Schweiz",
     "eyebrow": "VÅRT NÄSTA HEM",
-    "descricao": "Vårt sökande efter ett hem i regionen Kriens och Luzern.",
+    "descricao": "Bostäder att hyra i kantonen Luzern.",
     "password": "Lösenord",
     "wrongPassword": "Fel lösenord. Försök igen.",
     "unlock": "Lås upp",
     "lock": "Lås igen",
-    "privacy": "Panelen körs här på Engenharia NATA utan inloggning. Bostäder sparas i den här webbläsaren. Exportera säkerhetskopior för att spara eller flytta ditt urval.",
+    "privacy": "Ditt urval sparas i den här webbläsaren. Den lokala versionen visar också bilder och analyser som sparats på datorn.",
     "back": "← Engenharia NATA",
     "frameTitle": "Hem i Schweiz — bostadssökning",
     "documentTitle": "Hem i Schweiz — Engenharia NATA"

@@ -1,0 +1,159 @@
+import base64
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from catalog import Catalog, main, listing_url
+from vision import COMPARE_SCHEMA, MODEL, analyze_gallery
+
+
+PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8"
+    "/x8AAwMCAO+jObsAAAAASUVORK5CYII="
+)
+
+
+def listing(**kwargs):
+    row = {
+        "id": "test-4001001001", "title": "Casa", "town": "Kriens",
+        "address": "Endereço de teste", "rent": 3500, "source": "Fonte de teste",
+        "url": "https://example.ch/mieten/4001001001/", "propertyType": "Casa",
+        "linkStatus": "verified",
+    }
+    return {**row, **kwargs}
+
+
+def photo_analysis(fixture="shower"):
+    return {
+        "description": "Ângulo interno do banheiro",
+        "rooms": [{
+            "type": "bathroom", "description": "Banheiro com lavatório integrado.",
+            "bathFixture": fixture,
+        }],
+    }
+
+
+def matching_bathroom(_prompt, schema, _photos):
+    if schema is COMPARE_SCHEMA:
+        return {"match": "same", "evidence": "Louça e janela redonda coincidem."}
+    return photo_analysis()
+
+
+class CatalogTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        self.manifest = self.root / "sample.json"
+        self.catalog = Catalog(self.root / "private")
+        # A harmless ancillary suffix provides distinctive local asset bytes for the storage tests.
+        for name in ("angle-1.png", "angle-2.png", "angle-3.png"):
+            (self.root / name).write_bytes(PNG + name.encode())
+        (self.root / "duplicate.png").write_bytes((self.root / "angle-1.png").read_bytes())
+
+    def test_exact_limit_accepted_other_conditions_rejected(self):
+        self.catalog.import_row(listing(), self.manifest, None)
+        for fields in (
+            {"rent": 3500.01}, {"rent": None}, {"rent": True}, {"rentalPeriod": "daily"},
+            {"usage": "commercial"}, {"linkStatus": "unchecked"},
+        ):
+            with self.subTest(fields=fields), self.assertRaises(ValueError):
+                self.catalog.import_row(listing(**fields), self.manifest, None)
+        self.assertEqual(len(self.catalog.rows()), 1)
+
+    def test_generic_and_expired_links_are_not_listings(self):
+        for url in (
+            "https://example.ch/", "https://example.ch/de", "https://example.ch/immobilien/mieten/",
+            "https://example.ch/mieten/wohnung/ort-kriens/trefferliste?be=5000",
+            "https://example.ch/mieten/wohnung/ort-kriens/%74refferliste",
+            "https://example.ch/mieten/4001001002?expired=4001001001",
+            "javascript:alert(1)",
+        ):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                listing_url(url)
+
+    def test_reimport_keeps_identity_and_analysis_and_filters_reference_images(self):
+        photos = [
+            {"path": "angle-1.png"}, {"path": "angle-2.png"}, {"path": "duplicate.png"},
+            {"path": "would-fail.png", "illustrative": True},
+        ]
+        result = self.catalog.import_row(listing(photos=photos), self.manifest, None)
+        self.assertEqual(result["photos"], 2)
+        self.assertEqual(result["photoErrors"], [])
+        self.assertEqual(self.catalog.rows()[0]["analysis"]["status"], "pending")
+        self.catalog.analyze_row(result["id"], MODEL, matching_bathroom)
+        row = self.catalog.rows()[0]
+        saved = row["analysis"]
+        self.assertEqual(saved["status"], "ready")
+        self.assertEqual(saved["observedRoomCount"], 1)
+        self.assertEqual(saved["observedBathroomCount"], 1)
+        self.assertEqual(saved["rooms"][0]["bathFixture"], "shower")
+        self.assertEqual(len(saved["rooms"][0]["photoIds"]), 2)
+        for photo in saved["photos"]:
+            self.assertTrue(photo["description"])
+            self.assertTrue(self.catalog.photo(photo["url"].split("/")[-1]).is_file())
+            self.assertNotIn(str(self.root), json.dumps(photo))
+        self.assertIsNone(self.catalog.photo("../catalog.sqlite"))
+        result = self.catalog.import_row(
+            listing(id="different-id", url=row["url"] + "?utm_campaign=new"), self.manifest, None,
+        )
+        self.assertEqual(result["id"], row["id"])
+        self.assertEqual([current["analysis"] for current in self.catalog.rows()], [saved])
+
+        def unexpected(*args):
+            self.fail(f"vision called for unchanged photo set: {args}")
+
+        self.assertEqual(self.catalog.analyze_row(row["id"], MODEL, unexpected), "análise reaproveitada")
+
+    def test_photo_error_preserves_previous_asset_and_photo_change_invalidates_analysis(self):
+        result = self.catalog.import_row(listing(photos=[{"path": "angle-1.png"}]), self.manifest, None)
+        identifier = result["id"]
+        self.catalog.analyze_row(identifier, MODEL, matching_bathroom)
+        self.catalog.import_row(listing(photos=[{"path": "missing.png"}]), self.manifest, None)
+        self.assertEqual(self.catalog.rows()[0]["analysis"]["status"], "ready")
+        result = self.catalog.add_photos(identifier, [{"path": str(self.root / "angle-2.png")}])
+        self.assertEqual(result["photos"], 2)
+        self.assertEqual(self.catalog.rows()[0]["analysis"]["status"], "pending")
+
+    def test_cli_import_preserves_catalog_check_date(self):
+        self.manifest.write_text(json.dumps({"checkedAt": "07/12/2026", "rows": [listing()]}))
+        self.assertEqual(main(["--data-dir", str(self.catalog.path), "import", str(self.manifest)]), 0)
+        self.assertEqual(self.catalog.rows()[0]["checkedAt"], "07/12/2026")
+
+
+class VisionTests(unittest.TestCase):
+    def test_missing_model_descriptions_fail_before_catalog_update(self):
+        files = [{"id": "one"}, {"id": "two"}]
+        bad = photo_analysis()
+        bad["description"] = "1"
+        with self.assertRaises(ValueError):
+            analyze_gallery(files, lambda *_: bad)
+
+    def test_repeated_category_in_a_photo_counts_one_room(self):
+        files = [{"id": "one"}]
+        result = photo_analysis()
+        result["rooms"].append(result["rooms"][0])
+        observed = analyze_gallery(files, lambda *_: result)
+        self.assertEqual(observed["observedBathroomCount"], 1)
+        self.assertEqual(observed["rooms"][0]["photoIds"], ["one"])
+
+    def test_merge_evidenced_angles_and_preserve_bath_features(self):
+        files = [{"id": "one"}, {"id": "two"}, {"id": "three"}]
+        responses = iter([
+            photo_analysis("shower"), photo_analysis("tub"),
+            {"match": "same", "evidence": "Louça e janela redonda coincidem."},
+            photo_analysis("tub"),
+            {"match": "uncertain", "evidence": "A parede não aparece nos dois ângulos."},
+        ])
+        result = analyze_gallery(files, lambda *_: next(responses))
+        self.assertEqual(result["observedRoomCount"], 1)
+        self.assertEqual(result["observedBathroomCount"], 1)
+        self.assertEqual(result["rooms"][0]["bathFixture"], "both")
+        self.assertEqual(result["rooms"][0]["photoIds"], ["one", "two"])
+        self.assertTrue(result["rooms"][1]["possibleDuplicate"])
+        self.assertEqual(len(result["photos"]), 3)
+
+
+if __name__ == "__main__":
+    unittest.main()

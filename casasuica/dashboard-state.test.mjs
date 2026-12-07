@@ -8,14 +8,47 @@ const template = readFileSync(new URL('./dashboard-source.txt', import.meta.url)
 const model = readFileSync(new URL('./research-model.mjs', import.meta.url), 'utf8');
 const localization = readFileSync(new URL('./dashboard-localization.mjs', import.meta.url), 'utf8');
 const translations = JSON.parse(readFileSync(new URL('./dashboard-translations.json', import.meta.url), 'utf8'));
-function create(saved, locale = 'pt-BR') {
-    const html = buildDashboardDocument({ template, research: data, model, localization, translations, locale });
+function create(saved, locale = 'pt-BR', research = data) {
+    const html = buildDashboardDocument({ template, research, model, localization, translations, locale });
     return new JSDOM(html, { url: 'https://engnata.eu/casasuica/', runScripts: 'dangerously', beforeParse(window) {
         if (saved) {
             window.localStorage.setItem('casa-suica-v1', saved);
         }
     } });
 }
+
+test('only the verified individual link opens and multiple angles appear under the same bathroom', () => {
+    const base = { ...data.rows[0], rent: 3500, propertyType: 'Estúdio', availabilityStatus: 'ativo' };
+    const current = {
+        ...base, id: 'checked', url: 'https://www.homegate.ch/mieten/4000000000', linkStatus: 'verified',
+        analysis: {
+            observedRoomCount: 1, observedBathroomCount: 1,
+            rooms: [{ id: 'bath', type: 'bathroom', description: 'Azulejos claros', bathFixture: 'shower', photoIds: ['a', 'b'] }],
+            photos: [
+                { id: 'a', url: '/casasuica/_photos/a.jpg', description: 'Vista da ducha' },
+                { id: 'b', url: '/casasuica/_photos/b.jpg', description: 'Vista da pia' },
+                { id: 'c', url: 'https://example.com/not-local.jpg', description: 'Sem arquivo local' }
+            ]
+        }
+    };
+    const archive = { ...base, id: 'old', url: 'https://www.homegate.ch/mieten/wohnung/ort-kriens/trefferliste', linkStatus: 'generic', archiveOnly: true };
+    const dom = create(null, 'pt-BR', { ...data, rows: [current, archive] });
+    const { document } = dom.window;
+    assert.equal(document.querySelectorAll('#research-rows > tr').length, 1);
+    assert.equal(document.querySelector('[data-property-id="checked"] a').href, current.url);
+    document.getElementById('photo-dialog').showModal = () => {};
+    document.querySelector('[data-photos="checked"]').click();
+    const room = document.querySelector('.photo-room');
+    assert.match(room.textContent, /Banheiro.*Ducha independente.*Vista da ducha.*Vista da pia/);
+    assert.equal(room.querySelectorAll('img').length, 2);
+    assert.match(document.getElementById('photo-content').textContent, /Ambientes: 1 · Banheiros: 1/);
+    const mode = document.getElementById('research-mode');
+    mode.value = 'archive'; mode.dispatchEvent(new dom.window.Event('change'));
+    const archived = document.querySelector('[data-property-id="old"]');
+    assert.match(archived.textContent, /Só havia link de resultados/);
+    assert.equal(archived.querySelector('a[href*="trefferliste"]'), null);
+    dom.window.close();
+});
 test('all source rows are cached even when filters hide them; filters survive reopening', () => {
     const dom = create(), w = dom.window;
     assert.equal(JSON.parse(w.localStorage.getItem('casa-suica-v1')).researchCatalog.rows.length, data.rows.length);
@@ -127,7 +160,7 @@ test('quantity filters above columns synchronize with top controls and can be cl
     change('column-transit', '');
     assert.equal(JSON.parse(w.localStorage.getItem('casa-suica-v1')).researchFilters.maxTransitMinutes, null);
     w.resetResearchFilters();
-    assert.equal(doc.getElementById('column-price').value, '3000');
+    assert.equal(doc.getElementById('column-price').value, '3500');
     assert.equal(doc.getElementById('column-area').value, '0');
     for (const id of ['column-floor', 'column-walk', 'column-transit', 'column-bike']) {
         assert.equal(doc.getElementById(id).value, '');
@@ -153,11 +186,11 @@ test('HTML download includes dataset and current state and has no runtime templa
     dom.window.close(); reopened.window.close();
 });
 
-test('new walking search migrates existing browsers once without losing budget or personal listings', () => {
+test('regional search keeps explicit travel, budget and personal listings', () => {
     const old = { list: [{ id: 'mine', title: 'My home', town: 'Kriens' }], prefs: {}, researchFilters: { maxPrice: 2500, minBedrooms: 3, maxMinutes: 45, travelMode: 'transit' } };
     const dom = create(JSON.stringify(old)), w = dom.window, doc = w.document;
-    assert.equal(doc.getElementById('research-travel-mode').value, 'walk');
-    assert.equal(doc.getElementById('research-minutes').value, '40');
+    assert.equal(doc.getElementById('research-travel-mode').value, 'transit');
+    assert.equal(doc.getElementById('research-minutes').value, '45');
     assert.equal(doc.getElementById('research-price').value, '2500');
     assert.equal(doc.getElementById('research-bedrooms').value, '3');
     assert.ok(doc.getElementById('research-destination').textContent.includes('47.038013412537815'));

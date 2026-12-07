@@ -1,0 +1,25 @@
+{
+  "scope": "Canton of Lucerne",
+  "reviewedAt": "2026-12-07",
+  "directories": [
+    { "name": "NAVIMO – diretório de Lucerna", "url": "https://navimo.ch/maklerverzeichnis/luzern/" },
+    { "name": "SVIT Zentralschweiz", "url": "https://www.svit.ch/de/svit-zentralschweiz" },
+    { "name": "Schweizerische Maklerkammer – profissionais certificados", "url": "https://www.maklerkammer.ch/zertifizierte-makler/" },
+    { "name": "immobilier.ch – agências de Lucerna", "url": "https://www.immobilier.ch/de/agenturen/luzern" }
+  ],
+  "agencies": [
+    { "name": "Arlewo AG", "url": "https://www.arlewo.ch/mieten", "terms": "https://www.arlewo.ch/impressum/" },
+    { "name": "Schmid Immobilien AG", "url": "https://immobilien.schmid.lu/de" },
+    { "name": "Livit AG", "url": "https://www.livit.ch/de/search/residential" },
+    { "name": "WELCOME Immobilien AG", "url": "https://welcome-immobilien.ch/immobilien/" },
+    { "name": "Schappe Immobilien AG", "url": "https://www.schappe-immobilien.ch/" },
+    { "name": "Entlebucher Immobilien GmbH", "url": "https://www.entlebucherimmobilien.ch/" },
+    { "name": "ACAMA Immobilien AG", "url": "https://acama.swiss/" },
+    { "name": "BKK Immobilien GmbH", "url": "https://www.bkkimmobilien.ch/" }
+  ],
+  "feedReferences": [
+    { "name": "OpenImmo XML", "url": "https://openimmo.org/go.php/p/24/download.htm" },
+    { "name": "Casasoft CASAGATEWAY", "url": "https://help.casasoft.ch/hc/de/articles/22037480338845-CASAGATEWAY-API" },
+    { "name": "SwissRETS", "url": "https://swissrets.ch/" }
+  ]
+}
