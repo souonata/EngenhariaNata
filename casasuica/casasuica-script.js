@@ -53,6 +53,7 @@ async function loadResearch() {
         scope: 'Cantão de Lucerna',
         workplaceWalk: true,
         coverage,
+        expiredListingIds: [...active.values()].filter(row => row.linkStatus === 'expired').map(row => row.id),
         coverageTotals: {
             listings: available.length,
             towns: new Set(available.map(row => row.town)).size,

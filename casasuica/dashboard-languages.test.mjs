@@ -82,7 +82,7 @@ for (const locale of Object.keys(expected)) {
         assert.ok(inRange.length > 0 && inRange.length < current.rows.length);
         assert.equal(JSON.parse(dashboard.window.localStorage.getItem('casa-suica-v1')).researchCatalog.rows.length, inRange.length);
         assert.match(doc.getElementById('research-destination').textContent, /Lam Research.*Langsägestrasse 2/);
-        const listingText = translations[locale]?.['Ver anúncio ↗'] ?? 'Ver anúncio ↗';
+        const listingText = translations[locale]?.['Ver anúncio direto ↗'] ?? 'Ver anúncio direto ↗';
         const links = [...doc.querySelectorAll('#research-rows a')]
             .filter(link => link.textContent === listingText)
             .map(link => link.getAttribute('href'));
