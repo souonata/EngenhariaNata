@@ -166,7 +166,7 @@ npm run build          # build de produção (gera local/dist)
 _Última atualização: 2026-12-07_
 
 - **Casa Suíça 1.8.0 (2026-12-07)** amplia a pesquisa residencial no cantão de Lucerna para
-  131 links individuais conferidos em 46 municípios, com limite de CHF 3.500. A lista
+  131 links individuais conferidos em 45 municípios, com limite de CHF 3.500. A lista
   identifica os valores que ainda precisam de confirmação e conserva o arquivo histórico.
   O catálogo privado usa SQLite e Ollama para agrupar fotos por ambiente e distinguir
   ducha independente, banheira e ducha sobre a banheira. O relatório de cobertura local

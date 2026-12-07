@@ -5,6 +5,7 @@ import hashlib
 from io import BytesIO
 import json
 import re
+from unicodedata import name as unicode_name
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 
@@ -142,7 +143,10 @@ def ask_ollama(endpoint, model, prompt, schema, photos, timeout):
 
 
 def description(value):
-    if not isinstance(value, str) or not 8 <= len(value.strip()) <= MAX_DESCRIPTION or not any(c.isalpha() for c in value):
+    if not isinstance(value, str) or not 8 <= len(value.strip()) <= MAX_DESCRIPTION:
+        raise ValueError("O modelo devolveu uma descrição inválida.")
+    letters = [char for char in value if char.isalpha()]
+    if not letters or any(not unicode_name(char, "").startswith("LATIN ") for char in letters):
         raise ValueError("O modelo devolveu uma descrição inválida.")
     phrases = {}
     for part in value.split(","):

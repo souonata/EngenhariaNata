@@ -1842,7 +1842,7 @@
       "available": "A combinar",
       "source": "Immo123 AG · Dreamo",
       "url": "https://www.dreamo.ch/en/o/rent-apartment-hitzkirch-6118715",
-      "notes": "Encargos do anúncio devem ser confirmados.",
+      "notes": "O anúncio confirma ducha e CHF 600 de aluguel líquido mais CHF 50 de encargos. Vaga opcional por CHF 70.",
       "availabilityStatus": "ativo",
       "totalConfirmed": true,
       "propertyType": "Estúdio",
@@ -2083,8 +2083,8 @@
     {
       "id": "eschenbach-inwil-4003362809",
       "title": "Apartamento no campo entre Inwil e Buchrain",
-      "town": "Inwil",
-      "address": "6034 Inwil · endereço não divulgado",
+      "town": "Eschenbach",
+      "address": "Eschenbach LU · endereço não divulgado",
       "rent": 1800,
       "net": null,
       "charges": null,
@@ -2105,7 +2105,7 @@
       "garden": "A confirmar",
       "pets": "A confirmar",
       "mediaStatus": "pending",
-      "municipality": "Inwil"
+      "municipality": "Eschenbach (LU)"
     },
     {
       "id": "averis-weggis-obstbaumstrasse-8",
@@ -2279,6 +2279,7 @@
       "propertyType": "Apartamento",
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
+      "priceSourceUrl": "https://www.blk-kriens.ch/#element_24191971",
       "mediaStatus": "pending",
       "municipality": "Kriens"
     },
@@ -2304,6 +2305,7 @@
       "propertyType": "Apartamento",
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
+      "priceSourceUrl": "https://www.blk-kriens.ch/#element_24191970",
       "mediaStatus": "pending",
       "municipality": "Kriens"
     },

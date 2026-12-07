@@ -214,10 +214,12 @@ class VisionTests(unittest.TestCase):
 
     def test_missing_model_descriptions_fail_before_catalog_update(self):
         files = [{"id": "one"}, {"id": "two"}]
-        bad = photo_analysis()
-        bad["description"] = "1"
-        with self.assertRaises(ValueError):
-            analyze_gallery(files, lambda *_: bad)
+        for invalid in ("1", "Texto quebrado 混合文字 do modelo."):
+            with self.subTest(invalid=invalid):
+                bad = photo_analysis()
+                bad["description"] = invalid
+                with self.assertRaises(ValueError):
+                    analyze_gallery(files, lambda *_: bad)
 
     def test_repeated_category_in_a_photo_counts_one_room(self):
         files = [{"id": "one"}]
