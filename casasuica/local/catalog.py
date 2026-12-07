@@ -21,7 +21,7 @@ from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlun
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.robotparser import RobotFileParser
 
-from vision import MODEL, analyze_gallery, ask_ollama, input_digest
+from vision import MODEL, analyze_gallery, ask_ollama, input_digest, request_digest, validate_response
 
 
 MAX_RENT = 3500
@@ -189,6 +189,10 @@ CREATE TABLE IF NOT EXISTS analysis (
   checked_at TEXT NOT NULL,
   payload TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS vision_response (
+  request_hash TEXT PRIMARY KEY,
+  payload TEXT NOT NULL
+);
 """
 
 
@@ -326,7 +330,25 @@ class Catalog:
             latest = connection.execute("SELECT input_hash FROM analysis WHERE listing_id = ?", (identifier,)).fetchone()
             if latest and latest["input_hash"] == digest:
                 return "análise reaproveitada"
-        result = analyze_gallery(photos, ask)
+
+        def cached_ask(prompt, schema, input_photos):
+            key = request_digest(model, prompt, schema, input_photos)
+            with self.connect() as connection:
+                cached = connection.execute(
+                    "SELECT payload FROM vision_response WHERE request_hash = ?", (key,),
+                ).fetchone()
+            if cached:
+                return json.loads(cached["payload"])
+            response = ask(prompt, schema, input_photos)
+            validate_response(response, schema, input_photos)
+            with self.connect() as connection:
+                connection.execute(
+                    "INSERT OR IGNORE INTO vision_response VALUES (?, ?)",
+                    (key, json.dumps(response, ensure_ascii=False)),
+                )
+            return response
+
+        result = analyze_gallery(photos, cached_ask)
         with self.connect() as connection:
             connection.execute("BEGIN IMMEDIATE")
             if digest != input_digest(self.read_photos(connection, identifier), model):

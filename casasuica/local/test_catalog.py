@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 from catalog import Catalog, main, listing_url
-from vision import COMPARE_SCHEMA, MODEL, analyze_gallery
+from vision import COMPARE_SCHEMA, MODEL, analyze_gallery, compare_room_pair
 
 
 PNG = base64.b64decode(
@@ -36,7 +36,8 @@ def photo_analysis(fixture="shower"):
 
 def matching_bathroom(_prompt, schema, _photos):
     if schema is COMPARE_SCHEMA:
-        return {"match": "same", "evidence": "Louça e janela redonda coincidem."}
+        return {"layout": "match", "fixedFittings": "match", "surfaces": "unknown",
+                "evidence": "Louça e janela redonda coincidem."}
     return photo_analysis()
 
 
@@ -116,6 +117,32 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(result["photos"], 2)
         self.assertEqual(self.catalog.rows()[0]["analysis"]["status"], "pending")
 
+    def test_analysis_reuses_valid_checkpoints_after_interruption(self):
+        requested = [{"path": "angle-1.png"}, {"path": "angle-2.png"}]
+        result = self.catalog.import_row(listing(photos=requested), self.manifest, None)
+        identifier = result["id"]
+        first_calls = []
+
+        def interrupted(_, schema, photos):
+            first_calls.append(photos[0]["id"])
+            if len(first_calls) > 1:
+                raise RuntimeError("interrupted")
+            return matching_bathroom(None, schema, photos)
+
+        with self.assertRaises(RuntimeError):
+            self.catalog.analyze_row(identifier, MODEL, interrupted)
+        self.assertEqual(self.catalog.rows()[0]["analysis"]["status"], "pending")
+        observed_calls = []
+
+        def retry(_, schema, photos):
+            if schema is not COMPARE_SCHEMA:
+                observed_calls.append(photos[0]["id"])
+            return matching_bathroom(None, schema, photos)
+
+        self.catalog.analyze_row(identifier, MODEL, retry)
+        self.assertEqual(observed_calls, first_calls[1:])
+        self.assertEqual(self.catalog.rows()[0]["analysis"]["status"], "ready")
+
     def test_cli_import_preserves_catalog_check_date(self):
         self.manifest.write_text(json.dumps({"checkedAt": "07/12/2026", "rows": [listing()]}))
         self.assertEqual(main(["--data-dir", str(self.catalog.path), "import", str(self.manifest)]), 0)
@@ -140,11 +167,13 @@ class VisionTests(unittest.TestCase):
 
     def test_merge_evidenced_angles_and_preserve_bath_features(self):
         files = [{"id": "one"}, {"id": "two"}, {"id": "three"}]
+        same = matching_bathroom(None, COMPARE_SCHEMA, files[:2])
         responses = iter([
             photo_analysis("shower"), photo_analysis("tub"),
-            {"match": "same", "evidence": "Louça e janela redonda coincidem."},
+            same, same,
             photo_analysis("tub"),
-            {"match": "uncertain", "evidence": "A parede não aparece nos dois ângulos."},
+            {"layout": "unknown", "fixedFittings": "unknown", "surfaces": "unknown",
+             "evidence": "A parede não aparece nos dois ângulos."},
         ])
         result = analyze_gallery(files, lambda *_: next(responses))
         self.assertEqual(result["observedRoomCount"], 1)
@@ -153,6 +182,16 @@ class VisionTests(unittest.TestCase):
         self.assertEqual(result["rooms"][0]["photoIds"], ["one", "two"])
         self.assertTrue(result["rooms"][1]["possibleDuplicate"])
         self.assertEqual(len(result["photos"]), 3)
+
+    def test_conflicting_comparison_keeps_both_photos_unmerged(self):
+        first, second = {"id": "one"}, {"id": "two"}
+        captions = {"one": "Azulejo branco e dois lavatórios.", "two": "Madeira e lavatório redondo."}
+        responses = iter([
+            matching_bathroom(None, COMPARE_SCHEMA, []),
+            {"layout": "unknown", "fixedFittings": "conflict", "surfaces": "conflict",
+             "evidence": "Duas cubas retangulares e uma cuba redonda."},
+        ])
+        self.assertEqual(compare_room_pair(first, second, captions, lambda *_: next(responses))[0], "uncertain")
 
 
 if __name__ == "__main__":

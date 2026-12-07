@@ -35,8 +35,8 @@ relata as fotos indisponíveis separadamente. Somente arquivos JPEG, PNG e WebP 
 A análise usa Pillow 10.1 ou posterior para montar painéis de imagens numeradas e Ollama
 em `127.0.0.1:11434` com o modelo `qwen2.5vl:3b`. Configure `--endpoint` ou `--model`
 para usar outra instalação local. Os originais ficam na pasta de dados. Sem `--id`, o comando
-analisa os imóveis com fotos disponíveis e reaproveita o resultado quando o conjunto de imagens
-e o modelo são iguais.
+analisa os imóveis com fotos disponíveis. Uma nova execução aproveita observações e comparações
+que já terminaram para o mesmo modelo e as mesmas imagens, inclusive após uma interrupção.
 
 O resultado guarda as descrições de cada foto e ambiente, as fotos que sustentam cada grupo e
 a classificação entre ducha independente, banheira, ambos ou indeterminado. Um banheiro que
