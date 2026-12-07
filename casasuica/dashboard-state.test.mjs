@@ -73,6 +73,30 @@ test('local source coverage distinguishes the agency inventory from analyzed gal
     dom.window.close();
 });
 
+test('bathroom review shows distinct shower fixtures, a minimum count, and safe evidence links', () => {
+    const fixtures = {
+        shower: 'Ducha independente', tub: 'Banheira', 'over-tub': 'Ducha sobre a banheira',
+        both: 'Ducha independente e banheira', unknown: 'Tipo de banho a confirmar'
+    };
+    const rows = Object.entries(fixtures).map(([id]) => ({
+        ...data.rows[0], id, rent: 1600, bathrooms: 1, guestWC: 1, availabilityStatus: 'ativo',
+        interiorReview: {
+            fixture: id, evidence: 'Conferência da planta e das imagens da unidade.',
+            sources: ['https://example.com/unit-plan.pdf', 'javascript:alert(1)'], bathroomsMinimum: id === 'unknown'
+        }
+    }));
+    const dom = create(null, 'pt-BR', { ...data, rows });
+    const { document } = dom.window;
+    for (const [id,label] of Object.entries(fixtures)) {
+        const row = document.querySelector(`[data-property-id="${id}"]`);
+        assert.equal(row.querySelector('.fixture-tag').textContent, label);
+        assert.equal(row.querySelector('a[href="https://example.com/unit-plan.pdf"]').textContent, 'Fonte da conferência 1 ↗');
+        assert.equal(row.querySelector('a[href^="javascript:"]'), null);
+    }
+    assert.match(document.querySelector('[data-property-id="unknown"]').textContent,/≥ 1.*lavabo separado/);
+    dom.window.close();
+});
+
 test('only the verified individual link opens and multiple angles appear under the same bathroom', () => {
     const base = { ...data.rows[0], rent: 3500, propertyType: 'Estúdio', availabilityStatus: 'ativo' };
     const current = {

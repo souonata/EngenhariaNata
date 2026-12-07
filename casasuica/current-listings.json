@@ -26,7 +26,7 @@
       "charges": 90,
       "rooms": 1,
       "bedrooms": null,
-      "bathrooms": null,
+      "bathrooms": 1,
       "area": 24,
       "floor": 0,
       "available": "01/02/2027",
@@ -61,6 +61,18 @@
         "snapDistanceMeters": 20.44162934,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.044393151%2C8.308890417%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "shower",
+        "evidence": "O anúncio informa 1 cômodo. A foto do banheiro mostra ducha independente com base quadrada e cortina, além de pia e vaso sanitário.",
+        "sources": [
+          "https://www.arlewo.ch/immobilie/detail/gemuetlich-wohnen-mitten-in-der-neustadt-in-6003-luzern/",
+          "https://www.arlewo.ch/impressum/"
+        ],
+        "checkedAt": "07/12/2026",
+        "observationSource": "publisher-photos",
+        "observedBathrooms": 1
       }
     },
     {
@@ -73,7 +85,7 @@
       "charges": 90,
       "rooms": 1.5,
       "bedrooms": null,
-      "bathrooms": null,
+      "bathrooms": 1,
       "area": 36,
       "floor": 9,
       "available": "01/02/2027",
@@ -108,6 +120,18 @@
         "snapDistanceMeters": 8.949057825,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.0369031%2C8.328941584%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "over-tub",
+        "evidence": "O anúncio informa 1,5 cômodo. A foto do banheiro mostra uma banheira com chuveirinho preso à barra de parede e suporte para cortina.",
+        "sources": [
+          "https://www.arlewo.ch/immobilie/detail/modern-und-zentral-wohnen-in-6005-luzern/",
+          "https://www.arlewo.ch/impressum/"
+        ],
+        "checkedAt": "07/12/2026",
+        "observationSource": "publisher-photos",
+        "observedBathrooms": 1
       }
     },
     {
@@ -120,7 +144,7 @@
       "charges": 300,
       "rooms": 5.5,
       "bedrooms": null,
-      "bathrooms": null,
+      "bathrooms": 2,
       "area": 136,
       "floor": 4,
       "available": "01/05/2027",
@@ -132,7 +156,7 @@
       "propertyType": "Apartamento",
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
-      "mediaStatus": "restricted",
+      "mediaStatus": "illustrative",
       "municipality": "Luzern",
       "walk": {
         "minutes": 26,
@@ -155,6 +179,15 @@
         "snapDistanceMeters": 0.3766990269,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.042653235%2C8.311227974%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "both",
+        "evidence": "A imobiliária informa 5,5 cômodos e dois banheiros, um com ducha e vaso sanitário e outro com banheira e vaso sanitário. As fotos do anúncio são ilustrativas.",
+        "sources": [
+          "https://www.arlewo.ch/immobilie/detail/moderne-und-zentrale-wohnung-im-tribschenquartier-in-6005-luzern/"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -167,7 +200,7 @@
       "charges": null,
       "rooms": 4.5,
       "bedrooms": null,
-      "bathrooms": null,
+      "bathrooms": 1,
       "area": null,
       "floor": 5,
       "available": "22/12/2026",
@@ -184,7 +217,7 @@
         "startDate": "2026-12-22",
         "endDate": "2027-04-02"
       },
-      "mediaStatus": "pending",
+      "mediaStatus": "restricted",
       "municipality": "Luzern",
       "walk": {
         "minutes": 39,
@@ -207,6 +240,17 @@
         "snapDistanceMeters": 10.82471561,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.055663584%2C8.309534816%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "unknown",
+        "evidence": "O apartamento tem 5,5 cômodos no total, com 4,5 incluídos no aluguel. A planta mostra pelo menos um banheiro e um WC separado. As imagens deixam em aberto se o WC tem ducha e qual é o equipamento do banheiro.",
+        "sources": [
+          "https://flatfox.ch/de/wohnung/museggstrasse-12-6004-luzern/86524678/",
+          "https://flatfox.ch/c/de/agb/"
+        ],
+        "checkedAt": "07/12/2026",
+        "bathroomsMinimum": true
       }
     },
     {
@@ -259,6 +303,16 @@
         "snapDistanceMeters": 9.355512412,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.059955588%2C8.309536373%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": 0,
+      "interiorReview": {
+        "fixture": "tub",
+        "evidence": "O anúncio informa 3,5 cômodos e banheira. A planta da unidade mostra um banheiro, dois quartos, cozinha e sala de jantar integradas e uma varanda. As fotos são de unidades comparáveis.",
+        "sources": [
+          "https://www.livit.ch/en/renting/object/6588.04.0702",
+          "https://www.livit.ch/sites/default/files/reo/docs/6588.04.0702a.pdf"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -566,7 +620,7 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "pets": "Sim",
-      "mediaStatus": "pending",
+      "mediaStatus": "restricted",
       "municipality": "Horw",
       "walk": {
         "minutes": 54,
@@ -589,6 +643,16 @@
         "snapDistanceMeters": 8.713476373,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.007578739%2C8.304501017%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "tub",
+        "evidence": "A imobiliária informa 2,5 ambientes e um banheiro com banheira. O texto não especifica se há ducha sobre a banheira. A galeria da imobiliária está em um CDN com acesso automatizado bloqueado.",
+        "sources": [
+          "https://bossard-immobilien.ch/immobilien/1828949de-charmante-25-zimmer-wohnung-in-horw/",
+          "https://icasa.ch/index.php/2.5-zimmer-wohnung-zum-mieten-luzern-luzern-land-horw-6048-horw-1933010.html"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -618,7 +682,7 @@
         "minMonths": 12,
         "maxMonths": 14
       },
-      "mediaStatus": "pending",
+      "mediaStatus": "restricted",
       "municipality": "Horw",
       "walk": {
         "minutes": 44,
@@ -641,6 +705,15 @@
         "snapDistanceMeters": 19.57554455,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.01783481%2C8.311772331%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "shower",
+        "evidence": "O anunciante informa 4 ambientes e descreve ducha e vaso no banheiro do segundo andar. A galeria pública está em um portal com restrição de cópia.",
+        "sources": [
+          "https://www.homegate.ch/mieten/4003644800"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -669,7 +742,7 @@
       "lease": {
         "minMonths": 6
       },
-      "mediaStatus": "pending",
+      "mediaStatus": "illustrative",
       "municipality": "Kriens",
       "walk": {
         "minutes": 19,
@@ -692,6 +765,15 @@
         "snapDistanceMeters": 14.64239729,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.029313559%2C8.29604822%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "shower",
+        "evidence": "A ficha oferece um Zimmer mobiliado. A Privera descreve banheiro com ducha sem degrau, vaso e lavatório. A cozinha é de uso compartilhado e a galeria traz imagens de referência.",
+        "sources": [
+          "https://icasa.ch/index.php/1-zimmer-einzelzimmer-zum-mieten-luzern-luzern-land-kriens-6010-kriens-1481636.html"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -717,7 +799,7 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "pets": "Sim",
-      "mediaStatus": "pending",
+      "mediaStatus": "illustrative",
       "municipality": "Kriens",
       "walk": {
         "minutes": 23,
@@ -740,6 +822,16 @@
         "snapDistanceMeters": 3.597029578,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.027746098%2C8.301459979%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "shower",
+        "evidence": "A Wincasa informa 3,5 ambientes e um banheiro com ducha e WC. A galeria mostra uma unidade semelhante.",
+        "sources": [
+          "https://icasa.ch/index.php/3.5-rooms-apartment-to-rent-luzern-luzern-land-kriens-6010-kriens-1630176.html",
+          "https://icasa.ch/3.5-zimmer-wohnung-zum-mieten-luzern-luzern-land-kriens-6010-kriens-1630176.html?lang=de_CH"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -765,7 +857,7 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "pets": "Sim",
-      "mediaStatus": "pending",
+      "mediaStatus": "restricted",
       "municipality": "Kriens",
       "walk": {
         "minutes": 44,
@@ -788,6 +880,16 @@
         "snapDistanceMeters": 19.99908004,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035443294%2C8.252376934%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "unknown",
+        "evidence": "O campo da ficha indica 4 ambientes, enquanto a descrição menciona 4,5. A descrição da unidade de CHF 2.700, no segundo andar, não especifica os banheiros. A galeria pública é de um portal com restrição de cópia.",
+        "sources": [
+          "https://www.homegate.ch/mieten/4003671851",
+          "https://immomax.ch/de/listing/1-schone-attraktive-wohnung-im-obernau-zu-vermieten-864f9115df"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -811,7 +913,7 @@
       "propertyType": "Cobertura",
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
-      "mediaStatus": "pending",
+      "mediaStatus": "restricted",
       "municipality": "Kriens",
       "walk": {
         "minutes": 37,
@@ -834,6 +936,15 @@
         "snapDistanceMeters": 66.33572471,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035817639%2C8.258309372%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "shower",
+        "evidence": "A ficha informa 3,5 ambientes e descreve um banheiro com ducha e WC. A galeria pública está em um portal com restrição de cópia.",
+        "sources": [
+          "https://www.homegate.ch/mieten/4003643263"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -1197,7 +1308,7 @@
         "endDate": "2027-07-31",
         "renewal": "no"
       },
-      "mediaStatus": "pending",
+      "mediaStatus": "available",
       "municipality": "Luzern",
       "walk": {
         "minutes": 35,
@@ -1220,6 +1331,18 @@
         "snapDistanceMeters": 3.312248218,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.053144076%2C8.30808753%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "shower",
+        "evidence": "O anúncio informa 2,5 cômodos. Nas sete fotos da unidade foram identificados quatro ambientes, incluindo um banheiro com ducha independente. Fotos em ângulos diferentes da mesma sala foram agrupadas.",
+        "sources": [
+          "https://www.livit.ch/de/mieten/objekt/8435.02.0024"
+        ],
+        "checkedAt": "07/12/2026",
+        "observationSource": "local-photos",
+        "observedRooms": 4,
+        "observedBathrooms": 1
       }
     },
     {
@@ -1277,7 +1400,7 @@
       "rent": 1830,
       "net": 1640,
       "charges": 190,
-      "rooms": 4.0,
+      "rooms": 4,
       "bedrooms": null,
       "bathrooms": 1,
       "area": 83.0,
@@ -1320,6 +1443,16 @@
         "snapDistanceMeters": 8.017321138,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.033987286%2C8.311520731%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": 0,
+      "interiorReview": {
+        "fixture": "tub",
+        "evidence": "O anúncio informa 4 cômodos. A planta da unidade 05.00201 mostra um banheiro com banheira. As fotos são de unidades comparáveis.",
+        "sources": [
+          "https://www.livit.ch/de/mieten/objekt/1930.05.0201",
+          "https://www.livit.ch/sites/default/files/reo/docs/1930.05.0201-20261031-0944.20be6ef5c69e2667b5004938c791649e128a1901.pdf"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -1654,6 +1787,16 @@
         "snapDistanceMeters": 5.55498641,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.060116366%2C8.309531546%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": 0,
+      "interiorReview": {
+        "fixture": "shower",
+        "evidence": "A planta que inclui a unidade 2.402 mostra 2,5 cômodos e um banheiro com ducha independente, vaso sanitário e pia. As fotos são de unidades comparáveis.",
+        "sources": [
+          "https://www.livit.ch/de/mieten/objekt/6588.02.0402",
+          "https://www.livit.ch/sites/default/files/reo/docs/6588.02.0402a.pdf"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -1706,6 +1849,16 @@
         "snapDistanceMeters": 5.55498641,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.060116366%2C8.309531546%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": 0,
+      "interiorReview": {
+        "fixture": "tub",
+        "evidence": "O anúncio informa 3,5 cômodos e um banheiro com banheira. A planta do sétimo andar mostra o banheiro, dois quartos, cozinha e sala de jantar integradas e a varanda. As fotos são de unidades comparáveis.",
+        "sources": [
+          "https://www.livit.ch/de/mieten/objekt/6588.02.0701",
+          "https://www.livit.ch/sites/default/files/reo/docs/6588.02.0701a.pdf"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -1760,6 +1913,16 @@
           "Matthofring 23, 6005 Luzern"
         ],
         "conservativeAcrossOrigins": true
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "unknown",
+        "evidence": "A imobiliária informa 4,5 cômodos e um banheiro com vaso sanitário. A configuração de ducha ou banheira segue sem confirmação. As fotos são de unidades comparáveis.",
+        "sources": [
+          "https://www.livit.ch/de/mieten/objekt/7569.02.0033",
+          "https://www.homegate.ch/mieten/4003643223"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -2886,6 +3049,17 @@
         "snapDistanceMeters": 16.95773738,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.037165388%2C8.279078616%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "unknown",
+        "evidence": "A ficha da unidade térrea, referência 362.2002, confirma 4 ambientes. A galeria no iCasa mostra a fachada, o corredor, cômodos e a cozinha. Nenhuma foto ou descrição confirma a contagem ou os equipamentos dos banheiros.",
+        "sources": [
+          "https://baettig-bucher.ch/immobilien/1832802de-charmante-wohnung-im-herzen-von-kriens/",
+          "https://icasa.ch/4-zimmer-wohnung-zum-mieten-luzern-luzern-land-kriens-6010-kriens-1937205.html"
+        ],
+        "checkedAt": "07/12/2026",
+        "observationSource": "publisher-photos"
       }
     },
     {
@@ -2933,6 +3107,16 @@
         "snapDistanceMeters": 3.364111609,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.061133364%2C8.304094227%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "both",
+        "evidence": "A imobiliária informa 3,5 ambientes e dois banheiros, com ducha e banheira. A galeria da imobiliária está em um CDN com acesso automatizado bloqueado.",
+        "sources": [
+          "https://baettig-bucher.ch/immobilien/1832008de-modernes-wohnen-an-begehrter-lage-im-rosenbergquartier/",
+          "https://icasa.ch/index.php/3.5-zimmer-wohnung-zum-mieten-luzern-luzern-stadt-luzern-6004-luzern-1936318.html"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -3027,6 +3211,16 @@
         "snapDistanceMeters": 3.040820597,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.049824951%2C8.276134577%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "tub",
+        "evidence": "A imobiliária informa 3,5 ambientes e descreve um banheiro com banheira. O texto não especifica se há ducha sobre a banheira. A galeria da imobiliária está em um CDN com acesso automatizado bloqueado.",
+        "sources": [
+          "https://baettig-bucher.ch/immobilien/1830038de-35-zimmerwohnung-an-ruhiger-wohnlage/",
+          "https://www.newhome.ch/de/mieten/immobilien/wohnung/wohnung/ort-luzern/3.5-zimmer/detail/6234744?location=3%3B5205&offerType=2&propertyType=100&rowCount=20&skipCount=0"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -3600,7 +3794,7 @@
         "type": "fixed",
         "endDate": "2027-02-24"
       },
-      "mediaStatus": "pending",
+      "mediaStatus": "available",
       "municipality": "Horw",
       "walk": {
         "minutes": 44,
@@ -3624,6 +3818,18 @@
         "snapDistanceMeters": 7.641778657,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.017765045166016%2C8.311285972595215%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "shower",
+        "evidence": "A UMS anuncia 2,5 cômodos e um banheiro com WC. Nas oito fotos do imóvel já guardadas, a revisão agrupou diferentes ângulos em cinco espaços e identificou a ducha em cabine.",
+        "sources": [
+          "https://www.ums.ch/offer-detail/69492/2-room-apartment-Horw-LU/"
+        ],
+        "checkedAt": "07/12/2026",
+        "observationSource": "local-photos",
+        "observedRooms": 5,
+        "observedBathrooms": 1
       }
     },
     {
@@ -3654,7 +3860,7 @@
         "startDate": "2027-02-01",
         "endDate": "2027-06-30"
       },
-      "mediaStatus": "pending",
+      "mediaStatus": "available",
       "municipality": "Kriens",
       "walk": {
         "minutes": 15,
@@ -3678,6 +3884,18 @@
         "snapDistanceMeters": 2.334284466,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.031314849853516%2C8.286063194274902%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "over-tub",
+        "evidence": "A UMS anuncia 4,5 cômodos, dois quartos, um escritório e um banheiro com ducha instalada sobre a banheira. A revisão das fotos locais agrupou seis espaços. As duas fotos mostram ângulos do mesmo banheiro.",
+        "sources": [
+          "https://www.ums.ch/angebots-detail/70227/4-Zimmer-Wohnung-Kriens-LU/"
+        ],
+        "checkedAt": "07/12/2026",
+        "observationSource": "local-photos",
+        "observedRooms": 6,
+        "observedBathrooms": 1
       }
     },
     {
@@ -3706,7 +3924,7 @@
         "type": "fixed",
         "endDate": "2026-12-31"
       },
-      "mediaStatus": "pending",
+      "mediaStatus": "available",
       "municipality": "Kriens",
       "walk": {
         "minutes": 46,
@@ -3730,6 +3948,18 @@
         "snapDistanceMeters": 15.06872645,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.032997131347656%2C8.253252029418945%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "both",
+        "evidence": "A UMS anuncia 5,5 cômodos e especifica dois banheiros, ambos com WC. As fotos locais agrupam dez espaços visíveis, incluindo circulações. Um banheiro tem ducha atrás de cortina e o outro tem banheira junto a duas cubas.",
+        "sources": [
+          "https://www.ums.ch/offer-detail/69193/5-room-house-Obernau-LU/"
+        ],
+        "checkedAt": "07/12/2026",
+        "observationSource": "local-photos",
+        "observedRooms": 10,
+        "observedBathrooms": 2
       }
     },
     {
@@ -3754,7 +3984,7 @@
       "propertyType": "Apartamento",
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
-      "mediaStatus": "pending",
+      "mediaStatus": "restricted",
       "municipality": "Luzern",
       "walk": {
         "minutes": 50,
@@ -3777,6 +4007,15 @@
         "snapDistanceMeters": 9.143331078,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.060714638%2C8.311176996%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": 1,
+      "interiorReview": {
+        "fixture": "over-tub",
+        "evidence": "A WELCOME informa 3,5 ambientes, um banheiro com banheira e ducha integrada à banheira, e um lavabo separado. A galeria da imobiliária está em um CDN com acesso automatizado bloqueado.",
+        "sources": [
+          "https://welcome-immobilien.ch/immobilien/1825483de-grosszuegige-35-zimmer-wohnung-mit-pilatusblick-im-wesemlinring-luzern/"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -4064,6 +4303,16 @@
         "snapDistanceMeters": 10.05278202,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.048751605%2C8.258634468%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "tub",
+        "evidence": "A administradora informa 3,5 cômodos e um banheiro com banheira. Parte da galeria mostra unidades comparáveis, e o anúncio não identifica a quais unidades pertencem as fotos.",
+        "sources": [
+          "https://www.wgl.lu/liegenschaften-1/freie-wohnungen/renggstrasse8-3%C2%BD-zi-im-3-og-links/",
+          "https://wohnschaft.ch/inserate/wgl-lu-3-5zi-renggstrasse-8-6014-luzern-dfeefe"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -4088,7 +4337,7 @@
       "propertyType": "Cobertura",
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
-      "mediaStatus": "pending",
+      "mediaStatus": "available",
       "municipality": "Luzern",
       "walk": {
         "minutes": 41,
@@ -4111,6 +4360,19 @@
         "snapDistanceMeters": 16.96409108,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.057422145%2C8.300831%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "unknown",
+        "evidence": "A cooperativa informa 4,5 cômodos e registra duas áreas sanitárias no boletim da obra. Três fotos do projeto arquitetônico mostram a mesma sala com cozinha integrada em ângulos diferentes. O número de banheiros completos e o tipo de equipamento permanecem em aberto.",
+        "sources": [
+          "https://wogeno-luzern.ch/liegenschaften/wohnungen/hinter-bramberg-9/",
+          "https://www.dorjistuder.ch/projektzusammenstellung/267-sanierung-dachaufstockung-mehrfamilienhaus-luzern/",
+          "https://de.readkong.com/page/mitgliederbrief-nr-119-wogeno-luzern-7065711"
+        ],
+        "checkedAt": "07/12/2026",
+        "observationSource": "local-photos",
+        "observedRooms": 1
       }
     },
     {
@@ -4183,7 +4445,7 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "priceSourceUrl": "https://www.blk-kriens.ch/#element_24191971",
-      "mediaStatus": "pending",
+      "mediaStatus": "missing",
       "municipality": "Kriens",
       "walk": {
         "minutes": 23,
@@ -4206,6 +4468,17 @@
         "snapDistanceMeters": 3.620492657,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.026074846%2C8.287628726%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "unknown",
+        "evidence": "A cooperativa confirma 4 ambientes no segundo andar. As fichas públicas não especificam os banheiros nem trazem imagens específicas da unidade.",
+        "sources": [
+          "https://wohnschaft.ch/inserate/blk-kriens-ch-4zi-roggernhalde-6-6010-kriens-217820",
+          "https://www.blk-kriens.ch/",
+          "https://www.blk-kriens.ch/Kriens-Roggernhalde"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -4231,7 +4504,7 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "priceSourceUrl": "https://www.blk-kriens.ch/#element_24191970",
-      "mediaStatus": "pending",
+      "mediaStatus": "missing",
       "municipality": "Kriens",
       "walk": {
         "minutes": 24,
@@ -4254,6 +4527,17 @@
         "snapDistanceMeters": 4.140623996,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.026664615%2C8.287450998%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "unknown",
+        "evidence": "A cooperativa confirma 3 ambientes no térreo. As fichas públicas não especificam os banheiros nem trazem imagens específicas da unidade.",
+        "sources": [
+          "https://wohnschaft.ch/inserate/blk-kriens-ch-3zi-roggernhalde-9-6010-kriens-0e0ebd",
+          "https://www.blk-kriens.ch/",
+          "https://www.blk-kriens.ch/Kriens-Roggernhalde"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -4362,7 +4646,7 @@
       "charges": 380,
       "rooms": 4.5,
       "bedrooms": 3,
-      "bathrooms": null,
+      "bathrooms": 1,
       "area": 103.2,
       "floor": 6,
       "available": "01/04/2027",
@@ -4374,7 +4658,7 @@
       "propertyType": "Apartamento",
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
-      "mediaStatus": "pending",
+      "mediaStatus": "missing",
       "municipality": "Luzern",
       "walk": {
         "minutes": 25,
@@ -4397,6 +4681,16 @@
         "snapDistanceMeters": 23.26445334,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.040958167%2C8.311964614%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": 0,
+      "interiorReview": {
+        "fixture": "shower",
+        "evidence": "A planta da unidade I13-7602 mostra 4,5 cômodos, com três quartos, sala e cozinha integradas e um banheiro com ducha independente, vaso sanitário e pia.",
+        "sources": [
+          "https://wohnwerk-luzern.ch/wp-content/uploads/2026/08/I13-7602.pdf",
+          "https://wohnwerk-luzern.ch/industriestrasse/freie-objekte-industriestrasse/"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -4515,7 +4809,7 @@
       "propertyType": "Cobertura",
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
-      "mediaStatus": "pending",
+      "mediaStatus": "restricted",
       "municipality": "Luzern",
       "walk": {
         "minutes": 43,
@@ -4538,6 +4832,18 @@
         "snapDistanceMeters": 5.499507009,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.05819371%2C8.309832067%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "shower",
+        "evidence": "A ficha confirma 2,5 cômodos e um banheiro na cobertura 6/2/1701. A nona foto na galeria da mesma unidade mostra a ducha independente de base rasa, ao lado do lavatório.",
+        "sources": [
+          "https://icasa.ch/2.5-zimmer-attikawohnung-zum-mieten-luzern-luzern-stadt-luzern-6004-luzern-1925399.html",
+          "https://www.urbanhome.net/suchen/8399419"
+        ],
+        "checkedAt": "07/12/2026",
+        "observationSource": "publisher-photos",
+        "observedBathrooms": 1
       }
     },
     {
@@ -4610,7 +4916,7 @@
       "propertyType": "Apartamento",
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
-      "mediaStatus": "pending",
+      "mediaStatus": "restricted",
       "municipality": "Luzern",
       "walk": {
         "minutes": 37,
@@ -4633,6 +4939,15 @@
         "snapDistanceMeters": 9.025391143,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035918972%2C8.321134643%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "over-tub",
+        "evidence": "O anúncio informa 2,5 cômodos e um banheiro com banheira. A legenda da foto desse banheiro identifica banheira, ducha sobre a banheira, vaso sanitário e pia.",
+        "sources": [
+          "https://www.immoscout24.ch/mieten/4003677638"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -5315,7 +5630,7 @@
       "charges": 330,
       "rooms": 4.5,
       "bedrooms": null,
-      "bathrooms": 2,
+      "bathrooms": 1,
       "area": 115,
       "floor": 7,
       "available": "01/12/2026 ou a combinar",
@@ -5328,7 +5643,7 @@
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
       "pets": "Sim",
-      "mediaStatus": "pending",
+      "mediaStatus": "external",
       "municipality": "Luzern",
       "walk": {
         "minutes": 20,
@@ -5351,6 +5666,18 @@
         "snapDistanceMeters": 8.381690081,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.042852213%2C8.306692947%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": 1,
+      "interiorReview": {
+        "fixture": "tub",
+        "evidence": "O anúncio informa 4,5 cômodos e menciona dois banheiros. A planta da unidade 172 e a foto do lavabo permitem distinguir um banheiro completo com banheira e um lavabo separado. A configuração da ducha não aparece inteira na foto.",
+        "sources": [
+          "https://www.newhome.ch/de/mieten/immobilien/wohnung/attikawohnung/ort-luzern/4.5-zimmer/detail/6216614?location=1%3B1665&offerType=2&propertySubtypes=202&propertyType=2&rowCount=20&skipCount=0",
+          "https://www.newhome.ch/res/6216614/ort-luzern/bleicherstrasse/wohnung/attikawohnung-12668882-pdf.pdf"
+        ],
+        "checkedAt": "07/12/2026",
+        "observationSource": "publisher-photos",
+        "observedBathrooms": 1
       }
     },
     {
@@ -5449,6 +5776,15 @@
         "snapDistanceMeters": 8.603784212,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.05012322%2C8.299262354%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "both",
+        "evidence": "A descrição da Falck declara 5,5 cômodos e dois banheiros com ducha e banheira. A ficha também lista WC social, sem confirmar se ocupa um terceiro espaço separado.",
+        "sources": [
+          "https://www.dreamo.ch/de/o/mieten-wohnung-luzern-6295095"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -5498,6 +5834,15 @@
         "snapDistanceMeters": 7.008214391,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.034397171%2C8.328589478%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "shower",
+        "evidence": "A ficha da Falck anuncia 3,5 cômodos e descreve um banheiro com cabine de ducha e lavanderia.",
+        "sources": [
+          "https://www.dreamo.ch/de/o/mieten-wohnung-luzern-6193729"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -5622,7 +5967,7 @@
       "checkedAt": "07/12/2026",
       "garden": "A confirmar",
       "pets": "A confirmar",
-      "mediaStatus": "restricted",
+      "mediaStatus": "illustrative",
       "municipality": "Kriens",
       "walk": {
         "minutes": 42,
@@ -5645,6 +5990,18 @@
         "snapDistanceMeters": 17.46360048,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035240798%2C8.255421998%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "both",
+        "evidence": "A ficha da unidade à esquerda no térreo, de 115,6 m², confirma 3,5 cômodos e dois banheiros, com banheira e ducha listadas separadamente. A imobiliária informa que a galeria mostra uma unidade semelhante.",
+        "sources": [
+          "https://www.dreamo.ch/de/o/mieten-neubauwohnung-obernau-6328737",
+          "https://www.dreamo.ch/en/o/rent-new-apartment-obernau-6328737",
+          "https://www.urbanhome.ch/suchen/8399968-appartement-de-3-5-pieces",
+          "https://www.properstar.li/objekt/122026396"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -5744,6 +6101,17 @@
         "snapDistanceMeters": 2.92013921,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.051387449%2C8.262443769%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "unknown",
+        "evidence": "As fichas indicam 4,5 cômodos e dois banheiros, um com acesso direto por um dos quartos. Uma foto mostra vaso e lavatório. A galeria não permite identificar ducha ou banheira.",
+        "sources": [
+          "https://www.urbanhome.net/suchen/8005276",
+          "https://www.properstar.ch/annonce/116046942"
+        ],
+        "checkedAt": "07/12/2026",
+        "observationSource": "publisher-photos"
       }
     },
     {
@@ -6101,7 +6469,7 @@
       "checkedAt": "07/12/2026",
       "garden": "A confirmar",
       "pets": "Não",
-      "mediaStatus": "restricted",
+      "mediaStatus": "illustrative",
       "municipality": "Kriens",
       "walk": {
         "minutes": 42,
@@ -6124,6 +6492,16 @@
         "snapDistanceMeters": 18.56934507,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035147928%2C8.255037638%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "both",
+        "evidence": "A ficha da unidade 12.56 informa 3,5 cômodos e dois banheiros, com banheira e ducha listadas separadamente. A imobiliária informa que a galeria mostra uma unidade semelhante.",
+        "sources": [
+          "https://www.urbanhome.net/suchen/8177818",
+          "https://www.dreamo.ch/de/o/mieten-neubauwohnung-obernau-6139683"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
@@ -6249,7 +6627,7 @@
       "checkedAt": "07/12/2026",
       "garden": "A confirmar",
       "pets": "A confirmar",
-      "mediaStatus": "restricted",
+      "mediaStatus": "illustrative",
       "municipality": "Kriens",
       "walk": {
         "minutes": 42,
@@ -6272,6 +6650,16 @@
         "snapDistanceMeters": 17.46360048,
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035240798%2C8.255421998%3B47.03740692138672%2C8.292214393615723"
+      },
+      "guestWC": null,
+      "interiorReview": {
+        "fixture": "both",
+        "evidence": "A ficha da unidade 10.42, no primeiro andar à direita, confirma 4,5 cômodos e dois banheiros, com banheira e ducha listadas separadamente. A imobiliária informa que a galeria mostra uma unidade semelhante.",
+        "sources": [
+          "https://www.urbanhome.net/suchen/8252400",
+          "https://www.dreamo.ch/de/o/mieten-wohnung-obernau-6201091"
+        ],
+        "checkedAt": "07/12/2026"
       }
     },
     {
