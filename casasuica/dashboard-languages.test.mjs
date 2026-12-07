@@ -78,7 +78,9 @@ for (const locale of Object.keys(expected)) {
         assert.equal(doc.querySelectorAll('#quick-portals a').length, 4);
         assert.equal(doc.getElementById('budgetstat').textContent, 'CHF ' + new Intl.NumberFormat(locale).format(3500));
         assert.ok(doc.getElementById('research-caption').textContent.includes('CHF'));
-        const inRange = current.rows.filter(row => withinWalkingScope(row, current.walkingReference));
+        const inRange = current.rows.filter(row => row.linkStatus === 'verified' &&
+            !['expirado', 'removido', 'reservado'].includes(row.availabilityStatus) &&
+            withinWalkingScope(row, current.walkingReference));
         assert.ok(inRange.length > 0 && inRange.length < current.rows.length);
         assert.equal(JSON.parse(dashboard.window.localStorage.getItem('casa-suica-v1')).researchCatalog.rows.length, inRange.length);
         assert.match(doc.getElementById('research-destination').textContent, /Lam Research.*Langsägestrasse 2/);
@@ -86,7 +88,8 @@ for (const locale of Object.keys(expected)) {
         const links = [...doc.querySelectorAll('#research-rows a')]
             .filter(link => link.textContent === listingText)
             .map(link => link.getAttribute('href'));
-        assert.deepEqual(links.sort(), inRange.map(row => listingLink(row.url)).sort());
+        const expectedLinks = inRange.map(row => listingLink(row.preferredListingUrl) || listingLink(row.url));
+        assert.deepEqual(links.sort(), expectedLinks.sort());
         host.window.close(); dashboard.window.close();
     });
 }
