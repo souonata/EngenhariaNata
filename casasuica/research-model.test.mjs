@@ -6,11 +6,14 @@ const DEFAULT_FILTERS = { ...WALK_DEFAULT_FILTERS, travelMode: 'transit', maxMin
 const evaluateProperty = (row, filters = DEFAULT_FILTERS) => evaluateModel(row, filters);
 const filterResearchRows = (rows, filters = DEFAULT_FILTERS) => filterModel(rows, filters);
 const row = { id: 'a', town: 'Horw', rent: 2758.2, totalConfirmed: true, bedrooms: 2, bathrooms: 1, garden: 'Privativo com área verde', pets: 'Sim', commute: { minutes: 45, confirmed: true }, availabilityStatus: 'observado' };
-test('workplace scope includes exactly one hour on foot and requires a routed address at the workplace destination', () => {
+test('workplace scope includes exactly one hour on foot from an address or locality center', () => {
     const destination = { latitude: 47.0374, longitude: 8.2922 };
     const ref = { destination, maxMinutes: 60 };
     const walk = { durationSeconds: 3600, minutes: 60, confirmed: true, approximate: false, originBasis: 'address', destinationCoordinates: destination };
     assert.equal(withinWalkingScope({ walk }, ref), true);
+    const fromCenter = { ...walk, confirmed: false, approximate: true, originBasis: 'city-center' };
+    assert.equal(withinWalkingScope({ walk: fromCenter }, ref), true);
+    assert.equal(withinWalkingScope({ walk: { ...fromCenter, durationSeconds: 3600.1, minutes: 61 } }, ref), false);
     for (const invalid of [null, { ...walk, durationSeconds: 3600.1, minutes: 61 },
         { ...walk, approximate: true }, { ...walk, originBasis: 'city-center' },
         { ...walk, destinationCoordinates: { ...destination, latitude: 47.038 } }]) {
