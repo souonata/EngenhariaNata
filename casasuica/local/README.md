@@ -39,7 +39,8 @@ analisa os imóveis com fotos disponíveis. Uma nova execução aproveita observ
 que já terminaram para o mesmo modelo e as mesmas imagens, inclusive após uma interrupção.
 
 O resultado guarda as descrições de cada foto e ambiente, as fotos que sustentam cada grupo e
-a classificação entre ducha independente, banheira, ambos ou indeterminado. Um banheiro que
+a classificação entre ducha independente, banheira, ducha sobre a banheira, ambos separados
+ou indeterminado. Um banheiro que
 aparece de dois ângulos deve contar uma vez. As contagens são mínimos observados nas fotos e
 as correspondências incertas ficam fora da contagem. Os valores informados pelo anunciante
 ficam em campos próprios.
@@ -60,6 +61,12 @@ O servidor local imprime a URL do painel e lê o build em `local/dist`. A págin
 registros do banco e as fotos nesse endereço local. O JSON exportado inclui as descrições e
 as referências das fotos. Para levar originais, dados e análises a outro computador, copie a
 pasta de dados com o servidor e as importações encerrados.
+
+Quando a pasta de dados contém `coverage.json`, o painel mostra o resumo em **Fontes e
+cobertura da pesquisa** e oferece o relatório para baixar pelo servidor local. A contagem
+de sites consultados descreve a triagem das fontes. Os anúncios entram no catálogo após
+a conferência da ficha individual. O importador aguarda pelo menos cinco segundos entre
+pedidos à mesma origem e respeita intervalos maiores publicados no `robots.txt`.
 
 Este comando verifica o banco, importações repetidas e o agrupamento com respostas controladas.
 

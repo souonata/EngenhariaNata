@@ -165,9 +165,12 @@ npm run build          # build de produção (gera local/dist)
 
 _Última atualização: 2026-12-07_
 
-- **Casa Suíça 1.7.0 (2026-12-07):** pesquisa residencial do cantão de Lucerna com limite
-  de CHF 3.500, 25 links individuais conferidos em 14 localidades e arquivo histórico.
-  O catálogo privado usa SQLite e o Ollama local para analisar as fotos por ambiente.
+- **Casa Suíça 1.8.0 (2026-12-07)** amplia a pesquisa residencial no cantão de Lucerna para
+  131 links individuais conferidos em 46 municípios, com limite de CHF 3.500. A lista
+  identifica os valores que ainda precisam de confirmação e conserva o arquivo histórico.
+  O catálogo privado usa SQLite e Ollama para agrupar fotos por ambiente e distinguir
+  ducha independente, banheira e ducha sobre a banheira. O relatório de cobertura local
+  acompanha a triagem dos sites e a verificação de fichas individuais.
   A [rotina local](casasuica/local/README.md) e a [importação de feeds](casasuica/source-tools/README.md)
   descrevem como ampliar a pesquisa e incluir galerias com permissão de uso.
 - **Custo de Vida suíço 1.1.1 (2026-12-07):** ação na aba Premissas para aplicar

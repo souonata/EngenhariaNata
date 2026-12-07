@@ -17,7 +17,7 @@ import sys
 import tempfile
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.robotparser import RobotFileParser
 
@@ -30,13 +30,15 @@ AGENT = "CasaSuicaCatalog/1.0"
 BUILD_DIR = Path(__file__).resolve().parents[2] / "local" / "dist"
 PHOTO_ROUTE = "/casasuica/_photos/"
 CATALOG_ROUTE = "/casasuica/_catalog.json"
+COVERAGE_ROUTE = "/casasuica/_coverage.json"
 PHOTO_NAME = re.compile(r"[0-9a-f]{64}\.(?:jpg|png|webp)")
 LISTING_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}")
 GENERIC_PATH = re.compile(
     r"(?:^|/)(?:trefferliste|result(?:s|ados)?|search|suche|suchabo|angebot(?:e)?|"
-    r"freie-wohnungen|homepage)(?:/|$)", re.IGNORECASE,
+    r"homepage)(?:/|$)", re.IGNORECASE,
 )
 TRACKING_QUERY = re.compile(r"^(?:utm_.+|fbclid|gclid|ref|source)$", re.IGNORECASE)
+PERCENT_OCTET = re.compile(r"%[0-9a-f]{2}", re.IGNORECASE)
 
 
 def canonical_url(value):
@@ -63,7 +65,7 @@ def listing_url(value):
         raise ValueError("link aponta para uma busca ou anúncio indisponível")
     if not segments or (len(segments) == 1 and not (re.search(r"[-_]\d{4,}|^\d{4,}$", segments[0]) or detail_id)):
         raise ValueError("link sem identificador de uma página individual")
-    if segments[-1] in ("mieten", "rent", "immobilien", "mietobjekte", "wohnung", "home", "index.html"):
+    if segments[-1] in ("mieten", "rent", "immobilien", "mietobjekte", "wohnung", "freie-wohnungen", "home", "index.html"):
         raise ValueError("link sem identificador de uma página individual")
     # Keep the publisher's link exact, including a significant trailing slash.
     return value, canonical
@@ -102,35 +104,122 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def robots_path(value, pattern=False):
+    """Compare equivalent UTF-8 percent encodings without decoding reserved escapes."""
+    def normalize_escape(match):
+        octet = chr(int(match.group()[1:], 16))
+        if octet.isascii() and (octet.isalnum() or octet in "-._~"):
+            return octet
+        return match.group().upper()
+
+    path, separator, query = value.partition("?")
+    special = "*$" if pattern else ""
+    encoded_path = quote(path, safe="/:@!&'()+,;=%" + special)
+    encoded_query = quote(query, safe="&=%" + special)
+    return PERCENT_OCTET.sub(normalize_escape, encoded_path + separator + encoded_query)
+
+
+def robots_pattern_matches(pattern, path):
+    # Search literal spans in order rather than running a remote wildcard regex.
+    exact = pattern.endswith("$")
+    spans = pattern.removesuffix("$").split("*")
+    if not path.startswith(spans[0]):
+        return False
+    position = len(spans[0])
+    if len(spans) == 1:
+        return not exact or position == len(path)
+    last = len(path)
+    if exact:
+        suffix = spans.pop()
+        if not path.endswith(suffix):
+            return False
+        last -= len(suffix)
+    for span in spans[1:]:
+        match = path.find(span, position, last)
+        if match == -1:
+            return False
+        position = match + len(span)
+    return position <= last
+
+
+class ImageRobotRules(RobotFileParser):
+    """Use RFC 9309 precedence while retaining crawl-delay and request-rate."""
+    def parse(self, lines):
+        super().parse(lines)
+        groups = []
+        agents, rules = [], []
+        for line in lines:
+            key, _, value = line.partition("#")[0].partition(":")
+            key, value = key.strip().lower(), value.strip()
+            if key == "user-agent" and value:
+                if rules:
+                    groups.append((agents, rules))
+                    agents, rules = [], []
+                agents.append(value.lower())
+            elif agents and key in ("allow", "disallow"):
+                rules.append((value, key == "allow"))
+        groups.append((agents, rules))
+        self.groups = groups
+
+    def can_fetch(self, useragent, url):
+        if self.disallow_all or self.allow_all:
+            return not self.disallow_all
+        token = useragent.split("/")[0].lower()
+        explicit = [rules for agents, rules in self.groups if token in agents]
+        selected = explicit or [rules for agents, rules in self.groups if "*" in agents]
+        parts = urlsplit(url)
+        path = robots_path((parts.path or "/") + ("?" + parts.query if parts.query else ""))
+        if path == "/robots.txt":
+            return True
+        best = (0, True)
+        for group in selected:
+            for value, allow in group:
+                if not value.startswith(("/", "*")):
+                    continue
+                pattern = robots_path(value, pattern=True)
+                if robots_pattern_matches(pattern, path):
+                    best = max(best, (len(pattern), allow))
+        return best[1]
+
+
 class ImageDownloader:
     def __init__(self):
         self.robots = {}
         self.last_request = {}
+        self.restricted_origins = set()
         self.opener = build_opener(NoRedirect)
 
     def request(self, url, accept, maximum):
         origin = urlsplit(url).netloc.lower()
+        if origin in self.restricted_origins:
+            raise ValueError("consulta suspensa porque a origem limitou o acesso")
         rules = self.robots.get(origin)
+        spacing = 5
         if rules:
             rate = rules.request_rate(AGENT)
-            spacing = max(rules.crawl_delay(AGENT) or 0, rate.seconds / rate.requests if rate and rate.requests else 0)
-            previous = self.last_request.get(origin)
-            if previous is not None:
-                time.sleep(max(0, spacing - (time.monotonic() - previous)))
+            spacing = max(spacing, rules.crawl_delay(AGENT) or 0, rate.seconds / rate.requests if rate and rate.requests else 0)
+        previous = self.last_request.get(origin)
+        if previous is not None:
+            time.sleep(max(0, spacing - (time.monotonic() - previous)))
         self.last_request[origin] = time.monotonic()
-        with self.opener.open(
-            Request(url, headers={"User-Agent": AGENT, "Accept": accept}), timeout=20,
-        ) as response:
-            data = response.read(maximum + 1)
-            if len(data) > maximum:
-                raise ValueError("tamanho acima do limite de download")
-            return data
+        try:
+            with self.opener.open(
+                Request(url, headers={"User-Agent": AGENT, "Accept": accept}), timeout=20,
+            ) as response:
+                data = response.read(maximum + 1)
+        except HTTPError as error:
+            if error.code in (401, 403, 429, 451):
+                self.restricted_origins.add(origin)
+            raise
+        if len(data) > maximum:
+            raise ValueError("tamanho acima do limite de download")
+        return data
 
     def allowed(self, url):
         parts = urlsplit(url)
         origin = parts.netloc.lower()
         if origin not in self.robots:
-            rules = RobotFileParser(f"https://{origin}/robots.txt")
+            rules = ImageRobotRules(f"https://{origin}/robots.txt")
             try:
                 robots = self.request(rules.url, "text/plain", 512 * 1024)
                 rules.parse(robots.decode("utf-8-sig", errors="replace").splitlines())
@@ -404,6 +493,13 @@ class Catalog:
                 return self.photos / filename
         return None
 
+    def coverage(self):
+        try:
+            data = json.loads((self.path / "coverage.json").read_text())
+        except (OSError, ValueError):
+            return None
+        return data if isinstance(data, dict) and isinstance(data.get("summary"), dict) else None
+
 
 def private_handler(catalog, build_dir):
     class Handler(SimpleHTTPRequestHandler):
@@ -416,8 +512,18 @@ def private_handler(catalog, build_dir):
                 return self.send_error(403)
             path = urlsplit(self.path).path
             if path == CATALOG_ROUTE:
-                content = json.dumps({"rows": catalog.rows()}, ensure_ascii=False).encode()
+                result = {"rows": catalog.rows()}
+                report = catalog.coverage()
+                if report:
+                    result["coverage"] = report["summary"]
+                content = json.dumps(result, ensure_ascii=False).encode()
                 return self.send_private(content, "application/json; charset=utf-8")
+            if path == COVERAGE_ROUTE:
+                report = catalog.coverage()
+                if report:
+                    content = json.dumps(report, ensure_ascii=False).encode()
+                    return self.send_private(content, "application/json; charset=utf-8")
+                return self.send_error(404)
             if path.startswith(PHOTO_ROUTE):
                 file = catalog.photo(path.removeprefix(PHOTO_ROUTE))
                 if file and file.is_file():

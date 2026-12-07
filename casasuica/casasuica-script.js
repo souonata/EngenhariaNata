@@ -13,6 +13,7 @@ import { listingLink } from './research-model.mjs';
 async function loadResearch() {
     let rows = [];
     let localCatalog = false;
+    let coverage = null;
     if (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
         try {
             const response = await fetch('/casasuica/_catalog.json', { cache: 'no-store', signal: AbortSignal.timeout(3000) });
@@ -20,6 +21,7 @@ async function loadResearch() {
                 const catalog = await response.json();
                 if (Array.isArray(catalog.rows)) {
                     rows = catalog.rows;
+                    coverage = catalog.coverage ?? null;
                     localCatalog = true;
                 }
             }
@@ -28,13 +30,17 @@ async function loadResearch() {
         }
     }
 
-    const active = new Map(current.rows.map(row => [listingLink(row.url), { ...row, checkedAt: row.checkedAt || current.checkedAt }]));
+    const active = new Map(current.rows.map(row => [row.id, { ...row, checkedAt: row.checkedAt || current.checkedAt }]));
+    const idsByUrl = new Map(current.rows.map(row => [listingLink(row.url), row.id]));
     for (const row of rows) {
         const url = listingLink(row?.url);
-        if (url && row.linkStatus === 'verified') {
-            active.set(url, { ...row, id: active.get(url)?.id ?? row.id });
+        if (url && (row.linkStatus === 'verified' || active.has(row.id))) {
+            const id = idsByUrl.get(url) ?? row.id;
+            active.set(id, { ...active.get(id), ...row, id });
         }
     }
+    const activeRows = [...active.values()];
+    const available = activeRows.filter(row => row.linkStatus === 'verified' && !['expirado', 'removido', 'reservado'].includes(row.availabilityStatus));
     const archive = research.rows.map(row => ({
         ...row,
         archiveOnly: true,
@@ -43,12 +49,18 @@ async function loadResearch() {
     return {
         ...research,
         ...current,
-        scope: 'Cantão de Lucerna, com anúncios verificados em 14 localidades',
-        coverageNote: 'Consulta inicial de 25 anúncios em 14 localidades. A cobertura depende das fontes consultadas e dos feeds disponíveis.',
+        scope: 'Cantão de Lucerna',
+        coverage,
+        coverageTotals: {
+            listings: available.length,
+            towns: new Set(available.map(row => row.town)).size,
+            galleries: available.filter(row => row.analysis?.photos?.length).length,
+            analyses: available.filter(row => row.analysis?.status === 'ready').length
+        },
         version: '2026-12-07',
         localCatalog,
         sources: [...(current.sources || []), ...research.sources],
-        rows: [...active.values(), ...archive]
+        rows: [...activeRows, ...archive]
     };
 }
 

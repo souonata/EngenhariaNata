@@ -17,6 +17,22 @@ function create(saved, locale = 'pt-BR', research = data) {
     } });
 }
 
+test('local source coverage distinguishes the agency inventory from analyzed galleries', () => {
+    const research = {
+        ...data, localCatalog: true,
+        coverage: { organizations: 342, sitesVisited: 100 },
+        coverageTotals: { listings: 90, towns: 37, galleries: 7, analyses: 4 }
+    };
+    const dom = create(null, 'pt-BR', research);
+    const doc = dom.window.document;
+    assert.match(doc.getElementById('coverage-note').textContent, /90 anúncios.*37 localidades/);
+    assert.match(doc.getElementById('coverage-local').textContent, /342 organizações.*100 sites consultados/);
+    assert.match(doc.getElementById('coverage-media').textContent, /7 anúncios com galeria.*4 com análise/);
+    assert.equal(doc.getElementById('coverage-download').getAttribute('href'), '/casasuica/_coverage.json');
+    assert.equal(doc.getElementById('coverage-download').hidden, false);
+    dom.window.close();
+});
+
 test('only the verified individual link opens and multiple angles appear under the same bathroom', () => {
     const base = { ...data.rows[0], rent: 3500, propertyType: 'Estúdio', availabilityStatus: 'ativo' };
     const current = {
