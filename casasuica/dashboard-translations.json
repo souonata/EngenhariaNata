@@ -568,7 +568,9 @@
     "Imóvel residencial": "Immobile residenziale",
     "Mínimo observado nas fotos · Ambientes: {rooms} · Banheiros: {baths}": "Minimo osservato nelle foto · Ambienti: {rooms} · Bagni: {baths}",
     "Pode ser outro ângulo de um ambiente já listado": "Potrebbe essere un’altra angolazione di un ambiente già elencato",
-    "Depósito": "Ripostiglio"
+    "Depósito": "Ripostiglio",
+    "Análise conferida visualmente": "Analisi verificata visivamente",
+    "Estimativa da IA, a conferir": "Stima dell’IA da verificare"
   },
   "sv-SE": {
     "Casa Suíça — Nosso próximo lar": "Hem i Schweiz — Vårt nästa hem",
@@ -1139,6 +1141,8 @@
     "Imóvel residencial": "Bostad",
     "Mínimo observado nas fotos · Ambientes: {rooms} · Banheiros: {baths}": "Minst synligt på bilderna · Rum: {rooms} · Badrum: {baths}",
     "Pode ser outro ângulo de um ambiente já listado": "Kan vara en annan vinkel av ett rum som redan visas",
-    "Depósito": "Förråd"
+    "Depósito": "Förråd",
+    "Análise conferida visualmente": "Analysen har granskats visuellt",
+    "Estimativa da IA, a conferir": "AI-uppskattning att kontrollera"
   }
 }

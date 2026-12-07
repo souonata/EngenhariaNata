@@ -107,6 +107,14 @@ class CatalogTests(unittest.TestCase):
 
         self.assertEqual(self.catalog.analyze_row(row["id"], MODEL, unexpected), "análise reaproveitada")
 
+        with self.catalog.connect() as connection:
+            item = connection.execute("SELECT payload FROM analysis WHERE listing_id=?", (row["id"],)).fetchone()
+            reviewed = json.loads(item["payload"])
+            reviewed["review"] = {"method": "conferência visual"}
+            connection.execute("UPDATE analysis SET payload=? WHERE listing_id=?", (json.dumps(reviewed), row["id"]))
+        self.assertEqual(self.catalog.analyze_row(row["id"], "new-model", unexpected), "conferência visual preservada")
+        self.assertTrue(self.catalog.rows()[0]["analysis"]["reviewed"])
+
     def test_photo_error_preserves_previous_asset_and_photo_change_invalidates_analysis(self):
         result = self.catalog.import_row(listing(photos=[{"path": "angle-1.png"}]), self.manifest, None)
         identifier = result["id"]
@@ -150,6 +158,15 @@ class CatalogTests(unittest.TestCase):
 
 
 class VisionTests(unittest.TestCase):
+    def test_bathroom_without_visible_plumbing_keeps_caption_without_counting_a_bathroom(self):
+        response = {
+            "description": "Cozinha com forno e bancada escura.",
+            "rooms": [{"type": "bathroom", "description": "Armários amarelos e parede clara.", "bathFixture": "unknown"}],
+        }
+        observed = analyze_gallery([{"id": "one"}], lambda *_: response)
+        self.assertIsNone(observed["observedBathroomCount"])
+        self.assertEqual(observed["photos"][0]["description"], response["description"])
+
     def test_missing_model_descriptions_fail_before_catalog_update(self):
         files = [{"id": "one"}, {"id": "two"}]
         bad = photo_analysis()

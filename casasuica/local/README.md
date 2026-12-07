@@ -44,6 +44,10 @@ aparece de dois ângulos deve contar uma vez. As contagens são mínimos observa
 as correspondências incertas ficam fora da contagem. Os valores informados pelo anunciante
 ficam em campos próprios.
 
+O painel indica quando a análise passou por conferência visual. O modelo pode confundir tipos
+de ambiente e separar ângulos diferentes de um mesmo cômodo. Uma conferência registrada é
+preservada enquanto a galeria permanecer igual.
+
 ## Abrir o painel e exportar
 
 ```sh

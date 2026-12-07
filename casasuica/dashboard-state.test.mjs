@@ -22,6 +22,7 @@ test('only the verified individual link opens and multiple angles appear under t
     const current = {
         ...base, id: 'checked', url: 'https://www.homegate.ch/mieten/4000000000', linkStatus: 'verified',
         analysis: {
+            status: 'ready', reviewed: true,
             observedRoomCount: 1, observedBathroomCount: 1,
             rooms: [{ id: 'bath', type: 'bathroom', description: 'Azulejos claros', bathFixture: 'shower', photoIds: ['a', 'b'] }],
             photos: [
@@ -41,6 +42,7 @@ test('only the verified individual link opens and multiple angles appear under t
     const room = document.querySelector('.photo-room');
     assert.match(room.textContent, /Banheiro.*Ducha independente.*Vista da ducha.*Vista da pia/);
     assert.equal(room.querySelectorAll('img').length, 2);
+    assert.match(document.getElementById('photo-content').textContent, /Análise conferida visualmente/);
     assert.match(document.getElementById('photo-content').textContent, /Ambientes: 1 · Banheiros: 1/);
     const mode = document.getElementById('research-mode');
     mode.value = 'archive'; mode.dispatchEvent(new dom.window.Event('change'));

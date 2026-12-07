@@ -327,9 +327,12 @@ class Catalog:
             if not photos:
                 return "sem fotos"
             digest = input_digest(photos, model)
-            latest = connection.execute("SELECT input_hash FROM analysis WHERE listing_id = ?", (identifier,)).fetchone()
-            if latest and latest["input_hash"] == digest:
-                return "análise reaproveitada"
+            latest = connection.execute("SELECT input_hash, payload FROM analysis WHERE listing_id = ?", (identifier,)).fetchone()
+            if latest:
+                if json.loads(latest["payload"]).get("review"):
+                    return "conferência visual preservada"
+                if latest["input_hash"] == digest:
+                    return "análise reaproveitada"
 
         def cached_ask(prompt, schema, input_photos):
             key = request_digest(model, prompt, schema, input_photos)
@@ -378,6 +381,7 @@ class Catalog:
                     row["analysis"] = {
                         "status": "ready" if data else "pending",
                         "model": entry["model"], "checkedAt": entry["checked_at"],
+                        "reviewed": bool(data.get("review")),
                         "rooms": data.get("rooms", []),
                         "observedRoomCount": data.get("observedRoomCount"),
                         "observedBathroomCount": data.get("observedBathroomCount"),
