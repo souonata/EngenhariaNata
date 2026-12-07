@@ -163,7 +163,11 @@ npm run build          # build de produção (gera local/dist)
 
 ## 9. Estado atual / handoff  ⟵ ATUALIZE AO FIM DE CADA SESSÃO
 
-_Última atualização: 2026-12-06_
+_Última atualização: 2026-12-07_
+
+- **Custo de Vida suíço 1.1.1 (2026-12-07):** ação na aba Premissas para aplicar
+  CHF 2.500 de aluguel base a um orçamento salvo, com recálculo de totais e projeções.
+  Os CHF 250 de encargos continuam em campo próprio. Coberto pelo teste do painel.
 
 - **Diário Lichia Bonsai (2026-12-02):** registro em PT e IT da mudança da muda para Turate em
   27/10/2026 e da instalação dentro de casa sob a lâmpada de cultivo. A galeria usa três WebP das
