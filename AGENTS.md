@@ -187,6 +187,9 @@ _Última atualização: 2026-12-07_
 - **Casa Suíça 1.10.1 (2026-12-07)** acrescenta links de galerias verificadas, confirma a
   banheira de Schützenrain 22 e a ducha e banheira de Matthöhering 17 nas respectivas plantas.
   O catálogo privado inclui a foto oficial da unidade I13-7602, conferida visualmente.
+- **Casa Suíça 1.10.2 (2026-12-07)** prioriza as fichas alternativas verificadas no link direto
+  dos imóveis sem fotos locais. A unidade Mattenhof 2a foi retirada da busca ativa após a
+  confirmação de que a Wincasa encerrou o anúncio da referência 08583.01.0604.
 - **Custo de Vida suíço 1.1.1 (2026-12-07):** ação na aba Premissas para aplicar
   CHF 2.500 de aluguel base a um orçamento salvo, com recálculo de totais e projeções.
   Os CHF 250 de encargos continuam em campo próprio. Coberto pelo teste do painel.

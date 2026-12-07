@@ -133,6 +133,24 @@ test('only the verified individual link opens and multiple angles appear under t
     assert.equal(archived.querySelector('a[href*="trefferliste"]'), null);
     dom.window.close();
 });
+test('a verified alternate listing opens directly without repeating the gallery link', () => {
+    const url = 'https://example.com/property/12';
+    const preferredListingUrl = 'https://example.net/listing/12';
+    const base = { ...data.rows[0], rent: 1600, url, linkStatus: 'verified', mediaStatus: 'restricted' };
+    const rows = [
+        { ...base, id: 'alternate', preferredListingUrl, galleryUrl: preferredListingUrl },
+        { ...base, id: 'fallback', preferredListingUrl: 'https://example.net/search/results' },
+    ];
+    const dom = create(null, 'pt-BR', { ...data, rows });
+    const { document } = dom.window;
+    const alternate = document.querySelector('[data-property-id="alternate"]');
+    const fallback = document.querySelector('[data-property-id="fallback"]');
+    assert.equal(alternate.querySelector('a').textContent, 'Ver anúncio direto ↗');
+    assert.equal(alternate.querySelector('a').href, preferredListingUrl);
+    assert.equal(alternate.querySelectorAll('a[href="https://example.net/listing/12"]').length, 1);
+    assert.equal(fallback.querySelector('a').href, url);
+    dom.window.close();
+});
 test('all source rows are cached even when filters hide them; filters survive reopening', () => {
     const dom = create(), w = dom.window;
     assert.equal(JSON.parse(w.localStorage.getItem('casa-suica-v1')).researchCatalog.rows.length, data.rows.length);

@@ -718,7 +718,8 @@
         ],
         "checkedAt": "07/12/2026"
       },
-      "galleryUrl": "https://www.tutti.ch/de/vi/83845126"
+      "galleryUrl": "https://www.tutti.ch/de/vi/83845126",
+      "preferredListingUrl": "https://immomax.ch/de/listing/4-zimmer-haus-zu-vermieten-fr-1990-horw-dac3b165d9"
     },
     {
       "id": "kriens-nidfeldstrasse2v-icasa",
@@ -797,10 +798,10 @@
       "source": "Wincasa AG · iCasa",
       "url": "https://icasa.ch/index.php/3.5-rooms-apartment-to-rent-luzern-luzern-land-kriens-6010-kriens-1630176.html",
       "notes": "Banheiro com ducha segundo o anúncio. As fotos pertencem a um apartamento semelhante.",
-      "availabilityStatus": "ativo",
+      "availabilityStatus": "expirado",
       "totalConfirmed": true,
       "propertyType": "Apartamento",
-      "linkStatus": "verified",
+      "linkStatus": "expired",
       "checkedAt": "07/12/2026",
       "pets": "Sim",
       "mediaStatus": "illustrative",
@@ -833,10 +834,13 @@
         "evidence": "A Wincasa informa 3,5 ambientes e um banheiro com ducha e WC. A galeria mostra uma unidade semelhante.",
         "sources": [
           "https://icasa.ch/index.php/3.5-rooms-apartment-to-rent-luzern-luzern-land-kriens-6010-kriens-1630176.html",
-          "https://icasa.ch/3.5-zimmer-wohnung-zum-mieten-luzern-luzern-land-kriens-6010-kriens-1630176.html?lang=de_CH"
+          "https://icasa.ch/3.5-zimmer-wohnung-zum-mieten-luzern-luzern-land-kriens-6010-kriens-1630176.html?lang=de_CH",
+          "https://www.mywincasa.ch/viewing/show/08583.01.0604"
         ],
-        "checkedAt": "07/12/2026"
-      }
+        "checkedAt": "07/12/2026",
+        "availability": "inactive"
+      },
+      "archiveOnly": true
     },
     {
       "id": "obernau-schuetzenrain22-4003671851",
@@ -897,7 +901,8 @@
         "observationSource": "publisher-photos",
         "observedBathrooms": 1
       },
-      "galleryUrl": "https://immomax.ch/de/listing/1-schone-attraktive-wohnung-im-obernau-zu-vermieten-864f9115df"
+      "galleryUrl": "https://immomax.ch/de/listing/1-schone-attraktive-wohnung-im-obernau-zu-vermieten-864f9115df",
+      "preferredListingUrl": "https://immomax.ch/de/listing/1-schone-attraktive-wohnung-im-obernau-zu-vermieten-864f9115df"
     },
     {
       "id": "obernau-obernauerstrasse88-homegate",
@@ -952,7 +957,8 @@
           "https://www.homegate.ch/mieten/4003643263"
         ],
         "checkedAt": "07/12/2026"
-      }
+      },
+      "preferredListingUrl": "https://www.comparis.ch/immobilien/marktplatz/details/show/38466605"
     },
     {
       "id": "sursee-oberstadt16-schmid",
@@ -4961,7 +4967,8 @@
           "https://www.immoscout24.ch/mieten/4003677638"
         ],
         "checkedAt": "07/12/2026"
-      }
+      },
+      "preferredListingUrl": "https://www.neubauprojekte.ch/listing/mieten/luzern/st-niklausen-lu/erstvermietung-nach-total-renovation-1/"
     },
     {
       "id": "vitznau-oberdorfstrasse8-502-bv",
@@ -6127,7 +6134,8 @@
         "checkedAt": "07/12/2026",
         "observationSource": "publisher-photos"
       },
-      "galleryUrl": "https://www.dreamo.ch/de/o/mieten-wohnung-luzern-5958933"
+      "galleryUrl": "https://www.dreamo.ch/de/o/mieten-wohnung-luzern-5958933",
+      "preferredListingUrl": "https://www.dreamo.ch/de/o/mieten-wohnung-luzern-5958933"
     },
     {
       "id": "altishofen-eichbuehlstrasse19-woba",
