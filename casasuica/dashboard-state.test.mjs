@@ -80,6 +80,7 @@ test('bathroom review shows distinct shower fixtures, a minimum count, and safe 
     };
     const rows = Object.entries(fixtures).map(([id]) => ({
         ...data.rows[0], id, rent: 1600, bathrooms: 1, guestWC: 1, availabilityStatus: 'ativo',
+        galleryUrl: id === 'shower' ? 'https://example.com/unit-gallery' : 'javascript:alert(1)',
         interiorReview: {
             fixture: id, evidence: 'Conferência da planta e das imagens da unidade.',
             sources: ['https://example.com/unit-plan.pdf', 'javascript:alert(1)'], bathroomsMinimum: id === 'unknown'
@@ -93,6 +94,7 @@ test('bathroom review shows distinct shower fixtures, a minimum count, and safe 
         assert.equal(row.querySelector('a[href="https://example.com/unit-plan.pdf"]').textContent, 'Fonte da conferência 1 ↗');
         assert.equal(row.querySelector('a[href^="javascript:"]'), null);
     }
+    assert.equal(document.querySelector('a[href="https://example.com/unit-gallery"]').textContent, 'Ver fotos na fonte ↗');
     assert.match(document.querySelector('[data-property-id="unknown"]').textContent,/≥ 1.*lavabo separado/);
     dom.window.close();
 });

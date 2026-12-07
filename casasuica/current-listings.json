@@ -73,7 +73,8 @@
         "checkedAt": "07/12/2026",
         "observationSource": "publisher-photos",
         "observedBathrooms": 1
-      }
+      },
+      "galleryUrl": "https://www.newhome.ch/de/mieten/immobilien/wohnung/wohnung/ort-luzern/1.0-zimmer/detail/6239619"
     },
     {
       "id": "luzern-langensandstrasse25-arlewo",
@@ -132,7 +133,8 @@
         "checkedAt": "07/12/2026",
         "observationSource": "publisher-photos",
         "observedBathrooms": 1
-      }
+      },
+      "galleryUrl": "https://immomax.ch/de/listing/modern-und-zentral-wohnen-50ee53ddde"
     },
     {
       "id": "luzern-bruenigstrasse21-arlewo",
@@ -244,14 +246,15 @@
       "guestWC": null,
       "interiorReview": {
         "fixture": "unknown",
-        "evidence": "O apartamento tem 5,5 cômodos no total, com 4,5 incluídos no aluguel. A planta mostra pelo menos um banheiro e um WC separado. As imagens deixam em aberto se o WC tem ducha e qual é o equipamento do banheiro.",
+        "evidence": "O aluguel inclui 4,5 dos 5,5 cômodos indicados no anúncio. A planta do quinto andar mostra um banheiro com desenho compatível com banheira. O compartimento WC tem vaso, pia e um símbolo quadrado cuja função não está identificada.",
         "sources": [
           "https://flatfox.ch/de/wohnung/museggstrasse-12-6004-luzern/86524678/",
-          "https://flatfox.ch/c/de/agb/"
+          "https://immomax.ch/de/listing/untermiete-stadtkern-luzern-e9490410b4"
         ],
         "checkedAt": "07/12/2026",
         "bathroomsMinimum": true
-      }
+      },
+      "galleryUrl": "https://immomax.ch/de/listing/untermiete-stadtkern-luzern-e9490410b4"
     },
     {
       "id": "luzern-wesemlinstrasse4-livit",
@@ -714,7 +717,8 @@
           "https://www.homegate.ch/mieten/4003644800"
         ],
         "checkedAt": "07/12/2026"
-      }
+      },
+      "galleryUrl": "https://www.tutti.ch/de/vi/83845126"
     },
     {
       "id": "kriens-nidfeldstrasse2v-icasa",
@@ -844,7 +848,7 @@
       "charges": 200,
       "rooms": 4,
       "bedrooms": null,
-      "bathrooms": null,
+      "bathrooms": 1,
       "area": 100,
       "floor": 2,
       "available": "Imediata",
@@ -881,16 +885,19 @@
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.035443294%2C8.252376934%3B47.03740692138672%2C8.292214393615723"
       },
-      "guestWC": null,
+      "guestWC": 0,
       "interiorReview": {
-        "fixture": "unknown",
-        "evidence": "O campo da ficha indica 4 ambientes, enquanto a descrição menciona 4,5. A descrição da unidade de CHF 2.700, no segundo andar, não especifica os banheiros. A galeria pública é de um portal com restrição de cópia.",
+        "fixture": "tub",
+        "evidence": "A publicação anterior mostra a mesma cozinha do anúncio atual, com o mesmo pendente, janela e armários. A planta identifica um único banheiro. A foto mostra banheira, vaso sanitário e duas cubas.",
         "sources": [
-          "https://www.homegate.ch/mieten/4003671851",
-          "https://immomax.ch/de/listing/1-schone-attraktive-wohnung-im-obernau-zu-vermieten-864f9115df"
+          "https://immomax.ch/de/listing/1-schone-attraktive-wohnung-im-obernau-zu-vermieten-864f9115df",
+          "https://immomax.ch/de/listing/4-zimmer-wohnung-im-obernau-zu-vermieten-5fc37f9c30"
         ],
-        "checkedAt": "07/12/2026"
-      }
+        "checkedAt": "07/12/2026",
+        "observationSource": "publisher-photos",
+        "observedBathrooms": 1
+      },
+      "galleryUrl": "https://immomax.ch/de/listing/1-schone-attraktive-wohnung-im-obernau-zu-vermieten-864f9115df"
     },
     {
       "id": "obernau-obernauerstrasse88-homegate",
@@ -1917,10 +1924,10 @@
       "guestWC": null,
       "interiorReview": {
         "fixture": "unknown",
-        "evidence": "A imobiliária informa 4,5 cômodos e um banheiro com vaso sanitário. A configuração de ducha ou banheira segue sem confirmação. As fotos são de unidades comparáveis.",
+        "evidence": "A Livit confirma 4,5 cômodos e um banheiro com WC na unidade 7569.02.0033. As galerias do anúncio e das republicações mostram unidades comparáveis. O tipo de banho depende da planta da unidade ou de confirmação da imobiliária.",
         "sources": [
           "https://www.livit.ch/de/mieten/objekt/7569.02.0033",
-          "https://www.homegate.ch/mieten/4003643223"
+          "https://www.dreamo.ch/de/o/mieten-attikawohnung-luzern-6348591"
         ],
         "checkedAt": "07/12/2026"
       }
@@ -3060,7 +3067,8 @@
         ],
         "checkedAt": "07/12/2026",
         "observationSource": "publisher-photos"
-      }
+      },
+      "galleryUrl": "https://icasa.ch/4-zimmer-wohnung-zum-mieten-luzern-luzern-land-kriens-6010-kriens-1937205.html"
     },
     {
       "id": "luzern-rosenberghalde3-bb",
@@ -4364,16 +4372,17 @@
       "guestWC": null,
       "interiorReview": {
         "fixture": "unknown",
-        "evidence": "A cooperativa informa 4,5 cômodos e registra duas áreas sanitárias no boletim da obra. Três fotos do projeto arquitetônico mostram a mesma sala com cozinha integrada em ângulos diferentes. O número de banheiros completos e o tipo de equipamento permanecem em aberto.",
+        "evidence": "O boletim oficial da WOGENO confirma duas áreas sanitárias na cobertura de 110 m². As fotos do projeto arquitetônico mostram a sala com cozinha integrada em ângulos diferentes. A contagem de banheiros completos e o tipo de banho seguem em aberto.",
         "sources": [
           "https://wogeno-luzern.ch/liegenschaften/wohnungen/hinter-bramberg-9/",
           "https://www.dorjistuder.ch/projektzusammenstellung/267-sanierung-dachaufstockung-mehrfamilienhaus-luzern/",
-          "https://de.readkong.com/page/mitgliederbrief-nr-119-wogeno-luzern-7065711"
+          "https://wogeno-luzern.ch/download/?file=workspace/medien/mitgliederbriefe/wogeno-mitgliederbrief-119.pdf#page=6"
         ],
         "checkedAt": "07/12/2026",
         "observationSource": "local-photos",
         "observedRooms": 1
-      }
+      },
+      "galleryUrl": "https://www.dorjistuder.ch/projektzusammenstellung/267-sanierung-dachaufstockung-mehrfamilienhaus-luzern/"
     },
     {
       "id": "emmen-untergrundhof24-wogeno",
@@ -4658,7 +4667,7 @@
       "propertyType": "Apartamento",
       "linkStatus": "verified",
       "checkedAt": "07/12/2026",
-      "mediaStatus": "missing",
+      "mediaStatus": "external",
       "municipality": "Luzern",
       "walk": {
         "minutes": 25,
@@ -4685,13 +4694,16 @@
       "guestWC": 0,
       "interiorReview": {
         "fixture": "shower",
-        "evidence": "A planta da unidade I13-7602 mostra 4,5 cômodos, com três quartos, sala e cozinha integradas e um banheiro com ducha independente, vaso sanitário e pia.",
+        "evidence": "A planta da unidade I13-7602 confirma 4,5 cômodos e um banheiro com ducha independente. A foto da cooperativa mostra um cômodo de esquina com aberturas para a varanda.",
         "sources": [
           "https://wohnwerk-luzern.ch/wp-content/uploads/2026/08/I13-7602.pdf",
           "https://wohnwerk-luzern.ch/industriestrasse/freie-objekte-industriestrasse/"
         ],
-        "checkedAt": "07/12/2026"
-      }
+        "checkedAt": "07/12/2026",
+        "observationSource": "publisher-photos",
+        "observedRooms": 1
+      },
+      "galleryUrl": "https://wohnwerk-luzern.ch/industriestrasse/freie-objekte-industriestrasse/"
     },
     {
       "id": "emmenbruecke-erlenstrasse87-regimo",
@@ -4844,7 +4856,8 @@
         "checkedAt": "07/12/2026",
         "observationSource": "publisher-photos",
         "observedBathrooms": 1
-      }
+      },
+      "galleryUrl": "https://www.urbanhome.net/suchen/8399419"
     },
     {
       "id": "emmenbruecke-benziwil25-verima",
@@ -5678,7 +5691,8 @@
         "checkedAt": "07/12/2026",
         "observationSource": "publisher-photos",
         "observedBathrooms": 1
-      }
+      },
+      "galleryUrl": "https://immomax.ch/de/listing/moderne-attikawohnung-mit-grosszugiger-terrasse-dc6679decd"
     },
     {
       "id": "luzern-kreuzbuchstrasse99-haffer",
@@ -6064,7 +6078,7 @@
       "charges": 350,
       "rooms": 4.5,
       "bedrooms": 2,
-      "bathrooms": 2,
+      "bathrooms": 1,
       "area": null,
       "floor": 1,
       "available": "A combinar",
@@ -6102,17 +6116,18 @@
         "method": "osrm-foot-network",
         "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=47.051387449%2C8.262443769%3B47.03740692138672%2C8.292214393615723"
       },
-      "guestWC": null,
+      "guestWC": 1,
       "interiorReview": {
-        "fixture": "unknown",
-        "evidence": "As fichas indicam 4,5 cômodos e dois banheiros, um com acesso direto por um dos quartos. Uma foto mostra vaso e lavatório. A galeria não permite identificar ducha ou banheira.",
+        "fixture": "both",
+        "evidence": "A planta da unidade M134 mostra uma ducha independente e uma banheira no mesmo banheiro. A ficha cita um WC social e a foto mostra o lavabo com vaso e pia.",
         "sources": [
-          "https://www.urbanhome.net/suchen/8005276",
-          "https://www.properstar.ch/annonce/116046942"
+          "https://www.dreamo.ch/de/o/mieten-wohnung-luzern-5958933",
+          "https://www.urbanhome.net/suchen/8005276"
         ],
         "checkedAt": "07/12/2026",
         "observationSource": "publisher-photos"
-      }
+      },
+      "galleryUrl": "https://www.dreamo.ch/de/o/mieten-wohnung-luzern-5958933"
     },
     {
       "id": "altishofen-eichbuehlstrasse19-woba",
