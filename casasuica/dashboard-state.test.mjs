@@ -43,6 +43,26 @@ test('column widths can be changed independently of sorting and restored', () =>
     reopened.window.close();
 });
 
+test('the pinned property column leaves space at narrow widths without losing its saved size', () => {
+    const savedWidths = JSON.stringify({ town: 660 });
+    const dom = create(null, 'pt-BR', data, savedWidths);
+    const { document, Event, localStorage } = dom.window;
+    const handle = document.querySelector('[data-column-resize="town"]');
+    const scroller = document.getElementById('research-table-wrap');
+    let width = 300;
+    Object.defineProperty(scroller, 'clientWidth', { get: () => width });
+    dom.window.dispatchEvent(new Event('resize'));
+    assert.equal(handle.getAttribute('aria-valuenow'), '150');
+    assert.equal(handle.getAttribute('aria-valuemax'), '150');
+    assert.equal(scroller.style.scrollPaddingInlineStart, '150px');
+    assert.equal(localStorage.getItem('casa-suica-column-widths-v1'), savedWidths);
+
+    width = 1500;
+    dom.window.dispatchEvent(new Event('resize'));
+    assert.equal(handle.getAttribute('aria-valuenow'), '660');
+    dom.window.close();
+});
+
 test('workplace scope migrates saved commute settings and keeps the active limit on reset', () => {
     const saved = JSON.stringify({
         list: [{ id: 'my-choice', title: 'Favorito', status: 'Salvo' }], prefs: {}, checks: [],

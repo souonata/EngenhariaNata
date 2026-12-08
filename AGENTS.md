@@ -193,6 +193,8 @@ _Última atualização: 2026-12-07_
 - **Casa Suíça 1.10.3 (2026-12-08)** amplia a área de pesquisa no desktop. A tabela tem
   rolagem horizontal acima das linhas e ajuste de largura por arraste ou por setas do teclado.
   As larguras são salvas neste navegador e podem ser restauradas.
+- **Casa Suíça 1.10.4 (2026-12-08)** mantém a coluna Imóvel / cidade visível durante toda
+  a rolagem horizontal. Em áreas estreitas, a coluna fixa ocupa até metade da largura visível.
 - **Custo de Vida suíço 1.1.1 (2026-12-07):** ação na aba Premissas para aplicar
   CHF 2.500 de aluguel base a um orçamento salvo, com recálculo de totais e projeções.
   Os CHF 250 de encargos continuam em campo próprio. Coberto pelo teste do painel.

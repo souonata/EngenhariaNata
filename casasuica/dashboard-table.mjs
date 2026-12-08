@@ -12,6 +12,7 @@ export function bindResearchTable({ table, scroller, scrollbar, toolbar, previou
         const defaultWidth = Math.max(minWidth, Number(element.dataset.width) || minWidth);
         return { element, key, minWidth, defaultWidth, handle: handles.get(key), width: defaultWidth };
     });
+    const pinnedColumn = columns.find(column => column.key === 'town');
     const preferred = new Map();
     try {
         const values = JSON.parse(storage?.getItem(STORAGE_KEY) || '{}');
@@ -22,6 +23,15 @@ export function bindResearchTable({ table, scroller, scrollbar, toolbar, previou
 
     let viewportWidth;
     let drag;
+
+    function maximumWidth(column) {
+        return column === pinnedColumn && viewportWidth > 0 ? Math.min(960, Math.max(1, Math.floor(viewportWidth / 2))) : 960;
+    }
+
+    function boundedWidth(column, width) {
+        const maximum = maximumWidth(column);
+        return Math.round(Math.max(Math.min(column.minWidth, maximum), Math.min(maximum, width)));
+    }
 
     function syncScrollPosition() {
         const left = scroller.scrollLeft;
@@ -41,14 +51,16 @@ export function bindResearchTable({ table, scroller, scrollbar, toolbar, previou
 
     function drawWidths() {
         for (const column of columns) {
-            const { element, handle, width, minWidth, defaultWidth } = column;
+            const { element, handle, width, minWidth } = column;
             element.style.width = `${width}px`;
             if (handle) {
-                handle.setAttribute('aria-valuemin', minWidth);
-                handle.setAttribute('aria-valuemax', Math.max(960, defaultWidth, width));
+                const maximum = maximumWidth(column);
+                handle.setAttribute('aria-valuemin', Math.min(minWidth, maximum));
+                handle.setAttribute('aria-valuemax', Math.max(maximum, width));
                 handle.setAttribute('aria-valuenow', width);
             }
         }
+        if (pinnedColumn) scroller.style.scrollPaddingInlineStart = `${pinnedColumn.width}px`;
         const total = columns.reduce((sum, column) => sum + column.width, 0);
         table.style.width = `${total}px`;
         table.style.minWidth = table.style.width;
@@ -59,7 +71,7 @@ export function bindResearchTable({ table, scroller, scrollbar, toolbar, previou
         viewportWidth = scroller.clientWidth;
         for (const column of columns) {
             const width = preferred.get(column.key) ?? column.defaultWidth;
-            column.width = Math.round(Math.max(column.minWidth, Math.min(960, width)));
+            column.width = boundedWidth(column, width);
         }
         const flexible = columns.filter(column => !preferred.has(column.key));
         const spare = Math.max(0, viewportWidth - columns.reduce((sum, column) => sum + column.width, 0));
@@ -69,8 +81,8 @@ export function bindResearchTable({ table, scroller, scrollbar, toolbar, previou
         drawWidths();
     }
 
-    function setWidth(column, width, startWidth = column.width) {
-        const nextWidth = Math.round(Math.max(column.minWidth, Math.min(Math.max(960, column.defaultWidth, startWidth), width)));
+    function setWidth(column, width) {
+        const nextWidth = boundedWidth(column, width);
         if (nextWidth === column.width) return false;
         column.width = nextWidth;
         drawWidths();
@@ -107,7 +119,7 @@ export function bindResearchTable({ table, scroller, scrollbar, toolbar, previou
 
     view.addEventListener('pointermove', event => {
         if (!drag || drag.pointerId !== event.pointerId) return;
-        setWidth(drag.column, drag.startWidth + event.clientX - drag.startX, drag.startWidth);
+        setWidth(drag.column, drag.startWidth + event.clientX - drag.startX);
     });
 
     function finishDrag(event) {
