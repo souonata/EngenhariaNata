@@ -16,6 +16,14 @@
 .walking-scope #research-table{min-width:1504px}
 #research-table th,#research-table td{min-width:0;overflow-wrap:anywhere;padding-inline:10px}
 #research-table th{position:relative;padding-inline-end:18px}
+#research-table thead tr>:first-child,
+#research-table tbody tr[data-property-id]>td:first-child{
+  position:sticky;
+  inset-inline-start:0;
+  z-index:1;
+  box-shadow:1px 0 var(--line),5px 0 7px -6px #183c3366;
+}
+#research-table tbody tr[data-property-id]>td:first-child{background:#fff}
 #research-table .column-filters label{min-width:0}
 #research-table .sort-button{gap:4px}
 #research-table.resizing-column{user-select:none;cursor:col-resize}
