@@ -7,15 +7,41 @@ const data = JSON.parse(readFileSync(new URL('./research-data.json', import.meta
 const template = readFileSync(new URL('./dashboard-source.txt', import.meta.url), 'utf8');
 const model = readFileSync(new URL('./research-model.mjs', import.meta.url), 'utf8');
 const localization = readFileSync(new URL('./dashboard-localization.mjs', import.meta.url), 'utf8');
+const tableControls = readFileSync(new URL('./dashboard-table.mjs', import.meta.url), 'utf8');
 const translations = JSON.parse(readFileSync(new URL('./dashboard-translations.json', import.meta.url), 'utf8'));
-function create(saved, locale = 'pt-BR', research = data) {
-    const html = buildDashboardDocument({ template, research, model, localization, translations, locale });
+function create(saved, locale = 'pt-BR', research = data, columnWidths) {
+    const html = buildDashboardDocument({ template, research, model, localization, tableControls, translations, locale });
     return new JSDOM(html, { url: 'https://engnata.eu/casasuica/', runScripts: 'dangerously', beforeParse(window) {
         if (saved) {
             window.localStorage.setItem('casa-suica-v1', saved);
         }
+        if (columnWidths) {
+            window.localStorage.setItem('casa-suica-column-widths-v1', columnWidths);
+        }
     } });
 }
+
+test('column widths can be changed independently of sorting and restored', () => {
+    const dom = create();
+    const { document, KeyboardEvent, localStorage } = dom.window;
+    const handle = document.querySelector('[data-column-resize="rent"]');
+    const reset = document.getElementById('research-reset-columns');
+    const initialWidth = Number(handle.getAttribute('aria-valuenow'));
+    const ordering = document.getElementById('research-order').textContent;
+    handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    assert.equal(Number(handle.getAttribute('aria-valuenow')), initialWidth + 16);
+    assert.equal(document.getElementById('research-order').textContent, ordering);
+    assert.equal(reset.disabled, false);
+    const savedWidths = localStorage.getItem('casa-suica-column-widths-v1');
+    const reopened = create(null, 'pt-BR', data, savedWidths);
+    const reopenedHandle = reopened.window.document.querySelector('[data-column-resize="rent"]');
+    assert.equal(Number(reopenedHandle.getAttribute('aria-valuenow')), initialWidth + 16);
+    reset.click();
+    assert.equal(Number(handle.getAttribute('aria-valuenow')), initialWidth);
+    assert.equal(localStorage.getItem('casa-suica-column-widths-v1'), null);
+    dom.window.close();
+    reopened.window.close();
+});
 
 test('workplace scope migrates saved commute settings and keeps the active limit on reset', () => {
     const saved = JSON.stringify({

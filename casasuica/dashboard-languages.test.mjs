@@ -13,6 +13,7 @@ const current = JSON.parse(read('./current-listings.json'));
 const currentTranslations = JSON.parse(read('./current-listings-translations.json'));
 const model = read('./research-model.mjs');
 const localization = read('./dashboard-localization.mjs');
+const tableControls = read('./dashboard-table.mjs');
 const translations = JSON.parse(read('./dashboard-translations.json'));
 const gateTranslations = JSON.parse(read('../src/i18n/casasuica.json'));
 const expected = {
@@ -21,7 +22,7 @@ const expected = {
     'sv-SE': { heading: 'Närmare ett nytt hem.', bedrooms: 'Minsta antal sovrum', saved: 'Sparad', rent: 'Pris', reason: 'Över högsta priset' }
 };
 function create(locale, saved) {
-    const html = buildDashboardDocument({ template, research, model, localization, translations, locale });
+    const html = buildDashboardDocument({ template, research, model, localization, tableControls, translations, locale });
     return new JSDOM(html, { url: 'https://engnata.eu/casasuica/', runScripts: 'dangerously', beforeParse(window) {
         if (saved) {
             window.localStorage.setItem('casa-suica-v1', saved);
@@ -43,7 +44,7 @@ async function fromHost(language, switchBeforeUnlock) {
                     i18n.inicializar(this.config.traducoes); this.config.callbacks.aoInicializar();
                 }
             },
-            i18n, traducoes: gateTranslations, dashboardTemplate: template, research, current, currentTranslations, researchModel: model, localization, translations, buildDashboardDocument, listingLink, walkingRouteTo, withinWalkingScope
+            i18n, traducoes: gateTranslations, dashboardTemplate: template, research, current, currentTranslations, researchModel: model, localization, tableControls, translations, buildDashboardDocument, listingLink, walkingRouteTo, withinWalkingScope
         });
         // Run the actual gate code; only shared boot/theme/network setup is replaced.
         host.window.eval(read('./casasuica-script.js').replace(/^import .*;\n/gm, ''));
@@ -176,7 +177,7 @@ test('language changes retain saved filters, research links and personal notes; 
 test('unsupported locale falls back to site default and embedded translations/data cannot close the script', () => {
     const payload = '</script><script>window.untrustedExecuted=true</script>';
     const data = { ...research, rows: [{ ...research.rows[0], notes: payload }] };
-    const html = buildDashboardDocument({ template, research: data, model, localization, translations, locale: payload });
+    const html = buildDashboardDocument({ template, research: data, model, localization, tableControls, translations, locale: payload });
     const dom = new JSDOM(html, { url: 'https://engnata.eu/casasuica/', runScripts: 'dangerously' });
     assert.equal(dom.window.document.documentElement.lang, 'it-IT');
     assert.equal(dom.window.untrustedExecuted, undefined);
