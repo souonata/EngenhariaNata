@@ -1,6 +1,7 @@
 import { App, i18n } from '../src/core/app.js';
 import traducoes from '../src/i18n/casasuica.json';
 import dashboardTemplate from './dashboard-source.txt?raw';
+import tableControls from './dashboard-table.mjs?raw';
 import research from './research-data.json';
 import current from './current-listings.json';
 import researchModel from './research-model.mjs?raw';
@@ -119,6 +120,7 @@ class CasaSuicaApp extends App {
                 return;
             }
             frame.srcdoc = buildDashboardDocument({
+                tableControls,
                 template: dashboardTemplate, research: catalog, model: researchModel,
                 localization, locale, translations: { [locale]: { ...translations[locale], ...currentTranslations[locale] } }
             });
