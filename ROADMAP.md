@@ -4,9 +4,8 @@ Panorama do estado atual do portfólio Engenharia NATA, com foco no que já est�
 
 ## Snapshot atual
 
-- Portfólio estático com 17 páginas/apps públicas, além dos apps discretos do easter egg
-  (`br12c`, `lichiabonsai`, `pintor`, `casasuica` e `livecostswiss`): estão no HTML, mas fora do `sitemap.xml` e só
-  alcançáveis pelo dock que o easter egg de toques libera.
+- Portfólio estático com 17 páginas/apps públicas e atalhos discretos acessíveis pelo dock.
+- Casa Suíça, Livecost Swiss e Solution Atlas estão pausados no catálogo. Seus endereços diretos seguem disponíveis.
 - Núcleo atual cobre engenharia residencial, energia, água, finanças, planejamento rural e educação náutica.
 - Idiomas suportados: `pt-BR`, `it-IT` e `sv-SE`. O sueco **está no ar**: 18 dos 21 arquivos
   de i18n de app já têm a seção `sv-SE`, e os grupos B e C da auditoria (apps que mudam de

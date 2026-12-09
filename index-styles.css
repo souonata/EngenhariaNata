@@ -234,10 +234,13 @@ html:not([data-theme="dark"]) .device-screen {
     transform: scale(0.95);
 }
 
+.app-icon[hidden] {
+    display: none;
+}
+
 /* ============================================
-   APP SECRETO - Assistente Volvo
-   Oculto via style="display:none" inline no HTML (necessário porque
-   .app-icon usa display:flex, que venceria o atributo [hidden]).
+   APP SECRETO
+   Oculto via style="display:none" inline no HTML.
    Revelado após o easter egg: index-script.js observa
    #easterEggDock[data-easter-state="running"], limpa o display inline
    e adiciona .is-unlocked (animação de entrada).

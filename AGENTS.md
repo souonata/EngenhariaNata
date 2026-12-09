@@ -163,6 +163,9 @@ npm run build          # build de produção (gera local/dist)
 
 ## 9. Estado atual / handoff  ⟵ ATUALIZE AO FIM DE CADA SESSÃO
 
+- **Portal 2.1.4 (2026-12-09)** mantém Casa Suíça, Livecost Swiss e Solution Atlas ocultos
+  na grade, inclusive após os toques no dock. Troque `hidden` por `data-app-secreto` para reativar um atalho.
+
 _Última atualização: 2026-12-07_
 
 - **Casa Suíça 1.8.1 (2026-12-07)** amplia a pesquisa residencial no cantão de Lucerna para
