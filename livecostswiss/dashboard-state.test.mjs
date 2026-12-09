@@ -125,11 +125,15 @@ test('gate blocks wrong password, opens locally, then relocks on click and navig
 });
 test('launcher stays hidden, noindex and omitted from public sitemap', () => {
     const index = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-    const dom = new JSDOM(index), launcher = dom.window.document.getElementById('appLivecostSwiss');
-    assert.ok(launcher.hasAttribute('data-app-secreto'));
-    assert.equal(launcher.style.display, 'none');
-    assert.equal(launcher.getAttribute('aria-hidden'), 'true');
-    assert.equal(launcher.getAttribute('tabindex'), '-1');
+    const dom = new JSDOM(index), { document } = dom.window;
+    for (const id of ['appLivecostSwiss', 'appCasaSuica', 'appSolutionAtlas']) {
+        const launcher = document.getElementById(id);
+        assert.ok(launcher.hidden);
+        assert.ok(!launcher.hasAttribute('data-app-secreto'));
+        assert.equal(launcher.style.display, 'none');
+        assert.equal(launcher.getAttribute('aria-hidden'), 'true');
+        assert.equal(launcher.getAttribute('tabindex'), '-1');
+    }
     assert.doesNotMatch(readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8'), /livecostswiss/);
     assert.match(readFileSync(new URL('./index.html', import.meta.url), 'utf8'), /noindex, nofollow/);
     assert.doesNotMatch(template, /Italy baseline from your figures|Volvo Penta|Turbigo/);
