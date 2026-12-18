@@ -83,6 +83,10 @@
         "name": "AudioLab para Jellyfin",
         "desc": "Equalizador de 10 bandas e loudness igualado para o player web de música do Jellyfin, com guia de instalação"
       },
+      "limpeza": {
+        "name": "Limpeza Windows",
+        "desc": "Aplicativo gratuito para Windows que remove temporários, logs e sobras antigas, com limpeza automática ajustável"
+      },
       "previsao": {
         "name": "Previsão 7 dias",
         "desc": "Previsão meteorológica de 7 dias (Open-Meteo) com gráfico de temperatura e chuva"
@@ -617,6 +621,10 @@
         "name": "AudioLab per Jellyfin",
         "desc": "Equalizzatore a 10 bande e loudness allineato per il lettore musicale web di Jellyfin, con guida all’installazione"
       },
+      "limpeza": {
+        "name": "Limpeza Windows",
+        "desc": "App gratuita per Windows che rimuove file temporanei, log e vecchi residui, con pulizia automatica regolabile"
+      },
       "previsao": {
         "name": "Previsioni 7 giorni",
         "desc": "Previsioni meteo a 7 giorni (Open-Meteo) con grafico di temperatura e pioggia"
@@ -1150,6 +1158,10 @@
       "audiolab": {
         "name": "AudioLab för Jellyfin",
         "desc": "Tiobands equalizer och utjämnad loudness för Jellyfins webbaserade musikspelare, med installationsguide"
+      },
+      "limpeza": {
+        "name": "Limpeza Windows",
+        "desc": "Gratis app för Windows som tar bort tillfälliga filer, loggar och gamla rester, med justerbar automatisk rensning"
       },
       "previsao": {
         "name": "Prognos 7 dagar",

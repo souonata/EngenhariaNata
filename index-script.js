@@ -249,6 +249,7 @@ class IndexApp extends App {
             'previsao/previsao.html': 'previsao',
             'br12c/index.html': 'br12c',
             'audiolab/audiolab.html': 'audiolab',
+            'limpeza/limpeza.html': 'limpeza',
             'calha/index.html': 'calha'
         };
 

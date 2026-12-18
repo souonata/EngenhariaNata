@@ -1,0 +1,366 @@
+{
+  "$schema": "./schema.json",
+  "pt-BR": {
+    "titles": {
+      "pagina": "Limpeza Windows - Engenharia NATA"
+    },
+    "aria": {
+      "home": "Voltar à página inicial"
+    },
+    "titulo": "🧹 Limpeza Windows",
+    "descricao": "Aplicativo gratuito que remove arquivos temporários, logs e sobras antigas do Windows, na hora ou num ciclo automático.",
+    "selo": "Windows 10 e 11 de 64 bits · Português, Italiano e Svenska · criado por engnata.eu",
+    "baixar": {
+      "titulo": "⬇️ Baixar e instalar",
+      "intro": "Um único arquivo de 122 KB: ele é o instalador e o próprio programa. Não instala mais nada junto e não usa a internet.",
+      "botao": "Baixar LimpezaWindows-Setup.exe",
+      "versao": "Versão 3.0.0 · 122 KB · Windows 10 e 11 (64 bits)",
+      "p1": "Abra o arquivo baixado e confirme a instalação.",
+      "p2": "O Windows pede permissão de administrador: o programa precisa dela para limpar as pastas do sistema e criar o agendamento.",
+      "p3": "Depois de instalado, ele aparece no menu Iniciar como Limpeza Windows.",
+      "smartTitulo": "⚠️ O Windows vai avisar que não reconhece o aplicativo",
+      "smartTexto": "O instalador não tem assinatura digital paga, então o SmartScreen mostra a tela azul \"O Windows protegeu o computador\". Clique em \"Mais informações\" e depois em \"Executar assim mesmo\". Se preferir conferir antes, compare o SHA-256 do arquivo baixado com o valor abaixo.",
+      "hashRotulo": "SHA-256 do instalador:",
+      "desinstalar": "Para remover: Configurações → Aplicativos → Aplicativos instalados (ou Painel de Controle → Programas) → Limpeza Windows → Desinstalar. A desinstalação apaga também o agendamento e os registros do programa."
+    },
+    "faz": {
+      "titulo": "⚙️ O que ele faz",
+      "listaTitulo": "Mostra antes de apagar",
+      "listaTexto": "A janela lista cada pasta com o que seria removido, quantos arquivos são e quanto a pasta ocupa no total. Você desmarca o que não quiser limpar.",
+      "agendaTitulo": "Limpeza automática",
+      "agendaTexto": "Vem ativada uma vez por mês. Pode ser diária, semanal, quinzenal, mensal, trimestral ou anual, no dia e na hora que você escolher, ou desativada.",
+      "adiarTitulo": "Adiar quando não for boa hora",
+      "adiarTexto": "A próxima limpeza pode ser adiada em 1 dia, 3 dias, 1 semana ou 1 mês. Depois dela o ciclo normal volta sozinho.",
+      "aparenciaTitulo": "Três idiomas, claro e escuro",
+      "aparenciaTexto": "A interface segue o idioma e o tema do Windows, ou você escolhe à mão: português, italiano ou sueco, claro ou escuro.",
+      "cuidadoTitulo": "Só o que é antigo",
+      "cuidadoTexto": "Por padrão só saem arquivos que já têm alguns dias. O que está em uso é ignorado e atalhos para outras pastas nunca são seguidos.",
+      "registroTitulo": "Registro de cada limpeza",
+      "registroTexto": "Cada execução grava um arquivo de texto com o que foi removido de cada pasta. O botão \"Abrir registros\" leva até eles."
+    },
+    "pastas": {
+      "titulo": "📂 O que o Windows guarda em cada pasta",
+      "intro": "O programa mexe em dez lugares. Para cada um: para que o Windows usa a pasta, o que o programa remove e o que muda depois.",
+      "rotuloServe": "Para que serve:",
+      "rotuloLimpa": "O que é removido:",
+      "temp": {
+        "nome": "Temporários do usuário",
+        "serve": "É a pasta de rascunho dos programas. Instaladores descompactam seus arquivos ali, navegadores e editores guardam cópias de trabalho, atualizadores baixam pacotes. Cada programa deveria apagar o que criou, mas muitos não apagam, e a pasta só cresce.",
+        "limpa": "Arquivos com mais de 2 dias. O prazo protege instalações em andamento e programas abertos. Nada de útil se perde: o que estava ali era de uso único."
+      },
+      "wintemp": {
+        "nome": "Temporários do Windows",
+        "serve": "A mesma função da pasta anterior, mas para o próprio sistema: serviços do Windows, drivers e instaladores que rodam como administrador deixam aqui seus arquivos de trabalho.",
+        "limpa": "Arquivos com mais de 2 dias. O que o Windows ainda estiver usando fica bloqueado e é ignorado."
+      },
+      "prefetch": {
+        "nome": "Prefetch",
+        "serve": "Toda vez que um programa abre, o Windows anota quais arquivos ele carregou, num pequeno arquivo .pf. Na abertura seguinte ele lê essa anotação e carrega tudo de uma vez, o que deixa a abertura mais rápida. As anotações de programas que você já desinstalou ou não usa mais continuam lá.",
+        "limpa": "Só os .pf que não são usados há mais de 14 dias. Esvaziar a pasta inteira, como alguns guias sugerem, deixa o PC mais lento por alguns dias, até o Windows refazer as anotações."
+      },
+      "wu": {
+        "nome": "Downloads do Windows Update",
+        "serve": "O Windows Update baixa aqui os pacotes de atualização antes de instalar. Depois da instalação eles deixam de ser necessários, mas podem ficar na pasta por muito tempo.",
+        "limpa": "Arquivos com mais de 10 dias. Se algum pacote ainda não tiver sido instalado, o Windows simplesmente baixa de novo."
+      },
+      "entrega": {
+        "nome": "Cache de Otimização de Entrega",
+        "serve": "O Windows guarda cópias de atualizações e de aplicativos da Loja para repassá-las a outros computadores da sua rede ou da internet, poupando banda da Microsoft. Para o seu PC, são cópias de algo que já foi instalado.",
+        "limpa": "O cache inteiro, pelo comando do próprio Windows. As atualizações instaladas não são afetadas."
+      },
+      "componentes": {
+        "nome": "Backups de componentes do Windows",
+        "serve": "A pasta WinSxS guarda todos os componentes do sistema. Quando uma atualização substitui um componente, a versão antiga fica guardada para o caso de você querer desinstalar a atualização. Com o tempo, as versões antigas somam vários gigabytes.",
+        "limpa": "As versões já substituídas, pela ferramenta DISM do próprio Windows. Pode levar vários minutos. Depois disso, as atualizações já instaladas deixam de poder ser desinstaladas."
+      },
+      "wer": {
+        "nome": "Relatórios de erro",
+        "serve": "Quando um programa trava, o Relatório de Erros do Windows monta um pacote com o que aconteceu para enviar à Microsoft. ReportQueue é a fila do que ainda não foi enviado; ReportArchive, o arquivo do que já foi. Existem essas duas pastas para o sistema e mais duas para o seu usuário.",
+        "limpa": "Relatórios com mais de 7 dias, nas quatro pastas. Eles só interessam a quem vai investigar a falha."
+      },
+      "crash": {
+        "nome": "Despejos de falha de programas",
+        "serve": "Em algumas falhas o Windows grava uma fotografia da memória do programa no momento em que ele parou. Serve para o desenvolvedor descobrir a causa. Cada arquivo pode ter centenas de megabytes.",
+        "limpa": "Despejos com mais de 7 dias."
+      },
+      "dump": {
+        "nome": "Despejos de tela azul",
+        "serve": "Quando o Windows inteiro para (a tela azul), ele grava o estado da memória: um resumo pequeno em Minidump, relatórios do núcleo em LiveKernelReports e, dependendo da configuração, a memória completa em MEMORY.DMP, que pode ter o tamanho da RAM do computador.",
+        "limpa": "Despejos com mais de 30 dias. O prazo maior deixa tempo para diagnosticar uma tela azul recente."
+      },
+      "logs": {
+        "nome": "Logs de manutenção (CBS e DISM)",
+        "serve": "O Windows registra aqui tudo o que faz ao instalar atualizações e reparar componentes. O registro atual (CBS.log) é dividido em arquivos antigos (CbsPersist) e compactado (.cab). Em sistemas com erro de atualização, essa pasta chega a gigabytes.",
+        "limpa": "Os arquivos antigos e compactados com mais de 30 dias. O registro em uso não é tocado."
+      }
+    },
+    "nao": {
+      "titulo": "🚫 O que ele não toca",
+      "texto": "Lixeira, Downloads, Documentos, Área de Trabalho, fotos, histórico e cache de navegadores, registro do Windows, pontos de restauração e a pasta Windows.old. O programa só mexe nas pastas da lista acima."
+    },
+    "opcao": {
+      "titulo": "⚠️ A opção \"excluir todos os arquivos\"",
+      "texto": "Vem desmarcada e não é recomendada. Com ela ligada, a idade dos arquivos deixa de valer: tudo o que estiver nas pastas marcadas é apagado, inclusive arquivos recentes que um programa aberto ou uma instalação em andamento pode precisar. Arquivos em uso continuam sendo ignorados. A opção vale também para a limpeza automática.",
+      "tempo": "Dependendo do tamanho, a remoção pode levar vários minutos ou até horas. Não desligue o PC durante o processo."
+    },
+    "defrag": {
+      "titulo": "💽 Desfragmentação",
+      "p1": "Discos SSD não precisam ser desfragmentados: o Windows já cuida deles com o comando TRIM, e desfragmentar só gastaria o disco. Nesses casos o programa apenas informa isso.",
+      "p2": "Num disco rígido (HD), o programa mede a fragmentação depois de cada limpeza automática. Se o Windows recomendar, ele abre uma janela perguntando se você quer desfragmentar agora. Sem a sua resposta, nada é feito."
+    },
+    "veloz": {
+      "titulo": "🙋 Isso deixa o PC mais rápido?",
+      "p1": "Libera espaço em disco, e é isso. O ganho de velocidade só aparece quando o disco está quase cheio: o Windows precisa de espaço livre para a memória virtual e para as atualizações.",
+      "p2": "Com espaço sobrando, apagar temporários não muda o tempo de abertura dos programas. Quem promete outra coisa está vendendo."
+    },
+    "codigo": {
+      "titulo": "🔗 Código",
+      "texto": "O código-fonte e o script que gera o instalador ficam no repositório do Engenharia NATA, na pasta limpeza/app.",
+      "repo": "Ver o código no GitHub",
+      "bug": "Relatar um problema"
+    },
+    "footer": "🧹 Limpeza Windows - Engenharia Nata @ 2026"
+  },
+  "it-IT": {
+    "titles": {
+      "pagina": "Limpeza Windows - Engenharia NATA"
+    },
+    "aria": {
+      "home": "Torna alla pagina iniziale"
+    },
+    "titulo": "🧹 Limpeza Windows",
+    "descricao": "App gratuita che rimuove file temporanei, log e vecchi residui di Windows, subito o con un ciclo automatico.",
+    "selo": "Windows 10 e 11 a 64 bit · Português, Italiano e Svenska · creato da engnata.eu",
+    "baixar": {
+      "titulo": "⬇️ Scarica e installa",
+      "intro": "Un solo file da 122 KB: è sia il programma di installazione sia il programma. Non installa nient'altro e non usa internet.",
+      "botao": "Scarica LimpezaWindows-Setup.exe",
+      "versao": "Versione 3.0.0 · 122 KB · Windows 10 e 11 (64 bit)",
+      "p1": "Apri il file scaricato e conferma l'installazione.",
+      "p2": "Windows chiede i permessi di amministratore: il programma ne ha bisogno per pulire le cartelle di sistema e creare la pianificazione.",
+      "p3": "Dopo l'installazione compare nel menu Start come Limpeza Windows.",
+      "smartTitulo": "⚠️ Windows avviserà che non riconosce l'app",
+      "smartTexto": "Il programma di installazione non ha una firma digitale a pagamento, quindi SmartScreen mostra la schermata blu \"PC protetto da Windows\". Fai clic su \"Ulteriori informazioni\" e poi su \"Esegui comunque\". Se preferisci controllare prima, confronta lo SHA-256 del file scaricato con il valore qui sotto.",
+      "hashRotulo": "SHA-256 del programma di installazione:",
+      "desinstalar": "Per rimuoverlo: Impostazioni → App → App installate (oppure Pannello di controllo → Programmi) → Limpeza Windows → Disinstalla. La disinstallazione elimina anche la pianificazione e i registri del programma."
+    },
+    "faz": {
+      "titulo": "⚙️ Cosa fa",
+      "listaTitulo": "Mostra prima di eliminare",
+      "listaTexto": "La finestra elenca ogni cartella con ciò che verrebbe rimosso, quanti file sono e quanto occupa la cartella in totale. Togli la spunta a ciò che non vuoi pulire.",
+      "agendaTitulo": "Pulizia automatica",
+      "agendaTexto": "È attiva una volta al mese. Può essere giornaliera, settimanale, ogni due settimane, mensile, trimestrale o annuale, nel giorno e all'ora che scegli, oppure disattivata.",
+      "adiarTitulo": "Rimandare quando non è il momento",
+      "adiarTexto": "La prossima pulizia può essere rimandata di 1 giorno, 3 giorni, 1 settimana o 1 mese. Dopo, il ciclo normale riprende da solo.",
+      "aparenciaTitulo": "Tre lingue, chiaro e scuro",
+      "aparenciaTexto": "L'interfaccia segue la lingua e il tema di Windows, oppure scegli a mano: portoghese, italiano o svedese, chiaro o scuro.",
+      "cuidadoTitulo": "Solo ciò che è vecchio",
+      "cuidadoTexto": "Per impostazione predefinita escono solo i file che hanno già qualche giorno. Ciò che è in uso viene ignorato e i collegamenti verso altre cartelle non vengono mai seguiti.",
+      "registroTitulo": "Registro di ogni pulizia",
+      "registroTexto": "Ogni esecuzione salva un file di testo con ciò che è stato rimosso da ciascuna cartella. Il pulsante \"Apri i registri\" porta a quei file."
+    },
+    "pastas": {
+      "titulo": "📂 Cosa conserva Windows in ogni cartella",
+      "intro": "Il programma interviene in dieci punti. Per ciascuno: a cosa serve la cartella a Windows, cosa rimuove il programma e cosa cambia dopo.",
+      "rotuloServe": "A cosa serve:",
+      "rotuloLimpa": "Cosa viene rimosso:",
+      "temp": {
+        "nome": "File temporanei dell'utente",
+        "serve": "È la cartella di appoggio dei programmi. I programmi di installazione vi estraggono i propri file, browser ed editor vi tengono copie di lavoro, gli aggiornamenti vi scaricano i pacchetti. Ogni programma dovrebbe eliminare ciò che ha creato, ma molti non lo fanno e la cartella cresce soltanto.",
+        "limpa": "File più vecchi di 2 giorni. Il margine protegge le installazioni in corso e i programmi aperti. Non si perde nulla di utile: ciò che era lì serviva una volta sola."
+      },
+      "wintemp": {
+        "nome": "File temporanei di Windows",
+        "serve": "La stessa funzione della cartella precedente, ma per il sistema: servizi di Windows, driver e programmi di installazione eseguiti come amministratore lasciano qui i loro file di lavoro.",
+        "limpa": "File più vecchi di 2 giorni. Ciò che Windows sta ancora usando resta bloccato e viene ignorato."
+      },
+      "prefetch": {
+        "nome": "Prefetch",
+        "serve": "Ogni volta che un programma si avvia, Windows annota in un piccolo file .pf quali file ha caricato. All'avvio successivo legge l'annotazione e carica tutto insieme, rendendo l'avvio più rapido. Le annotazioni dei programmi disinstallati o non più usati restano lì.",
+        "limpa": "Solo i .pf non usati da più di 14 giorni. Svuotare l'intera cartella, come suggeriscono alcune guide, rallenta il PC per qualche giorno, finché Windows non rifà le annotazioni."
+      },
+      "wu": {
+        "nome": "Download di Windows Update",
+        "serve": "Windows Update scarica qui i pacchetti di aggiornamento prima di installarli. Dopo l'installazione non servono più, ma possono restare nella cartella a lungo.",
+        "limpa": "File più vecchi di 10 giorni. Se un pacchetto non è ancora stato installato, Windows lo scarica di nuovo."
+      },
+      "entrega": {
+        "nome": "Cache di Ottimizzazione recapito",
+        "serve": "Windows conserva copie di aggiornamenti e di app dello Store per passarle ad altri computer della tua rete o di internet, risparmiando banda a Microsoft. Per il tuo PC sono copie di qualcosa già installato.",
+        "limpa": "L'intera cache, con il comando di Windows stesso. Gli aggiornamenti installati non vengono toccati."
+      },
+      "componentes": {
+        "nome": "Backup dei componenti di Windows",
+        "serve": "La cartella WinSxS contiene tutti i componenti del sistema. Quando un aggiornamento sostituisce un componente, la versione precedente viene conservata nel caso tu voglia disinstallare l'aggiornamento. Col tempo le vecchie versioni arrivano a diversi gigabyte.",
+        "limpa": "Le versioni già sostituite, con lo strumento DISM di Windows. Può richiedere diversi minuti. Dopo, gli aggiornamenti già installati non possono più essere disinstallati."
+      },
+      "wer": {
+        "nome": "Segnalazioni errori",
+        "serve": "Quando un programma si blocca, Segnalazione errori Windows prepara un pacchetto con ciò che è successo da inviare a Microsoft. ReportQueue è la coda di ciò che non è ancora stato inviato; ReportArchive, l'archivio di ciò che lo è già stato. Queste due cartelle esistono per il sistema e altre due per il tuo utente.",
+        "limpa": "Segnalazioni più vecchie di 7 giorni, nelle quattro cartelle. Interessano solo a chi deve indagare sull'errore."
+      },
+      "crash": {
+        "nome": "Dump di arresto dei programmi",
+        "serve": "In alcuni arresti Windows salva una fotografia della memoria del programma nel momento in cui si è fermato. Serve allo sviluppatore per trovare la causa. Ogni file può pesare centinaia di megabyte.",
+        "limpa": "Dump più vecchi di 7 giorni."
+      },
+      "dump": {
+        "nome": "Dump della schermata blu",
+        "serve": "Quando si ferma tutto Windows (la schermata blu), viene salvato lo stato della memoria: un piccolo riepilogo in Minidump, rapporti del kernel in LiveKernelReports e, a seconda della configurazione, la memoria completa in MEMORY.DMP, che può essere grande quanto la RAM del computer.",
+        "limpa": "Dump più vecchi di 30 giorni. Il margine più lungo lascia il tempo di diagnosticare una schermata blu recente."
+      },
+      "logs": {
+        "nome": "Log di manutenzione (CBS e DISM)",
+        "serve": "Windows registra qui tutto ciò che fa quando installa aggiornamenti e ripara componenti. Il registro corrente (CBS.log) viene diviso in file vecchi (CbsPersist) e compresso (.cab). Nei sistemi con errori di aggiornamento questa cartella arriva a gigabyte.",
+        "limpa": "I file vecchi e compressi con più di 30 giorni. Il registro in uso non viene toccato."
+      }
+    },
+    "nao": {
+      "titulo": "🚫 Cosa non tocca",
+      "texto": "Cestino, Download, Documenti, Desktop, foto, cronologia e cache dei browser, registro di sistema di Windows, punti di ripristino e la cartella Windows.old. Il programma interviene solo nelle cartelle dell'elenco qui sopra."
+    },
+    "opcao": {
+      "titulo": "⚠️ L'opzione \"elimina tutti i file\"",
+      "texto": "È disattivata e sconsigliata. Quando è attiva l'età dei file non conta più: tutto ciò che si trova nelle cartelle selezionate viene eliminato, compresi i file recenti che possono servire a un programma aperto o a un'installazione in corso. I file in uso continuano a essere ignorati. L'opzione vale anche per la pulizia automatica.",
+      "tempo": "A seconda delle dimensioni, la rimozione può richiedere diversi minuti o anche ore. Non spegnere il PC durante il processo."
+    },
+    "defrag": {
+      "titulo": "💽 Deframmentazione",
+      "p1": "I dischi SSD non vanno deframmentati: Windows se ne occupa già con il comando TRIM e deframmentare consumerebbe solo il disco. In questi casi il programma si limita a dirlo.",
+      "p2": "Su un disco rigido (HDD) il programma misura la frammentazione dopo ogni pulizia automatica. Se Windows lo consiglia, apre una finestra che chiede se vuoi deframmentare ora. Senza la tua risposta non viene fatto nulla."
+    },
+    "veloz": {
+      "titulo": "🙋 Il PC diventa più veloce?",
+      "p1": "Libera spazio su disco, e basta. Il guadagno di velocità si vede solo quando il disco è quasi pieno: Windows ha bisogno di spazio libero per la memoria virtuale e per gli aggiornamenti.",
+      "p2": "Con spazio in abbondanza, eliminare i file temporanei non cambia il tempo di avvio dei programmi. Chi promette altro sta vendendo qualcosa."
+    },
+    "codigo": {
+      "titulo": "🔗 Codice",
+      "texto": "Il codice sorgente e lo script che genera il programma di installazione si trovano nel repository di Engenharia NATA, nella cartella limpeza/app.",
+      "repo": "Vedi il codice su GitHub",
+      "bug": "Segnala un problema"
+    },
+    "footer": "🧹 Limpeza Windows - Engenharia Nata @ 2026"
+  },
+  "sv-SE": {
+    "titles": {
+      "pagina": "Limpeza Windows - Engenharia NATA"
+    },
+    "aria": {
+      "home": "Tillbaka till startsidan"
+    },
+    "titulo": "🧹 Limpeza Windows",
+    "descricao": "Gratis app som tar bort tillfälliga filer, loggar och gamla rester i Windows, direkt eller enligt ett automatiskt schema.",
+    "selo": "Windows 10 och 11, 64 bitar · Português, Italiano och Svenska · skapad av engnata.eu",
+    "baixar": {
+      "titulo": "⬇️ Hämta och installera",
+      "intro": "En enda fil på 122 kB: den är både installationsprogram och själva programmet. Inget annat installeras och den använder inte internet.",
+      "botao": "Hämta LimpezaWindows-Setup.exe",
+      "versao": "Version 3.0.0 · 122 kB · Windows 10 och 11 (64 bitar)",
+      "p1": "Öppna den hämtade filen och bekräfta installationen.",
+      "p2": "Windows ber om administratörsbehörighet: programmet behöver den för att rensa systemmapparna och skapa schemat.",
+      "p3": "Efter installationen finns det på Start-menyn som Limpeza Windows.",
+      "smartTitulo": "⚠️ Windows kommer att varna för att appen är okänd",
+      "smartTexto": "Installationsprogrammet har ingen betald digital signatur, så SmartScreen visar den blå rutan \"Windows skyddade datorn\". Klicka på \"Mer information\" och sedan på \"Kör ändå\". Vill du kontrollera först kan du jämföra den hämtade filens SHA-256 med värdet nedan.",
+      "hashRotulo": "Installationsprogrammets SHA-256:",
+      "desinstalar": "Så tar du bort det: Inställningar → Appar → Installerade appar (eller Kontrollpanelen → Program) → Limpeza Windows → Avinstallera. Avinstallationen tar även bort schemat och programmets loggar."
+    },
+    "faz": {
+      "titulo": "⚙️ Vad det gör",
+      "listaTitulo": "Visar innan något tas bort",
+      "listaTexto": "Fönstret listar varje mapp med vad som skulle tas bort, hur många filer det är och hur mycket mappen tar totalt. Du avmarkerar det du inte vill rensa.",
+      "agendaTitulo": "Automatisk rensning",
+      "agendaTexto": "Är påslagen en gång i månaden. Den kan köras dagligen, varje vecka, varannan vecka, varje månad, varje kvartal eller varje år, den dag och tid du väljer, eller stängas av.",
+      "adiarTitulo": "Skjut upp när det passar dåligt",
+      "adiarTexto": "Nästa rensning kan skjutas upp 1 dag, 3 dagar, 1 vecka eller 1 månad. Därefter fortsätter det vanliga schemat av sig självt.",
+      "aparenciaTitulo": "Tre språk, ljust och mörkt",
+      "aparenciaTexto": "Gränssnittet följer språket och temat i Windows, eller så väljer du själv: portugisiska, italienska eller svenska, ljust eller mörkt.",
+      "cuidadoTitulo": "Bara det som är gammalt",
+      "cuidadoTexto": "Som standard tas bara filer bort som redan är några dagar gamla. Det som används hoppas över och genvägar till andra mappar följs aldrig.",
+      "registroTitulo": "Logg för varje rensning",
+      "registroTexto": "Varje körning sparar en textfil med vad som togs bort ur varje mapp. Knappen \"Öppna loggar\" leder dit."
+    },
+    "pastas": {
+      "titulo": "📂 Vad Windows sparar i varje mapp",
+      "intro": "Programmet rör tio ställen. För vart och ett: vad Windows använder mappen till, vad programmet tar bort och vad som ändras efteråt.",
+      "rotuloServe": "Vad den är till för:",
+      "rotuloLimpa": "Vad som tas bort:",
+      "temp": {
+        "nome": "Användarens tillfälliga filer",
+        "serve": "Det här är programmens kladdmapp. Installationsprogram packar upp sina filer här, webbläsare och redigerare sparar arbetskopior, uppdaterare hämtar paket. Varje program borde ta bort det det skapat, men många gör inte det, och mappen bara växer.",
+        "limpa": "Filer äldre än 2 dagar. Marginalen skyddar pågående installationer och öppna program. Inget användbart går förlorat: det som låg där var för engångsbruk."
+      },
+      "wintemp": {
+        "nome": "Windows tillfälliga filer",
+        "serve": "Samma funktion som föregående mapp, men för själva systemet: Windows-tjänster, drivrutiner och installationsprogram som körs som administratör lämnar sina arbetsfiler här.",
+        "limpa": "Filer äldre än 2 dagar. Det som Windows fortfarande använder är låst och hoppas över."
+      },
+      "prefetch": {
+        "nome": "Prefetch",
+        "serve": "Varje gång ett program startar antecknar Windows vilka filer det läste in, i en liten .pf-fil. Vid nästa start läser Windows anteckningen och läser in allt på en gång, vilket gör starten snabbare. Anteckningarna för program du har avinstallerat eller slutat använda ligger kvar.",
+        "limpa": "Bara .pf-filer som inte har använts på över 14 dagar. Att tömma hela mappen, som vissa guider föreslår, gör datorn långsammare i några dagar tills Windows har gjort om anteckningarna."
+      },
+      "wu": {
+        "nome": "Hämtningar från Windows Update",
+        "serve": "Windows Update hämtar uppdateringspaketen hit innan de installeras. Efter installationen behövs de inte längre, men de kan ligga kvar i mappen länge.",
+        "limpa": "Filer äldre än 10 dagar. Om ett paket ännu inte har installerats hämtar Windows det igen."
+      },
+      "entrega": {
+        "nome": "Cache för Leveransoptimering",
+        "serve": "Windows sparar kopior av uppdateringar och appar från Store för att skicka dem vidare till andra datorer i ditt nätverk eller på internet, vilket sparar bandbredd åt Microsoft. För din dator är det kopior av något som redan är installerat.",
+        "limpa": "Hela cachen, med Windows eget kommando. Installerade uppdateringar påverkas inte."
+      },
+      "componentes": {
+        "nome": "Säkerhetskopior av Windows-komponenter",
+        "serve": "Mappen WinSxS innehåller systemets alla komponenter. När en uppdatering ersätter en komponent sparas den gamla versionen ifall du vill avinstallera uppdateringen. Med tiden blir de gamla versionerna flera gigabyte.",
+        "limpa": "De versioner som redan har ersatts, med Windows eget verktyg DISM. Det kan ta flera minuter. Därefter går det inte längre att avinstallera de uppdateringar som redan är installerade."
+      },
+      "wer": {
+        "nome": "Felrapporter",
+        "serve": "När ett program kraschar sätter Windows Felrapportering ihop ett paket med vad som hände för att skicka det till Microsoft. ReportQueue är kön med det som ännu inte har skickats; ReportArchive är arkivet med det som har skickats. De två mapparna finns för systemet och två till för din användare.",
+        "limpa": "Rapporter äldre än 7 dagar, i de fyra mapparna. De är bara intressanta för den som ska utreda felet."
+      },
+      "crash": {
+        "nome": "Kraschdumpar från program",
+        "serve": "Vid vissa krascher sparar Windows en ögonblicksbild av programmets minne i det ögonblick det stannade. Den hjälper utvecklaren att hitta orsaken. Varje fil kan vara hundratals megabyte.",
+        "limpa": "Dumpar äldre än 7 dagar."
+      },
+      "dump": {
+        "nome": "Dumpar från blåskärm",
+        "serve": "När hela Windows stannar (blåskärmen) sparas minnets tillstånd: en liten sammanfattning i Minidump, kärnrapporter i LiveKernelReports och, beroende på inställningen, hela minnet i MEMORY.DMP, som kan bli lika stor som datorns RAM.",
+        "limpa": "Dumpar äldre än 30 dagar. Den längre marginalen ger tid att felsöka en färsk blåskärm."
+      },
+      "logs": {
+        "nome": "Underhållsloggar (CBS och DISM)",
+        "serve": "Här loggar Windows allt det gör när uppdateringar installeras och komponenter repareras. Den aktuella loggen (CBS.log) delas upp i gamla filer (CbsPersist) och komprimeras (.cab). På system med uppdateringsfel kan mappen bli flera gigabyte.",
+        "limpa": "De gamla och komprimerade filerna som är äldre än 30 dagar. Loggen som används rörs inte."
+      }
+    },
+    "nao": {
+      "titulo": "🚫 Vad det inte rör",
+      "texto": "Papperskorgen, Hämtade filer, Dokument, Skrivbordet, bilder, webbläsarnas historik och cache, Windows-registret, återställningspunkter och mappen Windows.old. Programmet rör bara mapparna i listan ovan."
+    },
+    "opcao": {
+      "titulo": "⚠️ Alternativet \"ta bort alla filer\"",
+      "texto": "Det är avmarkerat och rekommenderas inte. När det är påslaget spelar filernas ålder ingen roll: allt i de markerade mapparna tas bort, även nya filer som ett öppet program eller en pågående installation kan behöva. Filer som används hoppas fortfarande över. Alternativet gäller även den automatiska rensningen.",
+      "tempo": "Beroende på storleken kan borttagningen ta flera minuter eller till och med timmar. Stäng inte av datorn under tiden."
+    },
+    "defrag": {
+      "titulo": "💽 Defragmentering",
+      "p1": "SSD-diskar ska inte defragmenteras: Windows sköter dem redan med kommandot TRIM, och defragmentering skulle bara slita på disken. Då nöjer sig programmet med att säga det.",
+      "p2": "På en hårddisk (HDD) mäter programmet fragmenteringen efter varje automatisk rensning. Om Windows rekommenderar det öppnas ett fönster som frågar om du vill defragmentera nu. Utan ditt svar görs ingenting."
+    },
+    "veloz": {
+      "titulo": "🙋 Blir datorn snabbare?",
+      "p1": "Det frigör diskutrymme, och det är allt. Det märks på hastigheten först när disken är nästan full: Windows behöver ledigt utrymme för det virtuella minnet och för uppdateringar.",
+      "p2": "Finns det gott om utrymme ändrar det inte programmens starttid att ta bort tillfälliga filer. Den som lovar något annat försöker sälja något."
+    },
+    "codigo": {
+      "titulo": "🔗 Kod",
+      "texto": "Källkoden och skriptet som bygger installationsprogrammet finns i Engenharia NATA:s förråd, i mappen limpeza/app.",
+      "repo": "Se koden på GitHub",
+      "bug": "Rapportera ett problem"
+    },
+    "footer": "🧹 Limpeza Windows - Engenharia Nata @ 2026"
+  }
+}

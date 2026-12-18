@@ -166,7 +166,24 @@ npm run build          # build de produção (gera local/dist)
 - **Portal 2.1.4 (2026-12-09)** mantém Casa Suíça, Livecost Swiss e Solution Atlas ocultos
   na grade, inclusive após os toques no dock. Troque `hidden` por `data-app-secreto` para reativar um atalho.
 
-_Última atualização: 2026-12-07_
+_Última atualização: 2026-12-18_
+
+- **LIMPEZA WINDOWS 3.0.0 (branch `feat/app-limpeza`, 2026-12-18, ainda não publicado):** primeiro
+  app do portfólio que é um **programa para Windows**, não uma página de cálculo. `limpeza/` tem a
+  página informativa trilíngue (`limpeza.html` + `src/i18n/limpeza.json`, mesmo molde do
+  `audiolab/`, classes `lw-`): download, o que o programa faz e, pasta por pasta, o que o Windows
+  guarda ali e o que é removido. O código do aplicativo fica em `limpeza/app/`
+  (`LimpezaWindows.cs`, C# 5 / WinForms, um único .exe que é interface, instalador,
+  desinstalador e execução agendada `/auto`); `limpeza/app/build.ps1` compila com o `csc.exe` do
+  .NET Framework que já vem no Windows e grava **`public/limpeza/LimpezaWindows-Setup.exe`** — o
+  Vite copia `public/` como está, então o link relativo da página funciona no build sem mexer no
+  `deploy.yml`. **Ao recompilar o .exe:** atualize na página o SHA-256 (`limpeza.html`), a versão e
+  o tamanho (`baixar.versao` e `baixar.intro` nos três idiomas) e `config/versions.json`.
+  O app é trilíngue por conta própria (tabela `L` no `.cs`, chaves em português), segue o tema
+  claro/escuro do Windows e grava preferências em `HKLM\SOFTWARE\EngNata\LimpezaWindows`.
+  O .exe não tem assinatura digital: o SmartScreen avisa no primeiro uso (a página explica).
+  **Pendente:** `npm run validate` e `npm run build` não foram rodados neste PC (sem Node);
+  acrescentar `limpeza` à lista de nomes reservados do construtor de lojas (`SiteVendaTemplate`).
 
 - **Casa Suíça 1.8.1 (2026-12-07)** amplia a pesquisa residencial no cantão de Lucerna para
   131 links individuais conferidos em 45 municípios, com limite de CHF 3.500. A lista
