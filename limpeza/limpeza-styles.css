@@ -1,0 +1,161 @@
+/* Limpeza Windows — estilos proprios da pagina.
+   Cores e cards vem do shared-styles/v2-components; aqui ficam so os blocos
+   que este app introduz: selo, download, grade de recursos e fichas de pasta. */
+
+.lw-selo {
+    display: inline-block;
+    margin-top: 0.6rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--cor-borda, #d5d9e0);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+.lw-nota {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    line-height: 1.55;
+}
+
+/* --- Download --- */
+
+.lw-download {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem 1rem;
+    margin: 1rem 0;
+}
+
+.lw-versao {
+    font-size: 0.88rem;
+    opacity: 0.8;
+}
+
+.lw-btn {
+    display: inline-block;
+    padding: 0.7rem 1.3rem;
+    border-radius: 8px;
+    background: #4e7262;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.15s;
+}
+
+.lw-btn:hover {
+    opacity: 0.88;
+}
+
+.lw-btn-sec {
+    background: transparent;
+    color: inherit;
+    font-weight: 400;
+    border: 1px solid var(--cor-borda, #d5d9e0);
+}
+
+.lw-passos {
+    padding-left: 1.3rem;
+    line-height: 1.8;
+}
+
+.lw-aviso {
+    padding: 0.9rem 1.1rem;
+    margin: 1.1rem 0;
+    border: 1px solid var(--cor-aviso, #e0a800);
+    border-radius: 10px;
+    background: rgba(224, 168, 0, 0.08);
+}
+
+.lw-aviso h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1rem;
+}
+
+.lw-aviso p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.lw-aviso .lw-hash {
+    margin-top: 0.6rem;
+}
+
+.lw-hash code {
+    /* O hash nao tem espaco: sem isto ele estoura no celular. */
+    word-break: break-all;
+    font-size: 0.82rem;
+}
+
+/* --- Grade de recursos --- */
+
+.lw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.1rem;
+    margin-top: 1rem;
+}
+
+.lw-item h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+}
+
+.lw-item p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+/* --- Fichas de pasta --- */
+
+.lw-pasta {
+    padding: 0.95rem 1.1rem;
+    margin: 1rem 0;
+    border: 1px solid var(--cor-borda, #d5d9e0);
+    border-left: 3px solid #6a9580;
+    border-radius: 0 10px 10px 0;
+}
+
+.lw-pasta h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.02rem;
+}
+
+.lw-caminho {
+    display: block;
+    padding: 0.4rem 0.6rem;
+    margin-bottom: 0.6rem;
+    border-radius: 6px;
+    background: rgba(128, 128, 128, 0.1);
+    /* Caminhos longos e sem espaco: quebram em qualquer ponto no celular. */
+    word-break: break-all;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.lw-pasta p {
+    margin: 0.35rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+/* --- Links --- */
+
+.lw-links-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin: 0.9rem 0 0;
+}
+
+@media (max-width: 520px) {
+    .lw-btn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}

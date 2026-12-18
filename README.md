@@ -27,6 +27,7 @@ Apps web educativos de engenharia, energia, utilidades residenciais e finanças.
 | `solar/`          | Energia                 | Dimensiona sistema fotovoltaico                            |
 | `ventilacao/`     | Conforto ambiental      | Calcula renovação de ar e ventilação mínima                |
 | `audiolab/`       | Software livre          | Apresenta o plugin AudioLab para Jellyfin                  |
+| `limpeza/`        | Software livre          | Limpeza Windows: app para PC, com download e explicação    |
 | `sobre/`, `bugs/` | Institucional / suporte | Visão geral do projeto e canal de reporte de problemas     |
 
 O catálogo também leva ao [Sites Vendas](https://sites.engnata.eu), um construtor de lojas online mantido em outro repositório.

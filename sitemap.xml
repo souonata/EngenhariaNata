@@ -173,6 +173,17 @@
         <xhtml:link rel="alternate" hreflang="sv-SE" href="https://engnata.eu/audiolab/audiolab.html"/>
     </url>
 
+    <!-- Limpeza Windows -->
+    <url>
+        <loc>https://engnata.eu/limpeza/limpeza.html</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://engnata.eu/limpeza/limpeza.html"/>
+        <xhtml:link rel="alternate" hreflang="it-IT" href="https://engnata.eu/limpeza/limpeza.html"/>
+        <xhtml:link rel="alternate" hreflang="sv-SE" href="https://engnata.eu/limpeza/limpeza.html"/>
+    </url>
+
     <!-- Previsão 7 dias -->
     <url>
         <loc>https://engnata.eu/previsao/previsao.html</loc>

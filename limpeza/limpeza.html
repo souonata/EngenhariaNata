@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://souonata.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="apple-touch-icon" href="../favicon.svg">
+
+    <!-- SEO Meta Tags -->
+    <title>Limpeza Windows - Engenharia NATA</title>
+    <meta name="description" content="Aplicativo gratuito para Windows 10 e 11 que remove arquivos temporarios, logs e sobras antigas, com limpeza automatica. Download e explicacao de cada pasta limpa.">
+    <meta name="author" content="Engenharia NATA">
+    <link rel="canonical" href="https://engnata.eu/limpeza/limpeza.html">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../assets/css/shared-styles.css?v=2.4.0">
+    <link rel="stylesheet" href="../assets/css/dock-global.css?v=1.2.0">
+    <link rel="stylesheet" href="../assets/css/v2-components.css?v=2.0.0">
+    <link rel="stylesheet" href="limpeza-styles.css?v=3.0.0">
+
+    <!-- Analytics: GoatCounter (privacy-friendly, LGPD/GDPR-compliant) -->
+    <script data-goatcounter="https://souonata.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+    <!-- Rede de seguranca global de erros (ver GUIA_FALHA_CONGELAMENTO.md) -->
+    <script src="../assets/js/error-overlay.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 data-i18n="titulo">🧹 Limpeza Windows</h1>
+            <p class="subtitulo" data-i18n="descricao">Aplicativo gratuito que remove arquivos temporários, logs e sobras antigas do Windows, na hora ou num ciclo automático.</p>
+            <p class="lw-selo" data-i18n="selo">Windows 10 e 11 de 64 bits · Português, Italiano e Svenska · criado por engnata.eu</p>
+        </header>
+
+        <!-- 1. Download -->
+        <section class="card lw-baixar">
+            <h2 data-i18n="baixar.titulo">⬇️ Baixar e instalar</h2>
+            <p data-i18n="baixar.intro">Um único arquivo de 122 KB: ele é o instalador e o próprio programa. Não instala mais nada junto e não usa a internet.</p>
+
+            <div class="lw-download">
+                <a class="lw-btn" id="btnBaixar" href="LimpezaWindows-Setup.exe" download data-i18n="baixar.botao">Baixar LimpezaWindows-Setup.exe</a>
+                <span class="lw-versao" data-i18n="baixar.versao">Versão 3.0.0 · 122 KB · Windows 10 e 11 (64 bits)</span>
+            </div>
+
+            <ol class="lw-passos">
+                <li data-i18n="baixar.p1">Abra o arquivo baixado e confirme a instalação.</li>
+                <li data-i18n="baixar.p2">O Windows pede permissão de administrador: o programa precisa dela para limpar as pastas do sistema e criar o agendamento.</li>
+                <li data-i18n="baixar.p3">Depois de instalado, ele aparece no menu Iniciar como Limpeza Windows.</li>
+            </ol>
+
+            <div class="lw-aviso">
+                <h3 data-i18n="baixar.smartTitulo">⚠️ O Windows vai avisar que não reconhece o aplicativo</h3>
+                <p data-i18n="baixar.smartTexto">O instalador não tem assinatura digital paga, então o SmartScreen mostra a tela azul "O Windows protegeu o computador". Clique em "Mais informações" e depois em "Executar assim mesmo". Se preferir conferir antes, compare o SHA-256 do arquivo baixado com o valor abaixo.</p>
+                <p class="lw-hash"><span data-i18n="baixar.hashRotulo">SHA-256 do instalador:</span> <code>3078F1A48F1FB8C82980C6625BA0F9B8D99C95A44A4B0895C8074D2F43F80A11</code></p>
+            </div>
+
+            <p class="lw-nota" data-i18n="baixar.desinstalar">Para remover: Configurações → Aplicativos → Aplicativos instalados (ou Painel de Controle → Programas) → Limpeza Windows → Desinstalar. A desinstalação apaga também o agendamento e os registros do programa.</p>
+        </section>
+
+        <!-- 2. O que faz -->
+        <section class="card">
+            <h2 data-i18n="faz.titulo">⚙️ O que ele faz</h2>
+            <div class="lw-grid">
+                <div class="lw-item">
+                    <h3 data-i18n="faz.listaTitulo">Mostra antes de apagar</h3>
+                    <p data-i18n="faz.listaTexto">A janela lista cada pasta com o que seria removido, quantos arquivos são e quanto a pasta ocupa no total. Você desmarca o que não quiser limpar.</p>
+                </div>
+                <div class="lw-item">
+                    <h3 data-i18n="faz.agendaTitulo">Limpeza automática</h3>
+                    <p data-i18n="faz.agendaTexto">Vem ativada uma vez por mês. Pode ser diária, semanal, quinzenal, mensal, trimestral ou anual, no dia e na hora que você escolher, ou desativada.</p>
+                </div>
+                <div class="lw-item">
+                    <h3 data-i18n="faz.adiarTitulo">Adiar quando não for boa hora</h3>
+                    <p data-i18n="faz.adiarTexto">A próxima limpeza pode ser adiada em 1 dia, 3 dias, 1 semana ou 1 mês. Depois dela o ciclo normal volta sozinho.</p>
+                </div>
+                <div class="lw-item">
+                    <h3 data-i18n="faz.aparenciaTitulo">Três idiomas, claro e escuro</h3>
+                    <p data-i18n="faz.aparenciaTexto">A interface segue o idioma e o tema do Windows, ou você escolhe à mão: português, italiano ou sueco, claro ou escuro.</p>
+                </div>
+                <div class="lw-item">
+                    <h3 data-i18n="faz.cuidadoTitulo">Só o que é antigo</h3>
+                    <p data-i18n="faz.cuidadoTexto">Por padrão só saem arquivos que já têm alguns dias. O que está em uso é ignorado e atalhos para outras pastas nunca são seguidos.</p>
+                </div>
+                <div class="lw-item">
+                    <h3 data-i18n="faz.registroTitulo">Registro de cada limpeza</h3>
+                    <p data-i18n="faz.registroTexto">Cada execução grava um arquivo de texto com o que foi removido de cada pasta. O botão "Abrir registros" leva até eles.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Pasta por pasta -->
+        <section class="card">
+            <h2 data-i18n="pastas.titulo">📂 O que o Windows guarda em cada pasta</h2>
+            <p data-i18n="pastas.intro">O programa mexe em dez lugares. Para cada um: para que o Windows usa a pasta, o que o programa remove e o que muda depois.</p>
+
+            <article class="lw-pasta">
+                <h3 data-i18n="pastas.temp.nome">Temporários do usuário</h3>
+                <code class="lw-caminho">%TEMP% &nbsp;(C:\Users\&lt;nome&gt;\AppData\Local\Temp)</code>
+                <p><strong data-i18n="pastas.rotuloServe">Para que serve:</strong> <span data-i18n="pastas.temp.serve">É a pasta de rascunho dos programas. Instaladores descompactam seus arquivos ali, navegadores e editores guardam cópias de trabalho, atualizadores baixam pacotes. Cada programa deveria apagar o que criou, mas muitos não apagam, e a pasta só cresce.</span></p>
+                <p><strong data-i18n="pastas.rotuloLimpa">O que é removido:</strong> <span data-i18n="pastas.temp.limpa">Arquivos com mais de 2 dias. O prazo protege instalações em andamento e programas abertos. Nada de útil se perde: o que estava ali era de uso único.</span></p>
+            </article>
+
+            <article class="lw-pasta">
+                <h3 data-i18n="pastas.wintemp.nome">Temporários do Windows</h3>
+                <code class="lw-caminho">C:\Windows\Temp</code>
+                <p><strong data-i18n="pastas.rotuloServe">Para que serve:</strong> <span data-i18n="pastas.wintemp.serve">A mesma função da pasta anterior, mas para o próprio sistema: serviços do Windows, drivers e instaladores que rodam como administrador deixam aqui seus arquivos de trabalho.</span></p>
+                <p><strong data-i18n="pastas.rotuloLimpa">O que é removido:</strong> <span data-i18n="pastas.wintemp.limpa">Arquivos com mais de 2 dias. O que o Windows ainda estiver usando fica bloqueado e é ignorado.</span></p>
+            </article>
+
+            <article class="lw-pasta">
+                <h3 data-i18n="pastas.prefetch.nome">Prefetch</h3>
+                <code class="lw-caminho">C:\Windows\Prefetch</code>
+                <p><strong data-i18n="pastas.rotuloServe">Para que serve:</strong> <span data-i18n="pastas.prefetch.serve">Toda vez que um programa abre, o Windows anota quais arquivos ele carregou, num pequeno arquivo .pf. Na abertura seguinte ele lê essa anotação e carrega tudo de uma vez, o que deixa a abertura mais rápida. As anotações de programas que você já desinstalou ou não usa mais continuam lá.</span></p>
+                <p><strong data-i18n="pastas.rotuloLimpa">O que é removido:</strong> <span data-i18n="pastas.prefetch.limpa">Só os .pf que não são usados há mais de 14 dias. Esvaziar a pasta inteira, como alguns guias sugerem, deixa o PC mais lento por alguns dias, até o Windows refazer as anotações.</span></p>
+            </article>
+
+            <article class="lw-pasta">
+                <h3 data-i18n="pastas.wu.nome">Downloads do Windows Update</h3>
+                <code class="lw-caminho">C:\Windows\SoftwareDistribution\Download</code>
+                <p><strong data-i18n="pastas.rotuloServe">Para que serve:</strong> <span data-i18n="pastas.wu.serve">O Windows Update baixa aqui os pacotes de atualização antes de instalar. Depois da instalação eles deixam de ser necessários, mas podem ficar na pasta por muito tempo.</span></p>
+                <p><strong data-i18n="pastas.rotuloLimpa">O que é removido:</strong> <span data-i18n="pastas.wu.limpa">Arquivos com mais de 10 dias. Se algum pacote ainda não tiver sido instalado, o Windows simplesmente baixa de novo.</span></p>
+            </article>
+
+            <article class="lw-pasta">
+                <h3 data-i18n="pastas.entrega.nome">Cache de Otimização de Entrega</h3>
+                <code class="lw-caminho">C:\Windows\ServiceProfiles\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization\Cache</code>
+                <p><strong data-i18n="pastas.rotuloServe">Para que serve:</strong> <span data-i18n="pastas.entrega.serve">O Windows guarda cópias de atualizações e de aplicativos da Loja para repassá-las a outros computadores da sua rede ou da internet, poupando banda da Microsoft. Para o seu PC, são cópias de algo que já foi instalado.</span></p>
+                <p><strong data-i18n="pastas.rotuloLimpa">O que é removido:</strong> <span data-i18n="pastas.entrega.limpa">O cache inteiro, pelo comando do próprio Windows. As atualizações instaladas não são afetadas.</span></p>
+            </article>
+
+            <article class="lw-pasta">
+                <h3 data-i18n="pastas.componentes.nome">Backups de componentes do Windows</h3>
+                <code class="lw-caminho">C:\Windows\WinSxS</code>
+                <p><strong data-i18n="pastas.rotuloServe">Para que serve:</strong> <span data-i18n="pastas.componentes.serve">A pasta WinSxS guarda todos os componentes do sistema. Quando uma atualização substitui um componente, a versão antiga fica guardada para o caso de você querer desinstalar a atualização. Com o tempo, as versões antigas somam vários gigabytes.</span></p>
+                <p><strong data-i18n="pastas.rotuloLimpa">O que é removido:</strong> <span data-i18n="pastas.componentes.limpa">As versões já substituídas, pela ferramenta DISM do próprio Windows. Pode levar vários minutos. Depois disso, as atualizações já instaladas deixam de poder ser desinstaladas.</span></p>
+            </article>
+
+            <article class="lw-pasta">
+                <h3 data-i18n="pastas.wer.nome">Relatórios de erro</h3>
+                <code class="lw-caminho">C:\ProgramData\Microsoft\Windows\WER &nbsp;·&nbsp; %LOCALAPPDATA%\Microsoft\Windows\WER</code>
+                <p><strong data-i18n="pastas.rotuloServe">Para que serve:</strong> <span data-i18n="pastas.wer.serve">Quando um programa trava, o Relatório de Erros do Windows monta um pacote com o que aconteceu para enviar à Microsoft. ReportQueue é a fila do que ainda não foi enviado; ReportArchive, o arquivo do que já foi. Existem essas duas pastas para o sistema e mais duas para o seu usuário.</span></p>
+                <p><strong data-i18n="pastas.rotuloLimpa">O que é removido:</strong> <span data-i18n="pastas.wer.limpa">Relatórios com mais de 7 dias, nas quatro pastas. Eles só interessam a quem vai investigar a falha.</span></p>
+            </article>
+
+            <article class="lw-pasta">
+                <h3 data-i18n="pastas.crash.nome">Despejos de falha de programas</h3>
+                <code class="lw-caminho">%LOCALAPPDATA%\CrashDumps</code>
+                <p><strong data-i18n="pastas.rotuloServe">Para que serve:</strong> <span data-i18n="pastas.crash.serve">Em algumas falhas o Windows grava uma fotografia da memória do programa no momento em que ele parou. Serve para o desenvolvedor descobrir a causa. Cada arquivo pode ter centenas de megabytes.</span></p>
+                <p><strong data-i18n="pastas.rotuloLimpa">O que é removido:</strong> <span data-i18n="pastas.crash.limpa">Despejos com mais de 7 dias.</span></p>
+            </article>
+
+            <article class="lw-pasta">
+                <h3 data-i18n="pastas.dump.nome">Despejos de tela azul</h3>
+                <code class="lw-caminho">C:\Windows\Minidump &nbsp;·&nbsp; C:\Windows\LiveKernelReports &nbsp;·&nbsp; C:\Windows\MEMORY.DMP</code>
+                <p><strong data-i18n="pastas.rotuloServe">Para que serve:</strong> <span data-i18n="pastas.dump.serve">Quando o Windows inteiro para (a tela azul), ele grava o estado da memória: um resumo pequeno em Minidump, relatórios do núcleo em LiveKernelReports e, dependendo da configuração, a memória completa em MEMORY.DMP, que pode ter o tamanho da RAM do computador.</span></p>
+                <p><strong data-i18n="pastas.rotuloLimpa">O que é removido:</strong> <span data-i18n="pastas.dump.limpa">Despejos com mais de 30 dias. O prazo maior deixa tempo para diagnosticar uma tela azul recente.</span></p>
+            </article>
+
+            <article class="lw-pasta">
+                <h3 data-i18n="pastas.logs.nome">Logs de manutenção (CBS e DISM)</h3>
+                <code class="lw-caminho">C:\Windows\Logs\CBS &nbsp;·&nbsp; C:\Windows\Logs\DISM</code>
+                <p><strong data-i18n="pastas.rotuloServe">Para que serve:</strong> <span data-i18n="pastas.logs.serve">O Windows registra aqui tudo o que faz ao instalar atualizações e reparar componentes. O registro atual (CBS.log) é dividido em arquivos antigos (CbsPersist) e compactado (.cab). Em sistemas com erro de atualização, essa pasta chega a gigabytes.</span></p>
+                <p><strong data-i18n="pastas.rotuloLimpa">O que é removido:</strong> <span data-i18n="pastas.logs.limpa">Os arquivos antigos e compactados com mais de 30 dias. O registro em uso não é tocado.</span></p>
+            </article>
+        </section>
+
+        <!-- 4. O que não toca -->
+        <section class="card">
+            <h2 data-i18n="nao.titulo">🚫 O que ele não toca</h2>
+            <p data-i18n="nao.texto">Lixeira, Downloads, Documentos, Área de Trabalho, fotos, histórico e cache de navegadores, registro do Windows, pontos de restauração e a pasta Windows.old. O programa só mexe nas pastas da lista acima.</p>
+        </section>
+
+        <!-- 5. Opção não recomendada -->
+        <section class="card">
+            <h2 data-i18n="opcao.titulo">⚠️ A opção "excluir todos os arquivos"</h2>
+            <p data-i18n="opcao.texto">Vem desmarcada e não é recomendada. Com ela ligada, a idade dos arquivos deixa de valer: tudo o que estiver nas pastas marcadas é apagado, inclusive arquivos recentes que um programa aberto ou uma instalação em andamento pode precisar. Arquivos em uso continuam sendo ignorados. A opção vale também para a limpeza automática.</p>
+            <div class="lw-aviso">
+                <p data-i18n="opcao.tempo">Dependendo do tamanho, a remoção pode levar vários minutos ou até horas. Não desligue o PC durante o processo.</p>
+            </div>
+        </section>
+
+        <!-- 6. Desfragmentação -->
+        <section class="card">
+            <h2 data-i18n="defrag.titulo">💽 Desfragmentação</h2>
+            <p data-i18n="defrag.p1">Discos SSD não precisam ser desfragmentados: o Windows já cuida deles com o comando TRIM, e desfragmentar só gastaria o disco. Nesses casos o programa apenas informa isso.</p>
+            <p data-i18n="defrag.p2">Num disco rígido (HD), o programa mede a fragmentação depois de cada limpeza automática. Se o Windows recomendar, ele abre uma janela perguntando se você quer desfragmentar agora. Sem a sua resposta, nada é feito.</p>
+        </section>
+
+        <!-- 7. Limites honestos -->
+        <section class="card">
+            <h2 data-i18n="veloz.titulo">🙋 Isso deixa o PC mais rápido?</h2>
+            <p data-i18n="veloz.p1">Libera espaço em disco, e é isso. O ganho de velocidade só aparece quando o disco está quase cheio: o Windows precisa de espaço livre para a memória virtual e para as atualizações.</p>
+            <p data-i18n="veloz.p2">Com espaço sobrando, apagar temporários não muda o tempo de abertura dos programas. Quem promete outra coisa está vendendo.</p>
+        </section>
+
+        <!-- 8. Código -->
+        <section class="card">
+            <h2 data-i18n="codigo.titulo">🔗 Código</h2>
+            <p data-i18n="codigo.texto">O código-fonte e o script que gera o instalador ficam no repositório do Engenharia NATA, na pasta limpeza/app.</p>
+            <div class="lw-links-botoes">
+                <a class="lw-btn" href="https://github.com/souonata/EngenhariaNata/tree/main/limpeza/app" target="_blank" rel="noopener noreferrer" data-i18n="codigo.repo">Ver o código no GitHub</a>
+                <a class="lw-btn lw-btn-sec" href="../bugs/bugs.html" data-i18n="codigo.bug">Relatar um problema</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p data-i18n="footer">🧹 Limpeza Windows - Engenharia Nata @ 2026</p>
+    </footer>
+
+    <!-- Botão de retorno à tela inicial -->
+    <a href="../index.html" class="home-button-fixed" data-i18n-aria="aria.home">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+    </a>
+
+    <!-- Scripts Modulares ES6 -->
+    <script type="module" src="limpeza-script.js?v=3.0.0"></script>
+</body>
+</html>

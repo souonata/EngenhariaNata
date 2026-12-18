@@ -19,6 +19,7 @@ Panorama do estado atual do portfólio Engenharia NATA, com foco no que já est�
 - [x] `bugs/` - formulário de reporte de problemas e sugestões
 - [x] `previsao/` - previsão de 7 dias (Open-Meteo) em até 4 cidades configuráveis
 - [x] `audiolab/` - página do plugin AudioLab para Jellyfin: o que é, como instalar e usar
+- [x] `limpeza/` - Limpeza Windows: aplicativo para Windows 10/11 (C#, trilíngue), com página de download e explicação de cada pasta limpa
 - [x] `mutuo/` - calculadora de empréstimos com SAC, Price e Americano
 - [x] `salario/` - salário líquido Brasil/Itália com memorial e gráficos
 - [x] `solar/` - dimensionamento fotovoltaico off-grid com configuração local

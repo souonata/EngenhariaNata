@@ -1030,6 +1030,60 @@
             <span class="app-name" data-i18n="app-audiolab">AudioLab</span>
           </a>
 
+          <!-- Ícone do aplicativo Limpeza Windows -->
+          <a
+            href="limpeza/limpeza.html"
+            class="app-icon"
+            data-i18n-aria="app-limpeza"
+          >
+            <div class="icon">
+              <svg
+                viewBox="0 0 60 60"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient
+                    id="gradient-limpeza"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop
+                      offset="0%"
+                      style="stop-color: #6a9580; stop-opacity: 1"
+                    />
+                    <stop
+                      offset="100%"
+                      style="stop-color: #3e6051; stop-opacity: 1"
+                    />
+                  </linearGradient>
+                </defs>
+                <rect
+                  width="60"
+                  height="60"
+                  rx="12"
+                  fill="url(#gradient-limpeza)"
+                />
+                <text
+                  x="30"
+                  y="40"
+                  font-size="28"
+                  text-anchor="middle"
+                  fill="#FFFFFF"
+                  style="
+                    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+                    font-weight: bold;
+                  "
+                >
+                  🧹
+                </text>
+              </svg>
+            </div>
+            <span class="app-name" data-i18n="app-limpeza">Limpeza Windows</span>
+          </a>
+
           <!-- Ícone do aplicativo Salário -->
           <a
             href="salario/salario.html"
@@ -2597,6 +2651,74 @@
           >
         </div>
 
+        <!-- App: Limpeza Windows -->
+        <div class="app-card">
+          <div class="app-card-header">
+            <a href="limpeza/limpeza.html" data-i18n-aria="app-limpeza">
+              <svg
+                viewBox="0 0 60 60"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="app-icon-large"
+              >
+                <defs>
+                  <linearGradient
+                    id="gradient-limpeza-desc"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop
+                      offset="0%"
+                      style="stop-color: #6a9580; stop-opacity: 1"
+                    />
+                    <stop
+                      offset="100%"
+                      style="stop-color: #3e6051; stop-opacity: 1"
+                    />
+                  </linearGradient>
+                </defs>
+                <rect
+                  width="60"
+                  height="60"
+                  rx="12"
+                  fill="url(#gradient-limpeza-desc)"
+                />
+                <text
+                  x="30"
+                  y="40"
+                  font-size="28"
+                  text-anchor="middle"
+                  fill="#FFFFFF"
+                  style="
+                    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+                    font-weight: bold;
+                  "
+                >
+                  🧹
+                </text>
+              </svg>
+            </a>
+            <h3>
+              <a href="limpeza/limpeza.html" data-i18n="app-limpeza-title"
+                >Limpeza Windows - App para PC</a
+              >
+            </h3>
+          </div>
+          <p class="app-description" data-i18n="app-limpeza-description">
+            Aplicativo gratuito para Windows 10 e 11 que remove arquivos
+            temporários, logs e sobras antigas, com limpeza automática
+            ajustável. Download e explicação de cada pasta limpa.
+          </p>
+          <a
+            href="limpeza/limpeza.html"
+            class="app-link"
+            data-i18n="app-link-view"
+            >Ver página →</a
+          >
+        </div>
+
         <!-- App: Salário -->
         <div class="app-card">
           <div class="app-card-header">
@@ -2878,7 +3000,7 @@
     </footer>
 
     <!-- Script Modular -->
-    <script type="module" src="index-script.js?v=1.1.1"></script>
+    <script type="module" src="index-script.js?v=1.1.2"></script>
 
     <!-- Limpeza de legado: remove Service Workers antigos do site, mas PRESERVA o
          do guia offline do BR 12C Niobium (escopo /br12c/). -->
