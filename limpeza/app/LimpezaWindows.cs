@@ -58,19 +58,16 @@ using Microsoft.Win32;
 [assembly: AssemblyCompany("Engenharia NATA (engnata.eu)")]
 [assembly: AssemblyProduct("Limpeza Windows")]
 [assembly: AssemblyCopyright("© 2026 Engenharia NATA - engnata.eu")]
-[assembly: AssemblyVersion("3.1.1.0")]
-[assembly: AssemblyFileVersion("3.1.1.0")]
 
 namespace EngNata.LimpezaWindows
 {
     // ------------------------------------------------------------------ 1. Informações fixas
-    // Tudo o que é "fixo" no programa fica aqui, num lugar só: nome, versão, contatos e os
-    // endereços das pastas. Assim, para mudar a versão, por exemplo, altera-se uma linha.
+    // O build lê a versão em config/versions.json e a grava no executável.
     static class Info
     {
         public const string Nome = "Limpeza Windows";
-        public const string Versao = "3.1.1";
-        public const string Tarefa = "Limpeza Windows";
+        public static readonly string Versao = typeof(Info).Assembly.GetName().Version.ToString(3);
+        public const string Tarefa = Nome;
         public const string Autor = "Engenharia NATA (engnata.eu)";
         public const string Site = "https://www.engnata.eu";
         public const string Email = "nata@engnata.eu";
@@ -97,14 +94,6 @@ namespace EngNata.LimpezaWindows
         public static string PastaDados { get { return Path.Combine(Pd, "LimpezaWindows"); } }
         public static string PastaLogs { get { return Path.Combine(PastaDados, "logs"); } }
         public static string Atalho { get { return Path.Combine(Menu, "Limpeza Windows.lnk"); } }
-
-        // Nomes usados até a versão 2.x ("Limpeza Semanal"), removidos na instalação.
-        public const string TarefaAntiga = "Limpeza Semanal do PC";
-        public const string ChaveConfigAntiga = @"SOFTWARE\EngNata\LimpezaSemanal";
-        public const string ChaveDesinstalarAntiga = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\LimpezaSemanalEngNata";
-        public static string PastaInstalacaoAntiga { get { return Path.Combine(Pf, "LimpezaSemanal"); } }
-        public static string PastaDadosAntiga { get { return Path.Combine(Pd, "LimpezaSemanal"); } }
-        public static string AtalhoAntigo { get { return Path.Combine(Menu, "Limpeza Semanal.lnk"); } }
 
         // Transforma um número de bytes em texto legível: "512 KB", "37,9 MB", "1,25 GB".
         // "1L << 30" é um jeito curto de escrever 1.073.741.824 (os bytes de 1 GB);
@@ -229,7 +218,7 @@ namespace EngNata.LimpezaWindows
             // --- Análise e limpeza
             A("Analisando pastas...", "Analisi delle cartelle...", "Analyserar mappar...");
             A("Selecionado para limpeza: {0} em {1:N0} arquivos", "Selezionato per la pulizia: {0} in {1:N0} file", "Valt för rensning: {0} i {1:N0} filer");
-            A("não existe", "non esiste", "finns inte");
+            A("indisponível", "non disponibile", "otillgänglig");
             A("Marque pelo menos um item da lista para limpar.", "Seleziona almeno un elemento dell'elenco da pulire.", "Markera minst ett objekt i listan att rensa.");
             A("Limpar agora os {0} itens marcados?", "Pulire ora i {0} elementi selezionati?", "Rensa de {0} markerade objekten nu?");
             A("Só são removidos arquivos antigos, conforme a coluna \"O que é removido\". Arquivos em uso são ignorados.",
@@ -422,6 +411,15 @@ namespace EngNata.LimpezaWindows
             return c;
         }
 
+        public void RegistrarLimpeza(long bytes, int arquivos, bool automatica)
+        {
+            UltimaExecucao = DateTime.Now;
+            UltimoBytes = bytes;
+            UltimoArqs = arquivos;
+            UltimoAutomatico = automatica;
+            Salvar();
+        }
+
         // Grava as preferências no Registro. Devolve true se conseguiu e false se não
         // (por exemplo, se o programa não estiver rodando como administrador).
         public bool Salvar()
@@ -471,17 +469,12 @@ namespace EngNata.LimpezaWindows
         public bool Recursivo = true;       // true = entra também nas subpastas
         public TipoAlvo Tipo = TipoAlvo.Pasta;
 
-        // O texto da coluna "O que é removido", por exemplo "Arquivos com mais de 2 dias".
-
-        public string Criterio
+        public string Criterio(bool ignorarIdade)
         {
-            get
-            {
-                if (Tipo == TipoAlvo.CacheEntrega) return L.T("Todo o cache");
-                if (Tipo == TipoAlvo.Dism) return L.T("Componentes substituídos");
-                string f = Filtro == "*" || Tipo == TipoAlvo.Arquivo ? L.T("Arquivos") : Filtro;
-                return Motor.IgnorarIdade ? L.F("{0} (todos)", f) : L.F("{0} com mais de {1} dias", f, Dias);
-            }
+            if (Tipo == TipoAlvo.CacheEntrega) return L.T("Todo o cache");
+            if (Tipo == TipoAlvo.Dism) return L.T("Componentes substituídos");
+            string f = Filtro == "*" || Tipo == TipoAlvo.Arquivo ? L.T("Arquivos") : Filtro;
+            return ignorarIdade ? L.F("{0} (todos)", f) : L.F("{0} com mais de {1} dias", f, Dias);
         }
     }
 
@@ -490,7 +483,7 @@ namespace EngNata.LimpezaWindows
     {
         public long TotalBytes, RemBytes;       // quanto a pasta ocupa / quanto sai (ou saiu)
         public int TotalArqs, RemArqs, Falhas;  // quantos arquivos há / quantos saem / quantos não deu para apagar
-        public bool Existe = true;              // false se a pasta nem existe neste computador
+        public bool Disponivel = true;          // false para caminhos ausentes ou bloqueados
     }
 
     // O "diário" de cada limpeza: um arquivo de texto (.log) onde o programa anota o que fez.
@@ -529,15 +522,15 @@ namespace EngNata.LimpezaWindows
         }
     }
 
-    static class Motor
+    // Cada operação mantém a opção de idade que estava ativa quando começou.
+    sealed class Motor
     {
-        // Quando ligado, a idade dos arquivos deixa de ser considerada (opção não recomendada).
-        public static bool IgnorarIdade;
+        readonly bool ignorarIdade;
 
-        // A "data de corte": só é apagado o arquivo modificado ANTES dela.
-        // Normalmente é "agora menos N dias". Com a opção de excluir tudo, a data de corte vira
-        // a maior data possível, então qualquer arquivo conta como antigo.
-        static DateTime Limite(Alvo a) { return IgnorarIdade ? DateTime.MaxValue : DateTime.Now.AddDays(-a.Dias); }
+        public Motor(bool ignorarIdade)
+        {
+            this.ignorarIdade = ignorarIdade;
+        }
 
         // *** A LISTA DO QUE O PROGRAMA LIMPA ***
         // Cada linha "l.Add(...)" abaixo é um item da lista da janela. Para saber exatamente
@@ -550,7 +543,7 @@ namespace EngNata.LimpezaWindows
             string dados = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
             string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             List<Alvo> l = new List<Alvo>();
-            l.Add(new Alvo { Id = "temp_usuario", Nome = L.T("Temporários do usuário (%TEMP%)"), Caminho = Path.GetTempPath().TrimEnd('\\'), Dias = 2 });
+            l.Add(new Alvo { Id = "temp_usuario", Nome = L.T("Temporários do usuário (%TEMP%)"), Caminho = Path.GetTempPath(), Dias = 2 });
             l.Add(new Alvo { Id = "temp_windows", Nome = L.T("Temporários do Windows"), Caminho = win + @"\Temp", Dias = 2 });
             l.Add(new Alvo { Id = "prefetch", Nome = L.T("Prefetch (entradas antigas)"), Caminho = win + @"\Prefetch", Dias = 14, Filtro = "*.pf", Recursivo = false });
             l.Add(new Alvo { Id = "wu_download", Nome = L.T("Downloads do Windows Update"), Caminho = win + @"\SoftwareDistribution\Download", Dias = 10 });
@@ -578,111 +571,107 @@ namespace EngNata.LimpezaWindows
             return new Regex("^" + Regex.Escape(padrao).Replace(@"\*", ".*").Replace(@"\?", ".") + "$", RegexOptions.IgnoreCase);
         }
 
-        // Percorre a pasta sem seguir junções/links simbólicos.
-        //
-        // Esta é a ação mais importante do programa. Ela abre uma pasta e olha item por item.
-        // A mesma ação serve para MEDIR e para APAGAR: quem decide é o "apagar" (true ou false).
-        // Assim, o que a janela mostra na análise é exatamente o que a limpeza vai remover.
-        //   dir      a pasta a examinar.        prof    a "profundidade": 0 = a pasta principal.
-        //   limite   a data de corte.           filtro  quais nomes de arquivo interessam.
-        //   tudo     true = conta todos os arquivos, sem olhar idade nem filtro.
-        //   m        a ficha onde os números vão sendo somados.
-        static void Percorrer(string dir, int prof, Alvo a, DateTime limite, Regex filtro, bool apagar, bool tudo, Medida m)
+        // Uma junção em qualquer parte do caminho pode redirecionar a limpeza para outra pasta.
+        static bool CaminhoDireto(FileSystemInfo item)
         {
-            // Pede a lista do que há na pasta. Se o Windows negar o acesso, desiste desta pasta.
-            FileSystemInfo[] itens;
-            try { itens = new DirectoryInfo(dir).GetFileSystemInfos(); }
-            catch { return; }
+            while (item != null)
+            {
+                if (!item.Exists || (item.Attributes & FileAttributes.ReparsePoint) != 0) return false;
+                FileInfo arquivo = item as FileInfo;
+                item = arquivo != null ? arquivo.Directory : ((DirectoryInfo)item).Parent;
+            }
+            return true;
+        }
 
-            foreach (FileSystemInfo it in itens)
+        // A prévia soma os candidatos. Ao limpar, só conta as exclusões bem-sucedidas.
+        static void ProcessarArquivo(FileInfo arquivo, Alvo alvo, bool candidato, bool apagar, Medida m)
+        {
+            long tamanho = arquivo.Length;
+            m.TotalBytes += tamanho;
+            m.TotalArqs++;
+            if (!candidato) return;
+            if (apagar)
             {
                 try
                 {
-                    // SEGURANÇA: um "ponto de nova análise" é um atalho que aponta para OUTRA pasta
-                    // do disco. Se o programa entrasse nele, poderia apagar arquivos de um lugar
-                    // que não tem nada a ver com a limpeza. Por isso ele pula ("continue") o item.
-                    if ((it.Attributes & FileAttributes.ReparsePoint) != 0) continue;
-                    DirectoryInfo d = it as DirectoryInfo;
-                    if (d != null)
+                    if (alvo.Tipo == TipoAlvo.Pasta && arquivo.IsReadOnly) arquivo.IsReadOnly = false;
+                    arquivo.Delete();
+                }
+                catch (IOException) { m.Falhas++; return; }
+                catch (UnauthorizedAccessException) { m.Falhas++; return; }
+            }
+            m.RemBytes += tamanho;
+            m.RemArqs++;
+        }
+
+        // Na análise, o total inclui subpastas mesmo quando só a raiz é limpa.
+        static void Percorrer(DirectoryInfo pasta, Alvo alvo, DateTime limite, Regex filtro, bool apagar, Medida m)
+        {
+            foreach (FileSystemInfo item in pasta.GetFileSystemInfos())
+            {
+                try
+                {
+                    // A lista pode ter sido obtida antes de uma mudança na subpasta.
+                    if (apagar && item is DirectoryInfo) item.Refresh();
+                    if ((item.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                    DirectoryInfo subpasta = item as DirectoryInfo;
+                    if (subpasta != null)
                     {
-                        // É uma subpasta: a ação chama a si mesma para olhar lá dentro (isto se
-                        // chama "recursão"). Depois, se a subpasta ficou vazia e é antiga, apaga-a.
-                        DateTime modif = d.LastWriteTime;
-                        Percorrer(d.FullName, prof + 1, a, limite, filtro, apagar, tudo, m);
-                        if (apagar && a.Recursivo && modif < limite)
-                        {
-                            try { if (!Directory.EnumerateFileSystemEntries(d.FullName).Any()) d.Delete(); }
-                            catch { }
-                        }
+                        if (apagar && !alvo.Recursivo) continue;
+                        DateTime modificada = subpasta.LastWriteTime;
+                        // Sem filtro, a subpasta só contribui para o espaço ocupado.
+                        Percorrer(subpasta, alvo, limite, alvo.Recursivo ? filtro : null, apagar, m);
+                        if (apagar && modificada < limite && !subpasta.EnumerateFileSystemInfos().Any())
+                            subpasta.Delete();
                         continue;
                     }
-                    // É um arquivo. Primeiro soma o tamanho dele ao total da pasta.
-                    FileInfo f = (FileInfo)it;
-                    long tam = f.Length;
-                    m.TotalBytes += tam; m.TotalArqs++;
-                    // O arquivo só é "candidato" a sair se cumprir as TRÊS condições ao mesmo tempo
-                    // ("&&" significa "e"; "||" significa "ou"):
-                    //   1. está numa pasta que este alvo deve examinar;
-                    //   2. foi modificado antes da data de corte (é antigo);
-                    //   3. o nome combina com o filtro.
-                    bool candidato = tudo || ((a.Recursivo || prof == 0) && f.LastWriteTime < limite && filtro.IsMatch(f.Name));
-                    if (!candidato) continue;
-                    if (apagar)
-                    {
-                        try
-                        {
-                            // Arquivo marcado como "somente leitura" não se deixa apagar: tira a marca antes.
-                            if ((f.Attributes & FileAttributes.ReadOnly) != 0) f.Attributes = FileAttributes.Normal;
-                            f.Delete();     // apaga de verdade (não vai para a Lixeira)
-                            m.RemBytes += tam; m.RemArqs++;
-                        }
-                        catch { m.Falhas++; }   // em uso ou protegido: ignora
-                    }
-                    else { m.RemBytes += tam; m.RemArqs++; }
+
+                    FileInfo arquivo = (FileInfo)item;
+                    bool candidato = filtro != null && arquivo.LastWriteTime < limite && filtro.IsMatch(arquivo.Name);
+                    ProcessarArquivo(arquivo, alvo, candidato, apagar, m);
                 }
-                catch { }
+                // O arquivo pode desaparecer ou ficar inacessível durante a varredura.
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
             }
         }
 
-        // MEDIR: calcula quanto um alvo ocupa e quanto sairia, SEM apagar nada.
-        // É o que roda quando a janela abre e quando se clica em "Analisar".
-        // "switch" escolhe um caminho conforme o tipo do alvo, como um desvio de estrada.
-        public static Medida Medir(Alvo a)
+        Medida ProcessarArquivos(Alvo alvo, bool apagar)
         {
             Medida m = new Medida();
-            DateTime limite = Limite(a);
-            switch (a.Tipo)
+            DateTime limite = ignorarIdade || alvo.Tipo == TipoAlvo.CacheEntrega
+                ? DateTime.MaxValue : DateTime.Now.AddDays(-alvo.Dias);
+            try
             {
-                case TipoAlvo.Arquivo:
-                    try
-                    {
-                        FileInfo f = new FileInfo(a.Caminho);
-                        if (!f.Exists) { m.Existe = false; break; }
-                        m.TotalBytes = f.Length; m.TotalArqs = 1;
-                        if (f.LastWriteTime < limite) { m.RemBytes = f.Length; m.RemArqs = 1; }
-                    }
-                    catch { m.Existe = false; }
-                    break;
-                case TipoAlvo.Dism:
-                    // Não dá para saber de antemão quanto o DISM vai liberar: -1 = "desconhecido".
-                    m.TotalBytes = -1; m.RemBytes = -1;
-                    break;
-                case TipoAlvo.CacheEntrega:
-                    if (!Directory.Exists(a.Caminho)) { m.Existe = false; break; }
-                    Percorrer(a.Caminho, 0, a, limite, CriarFiltro("*"), false, true, m);
-                    break;
-                default:
-                    if (!Directory.Exists(a.Caminho)) { m.Existe = false; break; }
-                    Percorrer(a.Caminho, 0, a, limite, CriarFiltro(a.Filtro), false, false, m);
-                    break;
+                if (alvo.Tipo == TipoAlvo.Arquivo)
+                {
+                    FileInfo arquivo = new FileInfo(alvo.Caminho);
+                    m.Disponivel = CaminhoDireto(arquivo);
+                    if (m.Disponivel) ProcessarArquivo(arquivo, alvo, arquivo.LastWriteTime < limite, apagar, m);
+                }
+                else
+                {
+                    DirectoryInfo pasta = new DirectoryInfo(alvo.Caminho);
+                    m.Disponivel = pasta.Parent != null && CaminhoDireto(pasta);
+                    if (m.Disponivel) Percorrer(pasta, alvo, limite, CriarFiltro(alvo.Filtro), apagar, m);
+                }
             }
+            catch (IOException) { m.Disponivel = false; }
+            catch (UnauthorizedAccessException) { m.Disponivel = false; }
             return m;
+        }
+
+        public Medida Medir(Alvo alvo)
+        {
+            // O espaço que o DISM vai liberar só é conhecido depois da execução.
+            if (alvo.Tipo == TipoAlvo.Dism) return new Medida { TotalBytes = -1, RemBytes = -1 };
+            return ProcessarArquivos(alvo, false);
         }
 
         // Roda outro programa do Windows sem mostrar janela e espera ele terminar.
         // Se passar do tempo máximo (em minutos), encerra-o. Devolve o "código de saída":
         // 0 costuma significar "deu certo"; -1 e -2 são avisos nossos de falha ou demora.
-        public static int Executar(string exe, string args, int minutos)
+        static int Executar(string exe, string args, int minutos)
         {
             try
             {
@@ -698,26 +687,13 @@ namespace EngNata.LimpezaWindows
             catch { return -1; }
         }
 
-        // LIMPAR: apaga de verdade o que um alvo tem de antigo e anota o resultado no diário.
-        // Para pastas comuns usa a mesma ação "Percorrer" da medição, agora com apagar = true.
-        // Para o cache de entrega e os componentes, quem limpa é o próprio Windows: o programa
-        // só chama as ferramentas oficiais dele (um comando do PowerShell e o Dism.exe),
-        // porque essas áreas têm regras internas que só o Windows conhece.
-        public static Medida Limpar(Alvo a, Registro log)
+        // O cache e os componentes são geridos pelas ferramentas do Windows.
+        Medida Limpar(Alvo a, Action<string> escrever)
         {
             Medida m = new Medida();
-            DateTime limite = Limite(a);
             string sys = Environment.GetFolderPath(Environment.SpecialFolder.System);
             switch (a.Tipo)
             {
-                case TipoAlvo.Arquivo:
-                    try
-                    {
-                        FileInfo f = new FileInfo(a.Caminho);
-                        if (f.Exists && f.LastWriteTime < limite) { long t = f.Length; f.Delete(); m.RemBytes = t; m.RemArqs = 1; }
-                    }
-                    catch { m.Falhas++; }
-                    break;
                 case TipoAlvo.CacheEntrega:
                     Medida antes = Medir(a);
                     Executar(Path.Combine(sys, @"WindowsPowerShell\v1.0\powershell.exe"),
@@ -728,14 +704,13 @@ namespace EngNata.LimpezaWindows
                     break;
                 case TipoAlvo.Dism:
                     int cod = Executar(Path.Combine(sys, "Dism.exe"), "/Online /Cleanup-Image /StartComponentCleanup /Quiet /NoRestart", 240);
-                    log.Escrever(L.F("{0}: DISM finalizado (código {1}).", a.Nome, cod));
+                    escrever(L.F("{0}: DISM finalizado (código {1}).", a.Nome, cod));
                     return m;
                 default:
-                    if (Directory.Exists(a.Caminho))
-                        Percorrer(a.Caminho, 0, a, limite, CriarFiltro(a.Filtro), true, false, m);
+                    m = ProcessarArquivos(a, true);
                     break;
             }
-            log.Escrever(L.F("{0,-40} {1,7} arquivos  {2,10}{3}", a.Nome, m.RemArqs, Info.Tamanho(m.RemBytes),
+            escrever(L.F("{0,-40} {1,7} arquivos  {2,10}{3}", a.Nome, m.RemArqs, Info.Tamanho(m.RemBytes),
                 m.Falhas > 0 ? L.F("  ({0} em uso/protegidos, ignorados)", m.Falhas) : ""));
             return m;
         }
@@ -743,17 +718,17 @@ namespace EngNata.LimpezaWindows
         // Limpa a lista informada; devolve o total liberado.
         // "progresso" é um aviso opcional: a cada item, o Motor conta à janela em qual está,
         // para ela mostrar "Limpando: ...". Na limpeza automática não há janela, então é vazio (null).
-        public static Medida LimparTudo(IEnumerable<Alvo> alvos, Registro log, Action<string> progresso)
+        public Medida LimparTudo(IEnumerable<Alvo> alvos, Action<string> escrever, Action<string> progresso = null)
         {
             Medida total = new Medida();
-            if (IgnorarIdade) log.Escrever(L.T("Opção ativa: excluir todos os arquivos, independentemente da data."));
+            if (ignorarIdade) escrever(L.T("Opção ativa: excluir todos os arquivos, independentemente da data."));
             foreach (Alvo a in alvos)
             {
                 if (progresso != null) progresso(a.Nome);
-                Medida m = Limpar(a, log);
+                Medida m = Limpar(a, escrever);
                 total.RemBytes += m.RemBytes; total.RemArqs += m.RemArqs; total.Falhas += m.Falhas;
             }
-            log.Escrever(L.F("TOTAL removido: {0} arquivos, {1}", total.RemArqs, Info.Tamanho(total.RemBytes)));
+            escrever(L.F("TOTAL removido: {0} arquivos, {1}", total.RemArqs, Info.Tamanho(total.RemBytes)));
             return total;
         }
 
@@ -766,15 +741,13 @@ namespace EngNata.LimpezaWindows
         {
             Config c = Config.Carregar();
             L.Definir(c.Idioma);
-            IgnorarIdade = c.IgnorarIdade;
+            Motor motor = new Motor(c.IgnorarIdade);
             using (Registro log = new Registro())
             {
                 log.Escrever(L.F("===== Limpeza automática - {0} {1} (engnata.eu) =====", Info.Nome, Info.Versao));
-                Medida total = LimparTudo(Alvos().Where(a => !c.EstaDesativado(a.Id)), log, null);
-                c = Config.Carregar();
-                c.UltimaExecucao = DateTime.Now;
-                c.UltimoBytes = total.RemBytes; c.UltimoArqs = total.RemArqs; c.UltimoAutomatico = true;
-                c.Salvar();
+                Medida total = motor.LimparTudo(Alvos().Where(a => !c.EstaDesativado(a.Id)), log.Escrever);
+                // Releia as preferências para preservar mudanças feitas durante a limpeza.
+                Config.Carregar().RegistrarLimpeza(total.RemBytes, total.RemArqs, true);
 
                 log.Escrever(L.T("--- Verificação de desfragmentação ---"));
                 foreach (Disco d in Discos.Listar())
@@ -944,12 +917,9 @@ namespace EngNata.LimpezaWindows
                    string.Join("", meses.OrderBy(m => m).Select(m => "<" + Meses[m - 1] + " />")) + "</Months></ScheduleByMonth>";
         }
 
-        // Cria (ou atualiza) a tarefa agendada conforme as preferências.
-        // O Agendador recebe as instruções num texto em formato XML, feito de "etiquetas"
-        // entre < e >. Esta ação monta esse texto peça por peça e o entrega ao Windows.
-        public static void Aplicar(Config c)
+        // A montagem do XML pode ser testada sem registrar uma tarefa no Windows.
+        public static string CriarXml(Config c, DateTime agora, string usuario)
         {
-            DateTime agora = DateTime.Now;
             DateTime inicio = agora.Date + c.HoraTs;
             string unica = "";
             if (c.AdiadaPara.HasValue && c.AdiadaPara.Value > agora)
@@ -991,7 +961,7 @@ namespace EngNata.LimpezaWindows
             //               se o PC estava desligado na hora, rodar assim que possível;
             //               parar se passar de 12 horas (PT12H).
             //   Actions     o que fazer: abrir o programa instalado com o aviso "/auto".
-            string xml =
+            return
                 "<?xml version=\"1.0\"?>" +
                 "<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">" +
                 "<RegistrationInfo><Author>" + Info.Autor + "</Author><Description>" +
@@ -999,7 +969,7 @@ namespace EngNata.LimpezaWindows
                 "</Description></RegistrationInfo>" +
                 "<Triggers><CalendarTrigger><StartBoundary>" + Fmt(inicio) + "</StartBoundary><Enabled>true</Enabled>" + regra +
                 "</CalendarTrigger>" + unica + "</Triggers>" +
-                "<Principals><Principal id=\"Author\"><UserId>" + WindowsIdentity.GetCurrent().User.Value + "</UserId>" +
+                "<Principals><Principal id=\"Author\"><UserId>" + usuario + "</UserId>" +
                 "<LogonType>InteractiveToken</LogonType><RunLevel>HighestAvailable</RunLevel></Principal></Principals>" +
                 "<Settings><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>" +
                 "<DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries><StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>" +
@@ -1007,14 +977,20 @@ namespace EngNata.LimpezaWindows
                 "<ExecutionTimeLimit>PT12H</ExecutionTimeLimit></Settings>" +
                 "<Actions Context=\"Author\"><Exec><Command>" + Info.ExeInstalado + "</Command><Arguments>/auto</Arguments></Exec></Actions>" +
                 "</Task>";
+        }
 
+        public static void Aplicar(Config c)
+        {
+            string xml;
+            using (WindowsIdentity usuario = WindowsIdentity.GetCurrent())
+                xml = CriarXml(c, DateTime.Now, usuario.User.Value);
             dynamic pasta = PastaRaiz();
             pasta.RegisterTask(Info.Tarefa, xml, 6 /* criar ou atualizar */, null, null, 3 /* token interativo */, null);
         }
 
-        public static void Remover(string nome)
+        public static void Remover()
         {
-            try { dynamic pasta = PastaRaiz(); pasta.DeleteTask(nome, 0); } catch { }
+            try { dynamic pasta = PastaRaiz(); pasta.DeleteTask(Info.Tarefa, 0); } catch { }
         }
 
         // Devolve a próxima execução (ou null se não houver tarefa ativa).
@@ -1048,21 +1024,7 @@ namespace EngNata.LimpezaWindows
         // já não existir, os outros ainda assim são removidos.
         static void Tentar(Action a) { try { a(); } catch { } }
 
-        // Idioma escolhido na janela das bandeiras (0 = nenhum: instalação silenciosa).
-        public static int IdiomaEscolhido;
-
-        // Remove a instalação antiga, de quando o aplicativo se chamava "Limpeza Semanal".
-        static void RemoverVersaoAntiga()
-        {
-            Agenda.Remover(Info.TarefaAntiga);
-            Tentar(() => File.Delete(Info.AtalhoAntigo));
-            Tentar(() => Registry.LocalMachine.DeleteSubKeyTree(Info.ChaveDesinstalarAntiga, false));
-            Tentar(() => Registry.LocalMachine.DeleteSubKeyTree(Info.ChaveConfigAntiga, false));
-            Tentar(() => { if (Directory.Exists(Info.PastaDadosAntiga)) Directory.Delete(Info.PastaDadosAntiga, true); });
-            Tentar(() => { if (Directory.Exists(Info.PastaInstalacaoAntiga)) Directory.Delete(Info.PastaInstalacaoAntiga, true); });
-        }
-
-        public static bool Instalar(bool silencioso)
+        public static bool Instalar(bool silencioso, int idiomaEscolhido = 0)
         {
             try
             {
@@ -1073,7 +1035,6 @@ namespace EngNata.LimpezaWindows
                 if (!string.Equals(Path.GetFullPath(origem), Path.GetFullPath(Info.ExeInstalado), StringComparison.OrdinalIgnoreCase))
                     File.Copy(origem, Info.ExeInstalado, true);
                 Directory.CreateDirectory(Info.PastaLogs);
-                RemoverVersaoAntiga();
 
                 // Atalho no menu Iniciar (todos os usuários).
                 dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
@@ -1109,7 +1070,7 @@ namespace EngNata.LimpezaWindows
 
                 Config c = Config.Carregar();   // mantém as preferências se já existirem
                 // O idioma escolhido na janela das bandeiras vira o idioma do programa instalado.
-                if (IdiomaEscolhido > 0) c.Idioma = IdiomaEscolhido;
+                if (idiomaEscolhido > 0) c.Idioma = idiomaEscolhido;
                 c.Salvar();
                 Agenda.Aplicar(c);
 
@@ -1132,7 +1093,7 @@ namespace EngNata.LimpezaWindows
                     L.F("Desinstalar {0}", Info.Nome), MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
 
-            Agenda.Remover(Info.Tarefa);
+            Agenda.Remover();
             Tentar(() => File.Delete(Info.Atalho));
             Tentar(() => Registry.LocalMachine.DeleteSubKeyTree(Info.ChaveDesinstalar, false));
             Tentar(() =>
@@ -1348,11 +1309,9 @@ namespace EngNata.LimpezaWindows
     class SeletorIdioma : Form
     {
         public int Idioma;          // a resposta: 1 português, 2 italiano, 3 sueco; 0 = fechou sem escolher
-        string capturaTela;         // uso interno (testes)
 
         public SeletorIdioma(Icon icone, string capturaTela)
         {
-            this.capturaTela = capturaTela;
             Tema.Definir(Config.Carregar().Tema);
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
@@ -1391,21 +1350,7 @@ namespace EngNata.LimpezaWindows
             }
             Tema.Aplicar(this);
 
-            if (capturaTela != null) Shown += delegate
-            {
-                try
-                {
-                    TopMost = true; Activate(); Refresh(); Application.DoEvents();
-                    Thread.Sleep(700); Application.DoEvents();
-                    using (Bitmap bmp = new Bitmap(Width, Height))
-                    {
-                        using (Graphics g = Graphics.FromImage(bmp)) g.CopyFromScreen(Location, Point.Empty, Size);
-                        bmp.Save(this.capturaTela, System.Drawing.Imaging.ImageFormat.Png);
-                    }
-                }
-                catch { }
-                Close();
-            };
+            if (capturaTela != null) Shown += delegate { Programa.Capturar(this, capturaTela); };
         }
 
         // Desenha a bandeira com retângulos e formas simples, em vez de guardar três imagens
@@ -1488,7 +1433,6 @@ namespace EngNata.LimpezaWindows
         ContextMenuStrip menuAdiar;
 
         Config cfg;                 // as preferências em uso
-        List<Alvo> alvos;           // a lista do que pode ser limpo
         // carregando = a janela está sendo preenchida pelo programa (não reagir como se fosse
         //              o usuário clicando);  ocupado = há uma análise ou limpeza em andamento.
         bool carregando, ocupado;
@@ -1504,8 +1448,6 @@ namespace EngNata.LimpezaWindows
             this.temaForcado = temaForcado;
             cfg = Config.Carregar();
             L.Definir(cfg.Idioma);
-            Motor.IgnorarIdade = cfg.IgnorarIdade;
-            alvos = Motor.Alvos();
             try { icone = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             Tema.Definir(temaForcado >= 0 ? temaForcado : cfg.Tema);
             Montar();
@@ -1619,9 +1561,9 @@ namespace EngNata.LimpezaWindows
             // Uma linha na lista para cada alvo. A caixinha vem marcada, a não ser que o
             // usuário a tenha desmarcado numa vez anterior (isso fica guardado nas preferências).
             carregando = true;
-            foreach (Alvo a in alvos)
+            foreach (Alvo a in Motor.Alvos())
             {
-                ListViewItem it = new ListViewItem(new[] { a.Nome, a.Criterio, "...", "", "", a.Caminho });
+                ListViewItem it = new ListViewItem(new[] { a.Nome, a.Criterio(cfg.IgnorarIdade), "...", "", "", a.Caminho });
                 it.Tag = a;
                 it.Checked = !cfg.EstaDesativado(a.Id);
                 lista.Items.Add(it);
@@ -1836,8 +1778,7 @@ namespace EngNata.LimpezaWindows
             }
             cfg.IgnorarIdade = chkTudo.Checked;
             cfg.Salvar();
-            Motor.IgnorarIdade = cfg.IgnorarIdade;
-            foreach (ListViewItem it in lista.Items) it.SubItems[1].Text = ((Alvo)it.Tag).Criterio;
+            foreach (ListViewItem it in lista.Items) it.SubItems[1].Text = ((Alvo)it.Tag).Criterio(cfg.IgnorarIdade);
             Analisar();
         }
 
@@ -1847,20 +1788,23 @@ namespace EngNata.LimpezaWindows
         {
             if (ocupado) return;
             Ocupar(true, L.T("Analisando pastas..."));
+            Motor motor = new Motor(cfg.IgnorarIdade);
+            // Ler a lista na janela antes de iniciar o trabalho em segundo plano.
+            var itens = lista.Items.Cast<ListViewItem>()
+                .Select(it => new { Linha = it, Alvo = (Alvo)it.Tag }).ToArray();
             ThreadPool.QueueUserWorkItem(delegate
             {
-                foreach (ListViewItem item in ItensSeguros())
+                foreach (var item in itens)
                 {
-                    Alvo a = (Alvo)item.Tag;
-                    Medida m = Motor.Medir(a);
-                    ListViewItem it = item;
+                    Medida m = motor.Medir(item.Alvo);
                     BeginInvoke((MethodInvoker)delegate
                     {
-                        it.SubItems[2].Text = !m.Existe ? "—" : Info.Tamanho(m.RemBytes);
-                        it.SubItems[3].Text = !m.Existe || m.RemBytes < 0 ? "" : m.RemArqs.ToString("N0", L.Cultura);
-                        it.SubItems[4].Text = !m.Existe ? L.T("não existe") : Info.Tamanho(m.TotalBytes);
+                        ListViewItem it = item.Linha;
+                        it.SubItems[2].Text = !m.Disponivel ? "—" : Info.Tamanho(m.RemBytes);
+                        it.SubItems[3].Text = !m.Disponivel || m.RemBytes < 0 ? "" : m.RemArqs.ToString("N0", L.Cultura);
+                        it.SubItems[4].Text = !m.Disponivel ? L.T("indisponível") : Info.Tamanho(m.TotalBytes);
                         it.SubItems[2].Tag = m;
-                        it.ToolTipText = a.Caminho;
+                        it.ToolTipText = item.Alvo.Caminho;
                     });
                 }
                 BeginInvoke((MethodInvoker)delegate
@@ -1872,18 +1816,13 @@ namespace EngNata.LimpezaWindows
                     {
                         // Uso interno (testes): captura a janela como ela fica durante uma limpeza.
                         if (Environment.GetCommandLineArgs().Contains("/ocupado")) Ocupar(true, "...");
-                        Capturar();
+                        Programa.Capturar(this, capturaTela);
                     }
                 });
             });
         }
 
-        List<ListViewItem> ItensSeguros()
-        {
-            return (List<ListViewItem>)Invoke((Func<List<ListViewItem>>)delegate { return lista.Items.Cast<ListViewItem>().ToList(); });
-        }
-
-        // Soma só os itens MARCADOS e mostra "Selecionado para limpeza: X em N arquivos".
+        // Soma somente os itens marcados.
         void AtualizarTotal()
         {
             if (ocupado) return;
@@ -1891,7 +1830,7 @@ namespace EngNata.LimpezaWindows
             foreach (ListViewItem it in lista.CheckedItems)
             {
                 Medida m = it.SubItems[2].Tag as Medida;
-                if (m != null && m.Existe && m.RemBytes > 0) { total += m.RemBytes; arqs += m.RemArqs; }
+                if (m != null && m.Disponivel && m.RemBytes > 0) { total += m.RemBytes; arqs += m.RemArqs; }
             }
             lblStatus.Text = L.F("Selecionado para limpeza: {0} em {1:N0} arquivos", Info.Tamanho(total), arqs);
         }
@@ -1925,6 +1864,7 @@ namespace EngNata.LimpezaWindows
                     cfg.IgnorarIdade ? MessageBoxIcon.Warning : MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
 
+            Motor motor = new Motor(cfg.IgnorarIdade);
             Ocupar(true, L.F("Limpando: {0}...   Pode levar de minutos a horas. Não desligue o PC.", ""));
             ThreadPool.QueueUserWorkItem(delegate
             {
@@ -1933,7 +1873,7 @@ namespace EngNata.LimpezaWindows
                 using (Registro log = new Registro())
                 {
                     log.Escrever(L.F("===== Limpeza manual - {0} {1} (engnata.eu) =====", Info.Nome, Info.Versao));
-                    total = Motor.LimparTudo(escolhidos, log, delegate(string nome)
+                    total = motor.LimparTudo(escolhidos, log.Escrever, delegate(string nome)
                     {
                         BeginInvoke((MethodInvoker)delegate { lblStatus.Text = L.F("Limpando: {0}...   Pode levar de minutos a horas. Não desligue o PC.", nome); });
                     });
@@ -1945,9 +1885,7 @@ namespace EngNata.LimpezaWindows
                 long ganho = Math.Max(total.RemBytes, EspacoLivre() - livreAntes);
                 BeginInvoke((MethodInvoker)delegate
                 {
-                    cfg.UltimaExecucao = DateTime.Now;
-                    cfg.UltimoBytes = ganho; cfg.UltimoArqs = total.RemArqs; cfg.UltimoAutomatico = false;
-                    cfg.Salvar();
+                    cfg.RegistrarLimpeza(ganho, total.RemArqs, false);
                     Ocupar(false, "");
                     AtualizarRotulosAgenda();
                     MessageBox.Show(this, L.F("Limpeza concluída.\n\nEspaço liberado: {0}\nArquivos removidos: {1:N0}", Info.Tamanho(ganho), total.RemArqs) +
@@ -2052,23 +1990,6 @@ namespace EngNata.LimpezaWindows
                 MessageBox.Show(this, L.F("Não foi possível atualizar o agendamento:\n\n{0}", ex.Message), Info.Nome, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
-
-        // Uso interno (testes): salva uma imagem da janela e fecha.
-        void Capturar()
-        {
-            try
-            {
-                TopMost = true; Activate(); Refresh(); Application.DoEvents();
-                Thread.Sleep(700); Application.DoEvents();
-                using (Bitmap b = new Bitmap(Width, Height))
-                {
-                    using (Graphics g = Graphics.FromImage(b)) g.CopyFromScreen(Location, Point.Empty, Size);
-                    b.Save(capturaTela, System.Drawing.Imaging.ImageFormat.Png);
-                }
-            }
-            catch { }
-            Close();
-        }
     }
 
     // ------------------------------------------------------------------ 10. Entrada
@@ -2082,6 +2003,23 @@ namespace EngNata.LimpezaWindows
     // O número devolvido no fim (0 ou 1) diz ao Windows se deu certo (0) ou não (1).
     static class Programa
     {
+        // Uso interno dos testes de interface.
+        public static void Capturar(Form janela, string capturaTela)
+        {
+            try
+            {
+                janela.TopMost = true; janela.Activate(); janela.Refresh(); Application.DoEvents();
+                Thread.Sleep(700); Application.DoEvents();
+                using (Bitmap b = new Bitmap(janela.Width, janela.Height))
+                {
+                    using (Graphics g = Graphics.FromImage(b)) g.CopyFromScreen(janela.Location, Point.Empty, janela.Size);
+                    b.Save(capturaTela, System.Drawing.Imaging.ImageFormat.Png);
+                }
+            }
+            catch { }
+            janela.Close();
+        }
+
         [STAThread]
         static int Main(string[] args)
         {
@@ -2120,6 +2058,7 @@ namespace EngNata.LimpezaWindows
                 // Executado fora da pasta de instalação: funciona como instalador.
                 // Primeiro passo: a janela das bandeiras. Fechar a janela sem escolher cancela
                 // a instalação. O idioma escolhido passa a valer já na pergunta seguinte.
+                int idiomaEscolhido = 0;
                 if (L.Forcado == 0)
                 {
                     Icon ic = null;
@@ -2128,14 +2067,14 @@ namespace EngNata.LimpezaWindows
                     {
                         if (s.ShowDialog() != DialogResult.OK || s.Idioma == 0) return 0;
                         L.Definir(s.Idioma);
-                        Instalador.IdiomaEscolhido = s.Idioma;
+                        idiomaEscolhido = s.Idioma;
                     }
                 }
                 DialogResult r = MessageBox.Show(
                     L.F("Instalar o {0} {1} neste computador?\n\n• Atalho no menu Iniciar\n• Limpeza automática mensal (pode ser alterada no aplicativo)\n• Desinstalação pelo Painel de Controle\n\nCriado por engnata.eu - Engenharia NATA", Info.Nome, Info.Versao),
                     L.F("Instalar {0}", Info.Nome), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (r != DialogResult.Yes) return 0;
-                if (!Instalador.Instalar(false)) return 1;
+                if (!Instalador.Instalar(false, idiomaEscolhido)) return 1;
                 try { Process.Start(Info.ExeInstalado); } catch { }
                 return 0;
             }

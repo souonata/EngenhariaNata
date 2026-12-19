@@ -176,22 +176,22 @@ _Última atualização: 2026-12-18_
   `<app>/favicon.svg`. **Pendente:** `npm run build` não rodado (sem Node neste PC); conferir
   no build que o Vite emite os `favicon.svg` dos apps do bundle.
 
-- **LIMPEZA WINDOWS 3.1.0 (publicado em 2026-12-18; a 3.1.0 acrescenta ao instalador a janela inicial de escolha de idioma, com as três bandeiras desenhadas em código, e grava o idioma escolhido como o do programa):** primeiro
-  app do portfólio que é um **programa para Windows**, não uma página de cálculo. `limpeza/` tem a
-  página informativa trilíngue (`limpeza.html` + `src/i18n/limpeza.json`, mesmo molde do
-  `audiolab/`, classes `lw-`): download, o que o programa faz e, pasta por pasta, o que o Windows
-  guarda ali e o que é removido. O código do aplicativo fica em `limpeza/app/`
-  (`LimpezaWindows.cs`, C# 5 / WinForms, um único .exe que é interface, instalador,
-  desinstalador e execução agendada `/auto`); `limpeza/app/build.ps1` compila com o `csc.exe` do
-  .NET Framework que já vem no Windows e grava **`public/limpeza/LimpezaWindows-Setup.exe`** — o
-  Vite copia `public/` como está, então o link relativo da página funciona no build sem mexer no
-  `deploy.yml`. **Ao recompilar o .exe:** atualize na página o SHA-256 (`limpeza.html`), a versão e
-  o tamanho (`baixar.versao` e `baixar.intro` nos três idiomas) e `config/versions.json`.
-  O app é trilíngue por conta própria (tabela `L` no `.cs`, chaves em português), segue o tema
-  claro/escuro do Windows e grava preferências em `HKLM\SOFTWARE\EngNata\LimpezaWindows`.
-  O .exe não tem assinatura digital: o SmartScreen avisa no primeiro uso (a página explica).
-  **Pendente:** `npm run validate` e `npm run build` não foram rodados neste PC (sem Node);
-  acrescentar `limpeza` à lista de nomes reservados do construtor de lojas (`SiteVendaTemplate`).
+- **Limpeza Windows** (`limpeza/`, branch `chore/limpeza-refatoracao`). O programa em
+  `limpeza/app/LimpezaWindows.cs` usa C# 5 e WinForms. O mesmo executável instala, desinstala,
+  abre a interface e executa a tarefa agendada com `/auto`. A instalação gerencia somente os
+  recursos do Limpeza Windows. A tabela `L` contém os três idiomas. As preferências ficam
+  em `HKLM\SOFTWARE\EngNata\LimpezaWindows`.
+  - Defina a versão em `config/versions.json` antes de executar `limpeza/app/build.ps1` no Windows.
+    O script usa o compilador do .NET Framework e incorpora a versão no executável e no manifesto.
+    O Vite copia `public/limpeza/LimpezaWindows-Setup.exe` para o site. O instalador não é assinado.
+    Confira o SHA-256, a versão e o tamanho em `limpeza/limpeza.html` e nos campos `baixar.versao`
+    e `baixar.intro` de `src/i18n/limpeza.json`. Use `-Teste` para compilar a interface sem elevação.
+  - Em `local/`, `npm test` confere o download e, no Windows, executa `limpeza/app/test.ps1`.
+    A suíte usa arquivos descartáveis e verifica o XML da agenda sem registrar tarefas.
+    Validados localmente o motor, a interface nos três idiomas, o download, `npm run validate`
+    e `npm run build`. Instalação, desinstalação e execução agendada com elevação ainda
+    precisam de teste em ambiente isolado. A publicação depende de integração na `main`.
+  - Pendente no `SiteVendaTemplate` acrescentar `limpeza` aos nomes reservados do construtor.
 
 - **Casa Suíça 1.8.1 (2026-12-07)** amplia a pesquisa residencial no cantão de Lucerna para
   131 links individuais conferidos em 45 municípios, com limite de CHF 3.500. A lista

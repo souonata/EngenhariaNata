@@ -36,6 +36,7 @@ export default defineConfig({
             'src/**/*.test.js',
             'br12c/tests/**/*.test.js',
             'calha/tests/**/*.test.js',
+            'limpeza/**/*.test.js',
             'pintor/**/*.test.js'
         ],
         exclude: ['**/node_modules/**', '**/dist/**', '**/local/**', '**/calha2/**'],
