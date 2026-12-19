@@ -1,6 +1,40 @@
 // Limpeza Windows - criado por engnata.eu (Engenharia NATA)
 // Aplicativo único: interface gráfica, execução agendada (/auto), instalador e desinstalador.
 // Trilíngue (português, italiano e sueco). Compila com o csc.exe do .NET Framework 4.x (C# 5).
+//
+// =====================================================================================
+//  COMO LER ESTE ARQUIVO (para quem nunca programou)
+// =====================================================================================
+//  O programa inteiro está neste único arquivo, escrito na linguagem C#.
+//  Tudo o que vem depois de "//" numa linha é COMENTÁRIO: o computador ignora, serve só
+//  para explicar o código a quem lê. Os comentários daqui foram escritos para um leigo.
+//
+//  Algumas palavras que aparecem o tempo todo:
+//    class      uma "caixa" que junta dados e ações sobre um mesmo assunto.
+//    static     a caixa é única no programa (não se criam cópias dela).
+//    void       ação que faz algo e não devolve resposta.
+//    string     um texto.   int / long   um número inteiro.   bool   sim ou não (true/false).
+//    if / else  "se... senão...".   foreach   "para cada item da lista, faça...".
+//    try/catch  "tente fazer; se der erro, faça isto em vez de travar o programa".
+//    return     termina a ação e devolve a resposta.
+//
+//  O arquivo está dividido em partes, nesta ordem:
+//    1. Info        nomes, versão e endereços das pastas do próprio programa.
+//    2. L           os textos em português, italiano e sueco.
+//    3. Config      as preferências do usuário, guardadas no Registro do Windows.
+//    4. Motor       o coração do programa: mede e apaga os arquivos.
+//    5. Discos      descobre se o disco é SSD ou HD e cuida da desfragmentação.
+//    6. Agenda      cria a limpeza automática no Agendador de Tarefas do Windows.
+//    7. Instalador  instala e desinstala o programa.
+//    8. Tema        cores do modo claro e do modo escuro.
+//    9. SobreForm e MainForm   as janelas que o usuário vê.
+//   10. Programa    o ponto de partida: decide o que fazer quando o .exe é aberto.
+//
+//  Dica: para entender o que o programa APAGA, vá direto à parte 4 (Motor), em "Alvos".
+// =====================================================================================
+
+// As linhas "using" avisam quais "caixas de ferramentas" prontas do Windows/.NET vamos usar
+// (arquivos, janelas, registro, etc.), para não precisar escrever tudo do zero.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -18,6 +52,7 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
+// "Etiqueta" do arquivo .exe: é o que aparece em Propriedades > Detalhes no Windows.
 [assembly: AssemblyTitle("Limpeza Windows")]
 [assembly: AssemblyDescription("Limpeza de arquivos temporários, logs e sobras do Windows - criado por engnata.eu")]
 [assembly: AssemblyCompany("Engenharia NATA (engnata.eu)")]
@@ -28,6 +63,9 @@ using Microsoft.Win32;
 
 namespace EngNata.LimpezaWindows
 {
+    // ------------------------------------------------------------------ 1. Informações fixas
+    // Tudo o que é "fixo" no programa fica aqui, num lugar só: nome, versão, contatos e os
+    // endereços das pastas. Assim, para mudar a versão, por exemplo, altera-se uma linha.
     static class Info
     {
         public const string Nome = "Limpeza Windows";
@@ -37,12 +75,19 @@ namespace EngNata.LimpezaWindows
         public const string Site = "https://www.engnata.eu";
         public const string Email = "nata@engnata.eu";
         public const string GitHub = "https://github.com/souonata/EngenhariaNata";
+        // O "Registro" é o grande caderno de anotações do Windows. Estes são os dois "endereços"
+        // onde o programa escreve: um para as preferências do usuário e outro que faz o programa
+        // aparecer na lista de aplicativos instalados (de onde se desinstala).
         public const string ChaveConfig = @"SOFTWARE\EngNata\LimpezaWindows";
         public const string ChaveDesinstalar = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\LimpezaWindowsEngNata";
 
+        // Cores da marca Engenharia NATA. Os três números são vermelho, verde e azul (0 a 255).
         public static readonly Color Verde = Color.FromArgb(78, 114, 98);
         public static readonly Color Destaque = Color.FromArgb(45, 159, 163);
 
+        // Em vez de escrever "C:\Program Files" à mão, perguntamos ao Windows onde ficam as pastas.
+        // Assim funciona mesmo se o Windows estiver noutra letra de disco ou noutro idioma.
+        // Pf = Arquivos de Programas; Pd = ProgramData (dados comuns); Menu = menu Iniciar.
         static string Pf { get { return Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles); } }
         static string Pd { get { return Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData); } }
         static string Menu { get { return Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms); } }
@@ -61,9 +106,12 @@ namespace EngNata.LimpezaWindows
         public static string PastaDadosAntiga { get { return Path.Combine(Pd, "LimpezaSemanal"); } }
         public static string AtalhoAntigo { get { return Path.Combine(Menu, "Limpeza Semanal.lnk"); } }
 
+        // Transforma um número de bytes em texto legível: "512 KB", "37,9 MB", "1,25 GB".
+        // "1L << 30" é um jeito curto de escrever 1.073.741.824 (os bytes de 1 GB);
+        // "1L << 20" é 1.048.576 (1 MB).
         public static string Tamanho(long bytes)
         {
-            if (bytes < 0) return "—";
+            if (bytes < 0) return "—";      // número negativo = "tamanho desconhecido"
             if (bytes >= 1L << 30) return (bytes / (double)(1L << 30)).ToString("N2", L.Cultura) + " GB";
             if (bytes >= 1L << 20) return (bytes / (double)(1L << 20)).ToString("N1", L.Cultura) + " MB";
             return (bytes / 1024.0).ToString("N0", L.Cultura) + " KB";
@@ -76,8 +124,13 @@ namespace EngNata.LimpezaWindows
         }
     }
 
-    // ------------------------------------------------------------------ Idiomas
+    // ------------------------------------------------------------------ 2. Idiomas
     // As chaves são os textos em português; a tabela traz italiano e sueco.
+    //
+    // Como funciona: no resto do código, todo texto que o usuário vê é escrito em português
+    // dentro de L.T("..."). Essa ação procura o texto numa tabela, como num dicionário: se o
+    // programa estiver em italiano ou sueco, devolve a tradução; se estiver em português (ou
+    // se a tradução não existir), devolve o próprio texto. "L" é só um nome curto de "Língua".
     static class L
     {
         public static int Idioma = 1;                       // 1 português, 2 italiano, 3 sueco
@@ -86,6 +139,9 @@ namespace EngNata.LimpezaWindows
         static readonly Dictionary<string, string[]> tabela = new Dictionary<string, string[]>();
 
         // preferencia: 0 segue o Windows, 1 português, 2 italiano, 3 sueco
+        // Escolhe o idioma. Se o usuário deixou em "Sistema" (0), olha em que língua está o
+        // Windows: italiano -> 2, sueco -> 3, qualquer outra -> português.
+        // A forma "condição ? A : B" significa "se a condição for verdadeira, A; senão, B".
         public static void Definir(int preferencia)
         {
             int i = Forcado > 0 ? Forcado : preferencia;
@@ -98,6 +154,7 @@ namespace EngNata.LimpezaWindows
             Cultura = new CultureInfo(i == 2 ? "it-IT" : i == 3 ? "sv-SE" : "pt-BR");
         }
 
+        // T de "Traduzir": recebe o texto em português e devolve no idioma em uso.
         public static string T(string pt)
         {
             string[] v;
@@ -105,10 +162,16 @@ namespace EngNata.LimpezaWindows
             return pt;
         }
 
+        // F de "Formatar": traduz e depois troca os marcadores {0}, {1}, {2}... pelos valores
+        // informados. Ex.: F("Disco {0}: {1} livres", "C", "300 GB") vira "Disco C: 300 GB livres".
+        // A "Cultura" decide detalhes como vírgula ou ponto nos números e o nome dos meses.
         public static string F(string pt, params object[] args) { return string.Format(Cultura, T(pt), args); }
 
+        // A de "Adicionar": guarda na tabela uma linha do dicionário (português, italiano, sueco).
         static void A(string pt, string it, string sv) { tabela[pt] = new[] { it, sv }; }
 
+        // Este bloco roda uma única vez, quando o programa abre, e preenche o dicionário inteiro.
+        // Cada linha A(...) é um texto nas três línguas. "\n" dentro de um texto é uma quebra de linha.
         static L()
         {
             // --- Janela principal
@@ -279,7 +342,12 @@ namespace EngNata.LimpezaWindows
         }
     }
 
-    // ------------------------------------------------------------------ Configuração (registro)
+    // ------------------------------------------------------------------ 3. Configuração (registro)
+    // As preferências do usuário: se a limpeza automática está ligada, de quanto em quanto
+    // tempo, a que horas, quais itens ele desmarcou, tema, idioma e o resultado da última limpeza.
+    // "Carregar" lê tudo do Registro do Windows; "Salvar" grava de volta. É por isso que as
+    // escolhas continuam lá depois de fechar o programa ou reiniciar o computador.
+    // Os valores escritos abaixo (= true, = 3, = "11:00"...) são os PADRÕES de uma instalação nova.
     class Config
     {
         public bool Ativo = true;
@@ -288,8 +356,8 @@ namespace EngNata.LimpezaWindows
         public int DiaMes = 1;
         public int Mes = DateTime.Now.Month;
         public string Hora = "11:00";
-        public DateTime? AdiadaPara;
-        public string Desativados = "";
+        public DateTime? AdiadaPara;        // data do adiamento; o "?" quer dizer "pode estar vazio"
+        public string Desativados = "";     // itens desmarcados na lista, separados por vírgula
         public bool IgnorarIdade = false;   // excluir tudo, independentemente da data (não recomendado)
         public DateTime? UltimaExecucao;
         public long UltimoBytes;
@@ -298,8 +366,11 @@ namespace EngNata.LimpezaWindows
         public int Tema = 0;                // 0 segue o Windows, 1 claro, 2 escuro
         public int Idioma = 0;              // 0 segue o Windows, 1 português, 2 italiano, 3 sueco
 
+        // Formato usado para guardar datas como texto: ano-mês-dia, "T", hora:minuto:segundo.
+        // É um formato internacional, que não muda com o idioma do Windows.
         const string Iso = "yyyy-MM-ddTHH:mm:ss";
 
+        // Converte o texto "11:00" numa hora de verdade. Se o texto estiver estragado, usa 11:00.
         public TimeSpan HoraTs
         {
             get
@@ -318,6 +389,9 @@ namespace EngNata.LimpezaWindows
                 ? d : (DateTime?)null;
         }
 
+        // Lê as preferências do Registro. Em cada linha, o segundo valor de GetValue("Nome", padrão)
+        // é o que vale se aquela anotação ainda não existir. Se qualquer coisa der errado
+        // (o "catch" vazio lá embaixo), o programa segue com os padrões em vez de travar.
         public static Config Carregar()
         {
             Config c = new Config();
@@ -348,6 +422,8 @@ namespace EngNata.LimpezaWindows
             return c;
         }
 
+        // Grava as preferências no Registro. Devolve true se conseguiu e false se não
+        // (por exemplo, se o programa não estiver rodando como administrador).
         public bool Salvar()
         {
             try
@@ -376,15 +452,26 @@ namespace EngNata.LimpezaWindows
         }
     }
 
-    // ------------------------------------------------------------------ Motor de limpeza
+    // ------------------------------------------------------------------ 4. Motor de limpeza
+    // Há quatro "tipos" de coisa a limpar:
+    //   Pasta         uma pasta comum: o programa olha arquivo por arquivo.
+    //   Arquivo       um único arquivo (o MEMORY.DMP).
+    //   CacheEntrega  limpo por um comando do próprio Windows.
+    //   Dism          limpo pela ferramenta DISM do próprio Windows.
     enum TipoAlvo { Pasta, Arquivo, CacheEntrega, Dism }
 
+    // Um "alvo" é uma linha da lista que aparece na janela: um lugar a ser limpo.
     class Alvo
     {
+        // Id       apelido interno, usado para lembrar quais itens o usuário desmarcou.
+        // Nome     o que aparece na janela.     Caminho  o endereço da pasta ou do arquivo.
+        // Filtro   quais arquivos interessam: "*" = todos, "*.pf" = só os terminados em .pf.
         public string Id, Nome, Caminho, Filtro = "*";
-        public int Dias;
-        public bool Recursivo = true;
+        public int Dias;                    // só apaga o que tiver MAIS dias do que isto
+        public bool Recursivo = true;       // true = entra também nas subpastas
         public TipoAlvo Tipo = TipoAlvo.Pasta;
+
+        // O texto da coluna "O que é removido", por exemplo "Arquivos com mais de 2 dias".
 
         public string Criterio
         {
@@ -398,13 +485,16 @@ namespace EngNata.LimpezaWindows
         }
     }
 
+    // O resultado de medir (ou limpar) um alvo: uma ficha com os números.
     class Medida
     {
-        public long TotalBytes, RemBytes;
-        public int TotalArqs, RemArqs, Falhas;
-        public bool Existe = true;
+        public long TotalBytes, RemBytes;       // quanto a pasta ocupa / quanto sai (ou saiu)
+        public int TotalArqs, RemArqs, Falhas;  // quantos arquivos há / quantos saem / quantos não deu para apagar
+        public bool Existe = true;              // false se a pasta nem existe neste computador
     }
 
+    // O "diário" de cada limpeza: um arquivo de texto (.log) onde o programa anota o que fez.
+    // É o que o botão "Abrir registros" mostra. (Não confundir com o Registro do Windows.)
     class Registro : IDisposable
     {
         StreamWriter w;
@@ -424,6 +514,8 @@ namespace EngNata.LimpezaWindows
             if (w == null) return;
             try { w.WriteLine("[" + DateTime.Now.ToString("HH:mm:ss") + "] " + msg); } catch { }
         }
+        // Ao terminar: fecha o arquivo e guarda só os 20 diários mais recentes, apagando os
+        // mais velhos. Um programa de limpeza não pode ele mesmo acumular lixo.
         public void Dispose()
         {
             if (w != null) { try { w.Dispose(); } catch { } }
@@ -442,8 +534,16 @@ namespace EngNata.LimpezaWindows
         // Quando ligado, a idade dos arquivos deixa de ser considerada (opção não recomendada).
         public static bool IgnorarIdade;
 
+        // A "data de corte": só é apagado o arquivo modificado ANTES dela.
+        // Normalmente é "agora menos N dias". Com a opção de excluir tudo, a data de corte vira
+        // a maior data possível, então qualquer arquivo conta como antigo.
         static DateTime Limite(Alvo a) { return IgnorarIdade ? DateTime.MaxValue : DateTime.Now.AddDays(-a.Dias); }
 
+        // *** A LISTA DO QUE O PROGRAMA LIMPA ***
+        // Cada linha "l.Add(...)" abaixo é um item da lista da janela. Para saber exatamente
+        // onde o programa mexe e com que prazo, basta ler estas linhas: Caminho é a pasta e
+        // Dias é a idade mínima do arquivo para ser apagado. Nada fora desta lista é tocado.
+        // (A página engnata.eu/limpeza explica para que o Windows usa cada uma destas pastas.)
         public static List<Alvo> Alvos()
         {
             string win = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
@@ -471,14 +571,25 @@ namespace EngNata.LimpezaWindows
             return l;
         }
 
+        // Transforma um filtro simples como "*.pf" numa regra que o computador sabe testar
+        // contra o nome de cada arquivo ("*" = qualquer sequência de letras, "?" = uma letra).
         static Regex CriarFiltro(string padrao)
         {
             return new Regex("^" + Regex.Escape(padrao).Replace(@"\*", ".*").Replace(@"\?", ".") + "$", RegexOptions.IgnoreCase);
         }
 
         // Percorre a pasta sem seguir junções/links simbólicos.
+        //
+        // Esta é a ação mais importante do programa. Ela abre uma pasta e olha item por item.
+        // A mesma ação serve para MEDIR e para APAGAR: quem decide é o "apagar" (true ou false).
+        // Assim, o que a janela mostra na análise é exatamente o que a limpeza vai remover.
+        //   dir      a pasta a examinar.        prof    a "profundidade": 0 = a pasta principal.
+        //   limite   a data de corte.           filtro  quais nomes de arquivo interessam.
+        //   tudo     true = conta todos os arquivos, sem olhar idade nem filtro.
+        //   m        a ficha onde os números vão sendo somados.
         static void Percorrer(string dir, int prof, Alvo a, DateTime limite, Regex filtro, bool apagar, bool tudo, Medida m)
         {
+            // Pede a lista do que há na pasta. Se o Windows negar o acesso, desiste desta pasta.
             FileSystemInfo[] itens;
             try { itens = new DirectoryInfo(dir).GetFileSystemInfos(); }
             catch { return; }
@@ -487,10 +598,15 @@ namespace EngNata.LimpezaWindows
             {
                 try
                 {
+                    // SEGURANÇA: um "ponto de nova análise" é um atalho que aponta para OUTRA pasta
+                    // do disco. Se o programa entrasse nele, poderia apagar arquivos de um lugar
+                    // que não tem nada a ver com a limpeza. Por isso ele pula ("continue") o item.
                     if ((it.Attributes & FileAttributes.ReparsePoint) != 0) continue;
                     DirectoryInfo d = it as DirectoryInfo;
                     if (d != null)
                     {
+                        // É uma subpasta: a ação chama a si mesma para olhar lá dentro (isto se
+                        // chama "recursão"). Depois, se a subpasta ficou vazia e é antiga, apaga-a.
                         DateTime modif = d.LastWriteTime;
                         Percorrer(d.FullName, prof + 1, a, limite, filtro, apagar, tudo, m);
                         if (apagar && a.Recursivo && modif < limite)
@@ -500,17 +616,24 @@ namespace EngNata.LimpezaWindows
                         }
                         continue;
                     }
+                    // É um arquivo. Primeiro soma o tamanho dele ao total da pasta.
                     FileInfo f = (FileInfo)it;
                     long tam = f.Length;
                     m.TotalBytes += tam; m.TotalArqs++;
+                    // O arquivo só é "candidato" a sair se cumprir as TRÊS condições ao mesmo tempo
+                    // ("&&" significa "e"; "||" significa "ou"):
+                    //   1. está numa pasta que este alvo deve examinar;
+                    //   2. foi modificado antes da data de corte (é antigo);
+                    //   3. o nome combina com o filtro.
                     bool candidato = tudo || ((a.Recursivo || prof == 0) && f.LastWriteTime < limite && filtro.IsMatch(f.Name));
                     if (!candidato) continue;
                     if (apagar)
                     {
                         try
                         {
+                            // Arquivo marcado como "somente leitura" não se deixa apagar: tira a marca antes.
                             if ((f.Attributes & FileAttributes.ReadOnly) != 0) f.Attributes = FileAttributes.Normal;
-                            f.Delete();
+                            f.Delete();     // apaga de verdade (não vai para a Lixeira)
                             m.RemBytes += tam; m.RemArqs++;
                         }
                         catch { m.Falhas++; }   // em uso ou protegido: ignora
@@ -521,6 +644,9 @@ namespace EngNata.LimpezaWindows
             }
         }
 
+        // MEDIR: calcula quanto um alvo ocupa e quanto sairia, SEM apagar nada.
+        // É o que roda quando a janela abre e quando se clica em "Analisar".
+        // "switch" escolhe um caminho conforme o tipo do alvo, como um desvio de estrada.
         public static Medida Medir(Alvo a)
         {
             Medida m = new Medida();
@@ -538,6 +664,7 @@ namespace EngNata.LimpezaWindows
                     catch { m.Existe = false; }
                     break;
                 case TipoAlvo.Dism:
+                    // Não dá para saber de antemão quanto o DISM vai liberar: -1 = "desconhecido".
                     m.TotalBytes = -1; m.RemBytes = -1;
                     break;
                 case TipoAlvo.CacheEntrega:
@@ -552,6 +679,9 @@ namespace EngNata.LimpezaWindows
             return m;
         }
 
+        // Roda outro programa do Windows sem mostrar janela e espera ele terminar.
+        // Se passar do tempo máximo (em minutos), encerra-o. Devolve o "código de saída":
+        // 0 costuma significar "deu certo"; -1 e -2 são avisos nossos de falha ou demora.
         public static int Executar(string exe, string args, int minutos)
         {
             try
@@ -568,6 +698,11 @@ namespace EngNata.LimpezaWindows
             catch { return -1; }
         }
 
+        // LIMPAR: apaga de verdade o que um alvo tem de antigo e anota o resultado no diário.
+        // Para pastas comuns usa a mesma ação "Percorrer" da medição, agora com apagar = true.
+        // Para o cache de entrega e os componentes, quem limpa é o próprio Windows: o programa
+        // só chama as ferramentas oficiais dele (um comando do PowerShell e o Dism.exe),
+        // porque essas áreas têm regras internas que só o Windows conhece.
         public static Medida Limpar(Alvo a, Registro log)
         {
             Medida m = new Medida();
@@ -606,6 +741,8 @@ namespace EngNata.LimpezaWindows
         }
 
         // Limpa a lista informada; devolve o total liberado.
+        // "progresso" é um aviso opcional: a cada item, o Motor conta à janela em qual está,
+        // para ela mostrar "Limpando: ...". Na limpeza automática não há janela, então é vazio (null).
         public static Medida LimparTudo(IEnumerable<Alvo> alvos, Registro log, Action<string> progresso)
         {
             Medida total = new Medida();
@@ -621,6 +758,10 @@ namespace EngNata.LimpezaWindows
         }
 
         // Execução agendada (sem janela). Pergunta ao usuário somente se um HD precisar de desfragmentação.
+        // É isto que roda quando o Agendador de Tarefas chama o programa com "/auto":
+        //   1. lê as preferências;  2. limpa os itens que o usuário deixou marcados;
+        //   3. anota o resultado (é o "Última limpeza" da janela);
+        //   4. confere os discos e, se um HD precisar, PERGUNTA antes de desfragmentar.
         public static void ExecucaoAutomatica()
         {
             Config c = Config.Carregar();
@@ -638,6 +779,7 @@ namespace EngNata.LimpezaWindows
                 log.Escrever(L.T("--- Verificação de desfragmentação ---"));
                 foreach (Disco d in Discos.Listar())
                 {
+                    // SSD (ou disco de tipo desconhecido): só anota e passa ao próximo. Nunca desfragmenta.
                     if (d.Tipo != "HDD") { log.Escrever(d.Letra + ": " + d.Descricao); continue; }
                     try
                     {
@@ -660,7 +802,11 @@ namespace EngNata.LimpezaWindows
         }
     }
 
-    // ------------------------------------------------------------------ Discos e desfragmentação
+    // ------------------------------------------------------------------ 5. Discos e desfragmentação
+    // Num HD (disco rígido, com partes que giram), os pedaços de um arquivo podem ficar
+    // espalhados, e a agulha de leitura perde tempo indo de um a outro: é a "fragmentação".
+    // Desfragmentar é rearrumar os pedaços lado a lado. Num SSD (sem partes móveis) isso não
+    // traz ganho e só gasta o disco, então o programa nunca desfragmenta um SSD.
     class Disco
     {
         public string Letra, Tipo;      // Tipo: SSD, HDD ou Desconhecido
@@ -678,6 +824,12 @@ namespace EngNata.LimpezaWindows
 
     static class Discos
     {
+        // Monta a lista dos discos do computador e descobre o tipo de cada um.
+        // As perguntas ao Windows são feitas por um serviço chamado WMI, numa linguagem
+        // parecida com a de bancos de dados ("SELECT ... FROM ..." = "traga ... da tabela ...").
+        // São duas perguntas: (1) cada letra (C, D...) fica em qual disco físico?
+        // (2) cada disco físico é de que tipo? O Windows responde 4 para SSD e 3 para HD.
+        // Se não der para saber, o tipo fica "Desconhecido" e o disco não é desfragmentado.
         public static List<Disco> Listar()
         {
             Dictionary<char, int> letraParaDisco = new Dictionary<char, int>();
@@ -721,6 +873,8 @@ namespace EngNata.LimpezaWindows
             throw new InvalidOperationException("Volume " + letra + ":");
         }
 
+        // Pede ao Windows para medir a fragmentação. Devolve true se o próprio Windows
+        // recomenda desfragmentar, e informa o percentual. Quem decide é o Windows, não nós.
         public static bool Analisar(string letra, out int percentual)
         {
             using (ManagementObject v = Volume(letra))
@@ -732,6 +886,7 @@ namespace EngNata.LimpezaWindows
             }
         }
 
+        // Manda o Windows desfragmentar e espera terminar, sem limite de tempo (pode levar horas).
         public static uint Desfragmentar(string letra)
         {
             using (ManagementObject v = Volume(letra))
@@ -745,6 +900,8 @@ namespace EngNata.LimpezaWindows
             }
         }
 
+        // Mostra a pergunta "Deseja desfragmentar agora?" por cima das outras janelas.
+        // Devolve true só se o usuário clicar em "Sim".
         public static bool Perguntar(string letra, int pct)
         {
             using (Form topo = new Form { TopMost = true })
@@ -760,12 +917,16 @@ namespace EngNata.LimpezaWindows
         }
     }
 
-    // ------------------------------------------------------------------ Agendador de Tarefas
+    // ------------------------------------------------------------------ 6. Agendador de Tarefas
+    // O programa NÃO fica aberto em segundo plano esperando a hora da limpeza. Quem guarda
+    // o compromisso é o Agendador de Tarefas do Windows: na data marcada, ele abre o
+    // programa com o aviso "/auto", o programa limpa e fecha. Por isso não pesa no dia a dia.
     static class Agenda
     {
         static readonly string[] Meses = { "January", "February", "March", "April", "May", "June", "July",
             "August", "September", "October", "November", "December" };
 
+        // Abre a conversa com o Agendador de Tarefas e devolve a "pasta principal" dele.
         static dynamic PastaRaiz()
         {
             dynamic svc = Activator.CreateInstance(Type.GetTypeFromProgID("Schedule.Service"));
@@ -775,12 +936,17 @@ namespace EngNata.LimpezaWindows
 
         static string Fmt(DateTime d) { return d.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture); }
 
+        // Escreve a regra "no dia X dos meses tais". O dia é limitado a 28 para existir em
+        // todos os meses (fevereiro não tem dia 30).
         static string PorMes(Config c, IEnumerable<int> meses)
         {
             return "<ScheduleByMonth><DaysOfMonth><Day>" + Math.Max(1, Math.Min(28, c.DiaMes)) + "</Day></DaysOfMonth><Months>" +
                    string.Join("", meses.OrderBy(m => m).Select(m => "<" + Meses[m - 1] + " />")) + "</Months></ScheduleByMonth>";
         }
 
+        // Cria (ou atualiza) a tarefa agendada conforme as preferências.
+        // O Agendador recebe as instruções num texto em formato XML, feito de "etiquetas"
+        // entre < e >. Esta ação monta esse texto peça por peça e o entrega ao Windows.
         public static void Aplicar(Config c)
         {
             DateTime agora = DateTime.Now;
@@ -793,6 +959,14 @@ namespace EngNata.LimpezaWindows
                 unica = "<TimeTrigger><StartBoundary>" + Fmt(c.AdiadaPara.Value) + "</StartBoundary><Enabled>true</Enabled></TimeTrigger>";
             }
 
+            // A regra de repetição, conforme a frequência escolhida:
+            //   0 diária      todo dia.
+            //   1 semanal     toda semana, no dia da semana escolhido.   2 quinzenal: a cada 2 semanas.
+            //   4 trimestral  quatro meses do ano, de 3 em 3, a partir do mês escolhido.
+            //                 A conta "(mes - 1 + 3 * i) % 12 + 1" faz a volta no calendário:
+            //                 começando em novembro dá novembro, fevereiro, maio e agosto.
+            //   5 anual       só no mês escolhido.
+            //   3 mensal      (o "default", o padrão) os doze meses.
             int mes = Math.Max(1, Math.Min(12, c.Mes));
             string regra;
             switch (c.Frequencia)
@@ -808,6 +982,15 @@ namespace EngNata.LimpezaWindows
                 default: regra = PorMes(c, Enumerable.Range(1, 12)); break;
             }
 
+            // O texto completo da tarefa. Partes principais:
+            //   Triggers    os "gatilhos": quando disparar (a regra acima e, se houver, o adiamento).
+            //   Principals  em nome de quem roda: o usuário atual, com permissão de administrador
+            //               e só quando ele está com a sessão aberta (para poder ver a pergunta
+            //               da desfragmentação).
+            //   Settings    detalhes: não abrir duas vezes ao mesmo tempo; rodar mesmo na bateria;
+            //               se o PC estava desligado na hora, rodar assim que possível;
+            //               parar se passar de 12 horas (PT12H).
+            //   Actions     o que fazer: abrir o programa instalado com o aviso "/auto".
             string xml =
                 "<?xml version=\"1.0\"?>" +
                 "<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">" +
@@ -851,9 +1034,18 @@ namespace EngNata.LimpezaWindows
         }
     }
 
-    // ------------------------------------------------------------------ Instalação / desinstalação
+    // ------------------------------------------------------------------ 7. Instalação / desinstalação
+    // "Instalar" um programa, no fundo, são quatro coisas simples, todas feitas aqui:
+    //   1. copiar o .exe para a pasta Arquivos de Programas;
+    //   2. criar um atalho no menu Iniciar;
+    //   3. anotar no Registro que o programa existe (é o que o faz aparecer na lista de
+    //      aplicativos instalados, com o botão Desinstalar);
+    //   4. criar a tarefa agendada da limpeza automática.
+    // "Desinstalar" é desfazer essas quatro coisas, sem deixar nada para trás.
     static class Instalador
     {
+        // Tenta fazer uma ação e ignora o erro se falhar. Usado na desinstalação: se um item
+        // já não existir, os outros ainda assim são removidos.
         static void Tentar(Action a) { try { a(); } catch { } }
 
         // Remove a instalação antiga, de quando o aplicativo se chamava "Limpeza Semanal".
@@ -871,6 +1063,8 @@ namespace EngNata.LimpezaWindows
         {
             try
             {
+                // "origem" é onde este .exe está agora (por exemplo, a pasta Downloads).
+                // Ele copia A SI MESMO para a pasta de instalação: instalador e programa são o mesmo arquivo.
                 string origem = Application.ExecutablePath;
                 Directory.CreateDirectory(Info.PastaInstalacao);
                 if (!string.Equals(Path.GetFullPath(origem), Path.GetFullPath(Info.ExeInstalado), StringComparison.OrdinalIgnoreCase))
@@ -888,6 +1082,9 @@ namespace EngNata.LimpezaWindows
                 lnk.Save();
 
                 // Entrada em "Aplicativos instalados" / Painel de Controle.
+                // Cada linha é um campo da "ficha" do programa: nome exibido, versão, autor, ícone...
+                // O campo mais importante é UninstallString: o comando que o Windows executa
+                // quando alguém clica em Desinstalar (este mesmo .exe, com o aviso "/uninstall").
                 using (RegistryKey k = Registry.LocalMachine.CreateSubKey(Info.ChaveDesinstalar))
                 {
                     k.SetValue("DisplayName", Info.Nome);
@@ -947,6 +1144,8 @@ namespace EngNata.LimpezaWindows
                     Info.Nome, MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             // O executável não pode apagar a si mesmo: um comando faz isso logo após o encerramento.
+            // O truque: pedir ao Windows que espere uns 3 segundos (o "ping" serve só de
+            // cronômetro) e então apague a pasta. Nesse tempo este programa já fechou.
             Tentar(() =>
             {
                 ProcessStartInfo psi = new ProcessStartInfo("cmd.exe",
@@ -960,7 +1159,11 @@ namespace EngNata.LimpezaWindows
         }
     }
 
-    // ------------------------------------------------------------------ Tema claro / escuro
+    // ------------------------------------------------------------------ 8. Tema claro / escuro
+    // Esta parte não limpa nada: só cuida da aparência. Há duas "paletas" de cores (clara e
+    // escura) e uma ação que pinta cada elemento da janela com a paleta escolhida.
+
+    // As cores do menu "Adiar" no modo escuro.
     class TabelaEscura : ProfessionalColorTable
     {
         public override Color ToolStripDropDownBackground { get { return Tema.Superficie; } }
@@ -979,11 +1182,15 @@ namespace EngNata.LimpezaWindows
         public static bool Escuro;
         public static Color Fundo, Superficie, Texto, Secundario, Cabecalho, Botao, Borda, Link, Bom, Alerta;
 
+        // "DllImport" pega emprestadas duas funções internas do Windows que o C# não oferece
+        // pronto: uma escurece a barra de título da janela, a outra escurece listas e caixas.
         [DllImport("dwmapi.dll")]
         static extern int DwmSetWindowAttribute(IntPtr hwnd, int atributo, ref int valor, int tamanho);
         [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)]
         static extern int SetWindowTheme(IntPtr hwnd, string app, string id);
 
+        // Pergunta ao Windows se o usuário escolheu o modo escuro para os aplicativos
+        // (Configurações > Personalização > Cores). A resposta fica anotada no Registro.
         public static bool SistemaEscuro()
         {
             try
@@ -1029,6 +1236,10 @@ namespace EngNata.LimpezaWindows
             foreach (ToolStripItem i in m.Items) i.ForeColor = Escuro ? Texto : SystemColors.ControlText;
         }
 
+        // Passa por todos os elementos da janela (rótulos, botões, lista, caixas...) e pinta
+        // cada um conforme o seu tipo. A "marca" (Tag) é uma etiqueta que colocamos em alguns
+        // elementos para tratá-los de modo especial: "topo" = cabeçalho verde, "sec" = texto
+        // secundário (mais apagado), "acento" = botão verde, "alerta" = a opção não recomendada.
         static void Percorrer(Control pai)
         {
             foreach (Control c in pai.Controls)
@@ -1068,7 +1279,11 @@ namespace EngNata.LimpezaWindows
         }
     }
 
-    // ------------------------------------------------------------------ Janela "Sobre"
+    // ------------------------------------------------------------------ 9a. Janela "Sobre"
+    // A janelinha com o nome, a versão, quem criou e os contatos.
+    // Uma janela é montada como um quadro de avisos: cria-se cada elemento, diz-se onde ele
+    // fica (Location = distância em pontos a partir do canto de cima à esquerda) e de que
+    // tamanho é (Size = largura e altura), e "prega-se" no quadro com Controls.Add(...).
     class SobreForm : Form
     {
         public SobreForm(Icon icone)
@@ -1120,9 +1335,23 @@ namespace EngNata.LimpezaWindows
         }
     }
 
-    // ------------------------------------------------------------------ Janela principal
+    // ------------------------------------------------------------------ 9b. Janela principal
+    // A janela que o usuário vê. Ela não apaga nada por conta própria: mostra as informações
+    // e, quando um botão é clicado, pede o trabalho ao Motor, aos Discos ou à Agenda.
+    //
+    // Duas ideias aparecem muitas vezes aqui dentro:
+    //
+    //  * "delegate { ... }" depois de um ".Click +=" quer dizer: "quando clicarem aqui, faça
+    //    isto". Ex.: btnLimpar.Click += delegate { LimparAgora(); };
+    //
+    //  * Trabalho demorado (analisar, limpar) é feito "por trás", num ajudante separado
+    //    (ThreadPool.QueueUserWorkItem). Se fosse feito pela própria janela, ela ficaria
+    //    travada, com "Não está respondendo", até acabar. Quando o ajudante quer mudar algo
+    //    na tela, ele pede à janela com BeginInvoke/Invoke, porque só ela pode mexer na tela.
     class MainForm : Form
     {
+        // Os elementos da janela. Os prefixos dizem o tipo: lbl = rótulo de texto,
+        // btn = botão, chk = caixa de marcar, cbo = lista de escolha, num = campo de número.
         ListView lista;
         Label lblDisco, lblStatus, lblProxima, lblUltima, lblDia, lblMes;
         Button btnAnalisar, btnLimpar, btnSalvar, btnAdiar, btnDefrag, btnLogs, btnSobre;
@@ -1132,13 +1361,17 @@ namespace EngNata.LimpezaWindows
         NumericUpDown numDia, numHora, numMin;
         ContextMenuStrip menuAdiar;
 
-        Config cfg;
-        List<Alvo> alvos;
+        Config cfg;                 // as preferências em uso
+        List<Alvo> alvos;           // a lista do que pode ser limpo
+        // carregando = a janela está sendo preenchida pelo programa (não reagir como se fosse
+        //              o usuário clicando);  ocupado = há uma análise ou limpeza em andamento.
         bool carregando, ocupado;
-        string capturaTela;
-        int temaForcado;
+        string capturaTela;         // uso interno (testes)
+        int temaForcado;            // uso interno (testes); -1 = usar a preferência
         Icon icone;
 
+        // O que acontece quando a janela é criada: lê as preferências, define idioma e tema,
+        // monta os elementos na tela e, assim que a janela aparece, já faz a primeira análise.
         public MainForm(string capturaTela, int temaForcado)
         {
             this.capturaTela = capturaTela;
@@ -1175,6 +1408,8 @@ namespace EngNata.LimpezaWindows
             Shown += delegate { Analisar(); };
         }
 
+        // Em telas de alta resolução o Windows aumenta tudo (125%, 150%...). "Escala" é esse
+        // fator (1 = 100%), usado para as colunas da lista crescerem junto.
         float Escala { get { using (Graphics g = CreateGraphics()) return g.DpiX / 96F; } }
 
         void AplicarTema()
@@ -1193,6 +1428,9 @@ namespace EngNata.LimpezaWindows
             lista.Columns[5].Width = Math.Max((int)(400 * Escala), lista.ClientSize.Width - outras);
         }
 
+        // Três "moldes" para não repetir código: uma fileira onde os elementos se arrumam
+        // sozinhos lado a lado (assim os botões cabem mesmo com textos mais longos em
+        // italiano ou sueco), um rótulo de texto e um botão padrão.
         static FlowLayoutPanel Linha(int x, int y, int largura, int altura, AnchorStyles ancora)
         {
             return new FlowLayoutPanel { Location = new Point(x, y), Size = new Size(largura, altura), WrapContents = false,
@@ -1210,6 +1448,10 @@ namespace EngNata.LimpezaWindows
                 Padding = new Padding(8, 0, 8, 0), Margin = new Padding(3, 1, 5, 0) };
         }
 
+        // Monta a janela, de cima para baixo: cabeçalho verde, linha dos discos, lista de
+        // pastas, opção não recomendada, botões de ação, quadro da limpeza automática e rodapé.
+        // É comprido, mas repetitivo: criar o elemento, configurar, dizer o que fazer ao clicar.
+        // "Anchor" (âncora) define a que bordas o elemento fica preso quando a janela é esticada.
         void Montar()
         {
             SuspendLayout();
@@ -1248,6 +1490,8 @@ namespace EngNata.LimpezaWindows
             lista.Columns.Add(L.T("Arquivos"), (int)(75 * e), HorizontalAlignment.Right);
             lista.Columns.Add(L.T("Ocupado na pasta"), (int)(150 * e), HorizontalAlignment.Right);
             lista.Columns.Add(L.T("Pasta"), (int)(400 * e));
+            // Uma linha na lista para cada alvo. A caixinha vem marcada, a não ser que o
+            // usuário a tenha desmarcado numa vez anterior (isso fica guardado nas preferências).
             carregando = true;
             foreach (Alvo a in alvos)
             {
@@ -1438,6 +1682,8 @@ namespace EngNata.LimpezaWindows
         }
 
         // ---------------------------------------------------------------- Análise e limpeza
+        // Liga ou desliga o "modo ocupado": mostra a barra de progresso e desativa os botões,
+        // para ninguém iniciar duas limpezas ao mesmo tempo.
         void Ocupar(bool sim, string texto)
         {
             ocupado = sim;
@@ -1446,6 +1692,8 @@ namespace EngNata.LimpezaWindows
             lblStatus.Text = texto;
         }
 
+        // Quando a opção "Excluir todos os arquivos..." é marcada: mostra um aviso em que o
+        // botão já selecionado é o "Não" (Button2). Se a resposta não for "Sim", desmarca de novo.
         void AlternarIgnorarIdade()
         {
             if (chkTudo.Checked && MessageBox.Show(this,
@@ -1462,6 +1710,8 @@ namespace EngNata.LimpezaWindows
             Analisar();
         }
 
+        // ANALISAR: mede cada item da lista (sem apagar nada) e preenche as colunas
+        // "A limpar", "Arquivos" e "Ocupado na pasta". Roda no ajudante, para não travar a janela.
         void Analisar()
         {
             if (ocupado) return;
@@ -1497,6 +1747,7 @@ namespace EngNata.LimpezaWindows
             return (List<ListViewItem>)Invoke((Func<List<ListViewItem>>)delegate { return lista.Items.Cast<ListViewItem>().ToList(); });
         }
 
+        // Soma só os itens MARCADOS e mostra "Selecionado para limpeza: X em N arquivos".
         void AtualizarTotal()
         {
             if (ocupado) return;
@@ -1515,6 +1766,11 @@ namespace EngNata.LimpezaWindows
             cfg.Salvar();
         }
 
+        // LIMPAR AGORA (o botão verde). Passos:
+        //   1. junta os itens marcados; se não houver nenhum, avisa e para;
+        //   2. pede confirmação, com o aviso de que pode demorar e de não desligar o PC;
+        //   3. entrega a lista ao Motor, no ajudante, mostrando em qual item está;
+        //   4. no fim, guarda o resultado, mostra o resumo e analisa de novo.
         void LimparAgora()
         {
             if (ocupado) return;
@@ -1547,6 +1803,9 @@ namespace EngNata.LimpezaWindows
                     });
                     log.Escrever(L.T("===== Fim ====="));
                 }
+                // Espaço liberado: o maior entre a soma dos arquivos apagados e a diferença de
+                // espaço livre no disco antes e depois. A segunda conta pega também o que o
+                // Windows limpou por conta própria (DISM), que não sabemos somar arquivo a arquivo.
                 long ganho = Math.Max(total.RemBytes, EspacoLivre() - livreAntes);
                 BeginInvoke((MethodInvoker)delegate
                 {
@@ -1569,6 +1828,8 @@ namespace EngNata.LimpezaWindows
         }
 
         // ---------------------------------------------------------------- Agendamento
+        // Põe na tela as preferências guardadas (frequência, dia, hora...).
+        // Math.Max/Math.Min juntos "prendem" um número numa faixa, caso o valor guardado esteja estragado.
         void CarregarAgendamento()
         {
             carregando = true;
@@ -1584,6 +1845,8 @@ namespace EngNata.LimpezaWindows
             AtualizarRotulosAgenda();
         }
 
+        // Mostra só os campos que fazem sentido para a frequência escolhida: dia da semana
+        // para semanal/quinzenal; dia do mês de mensal em diante; mês para trimestral e anual.
         void AjustarCamposDia()
         {
             int f = cboFreq.SelectedIndex;
@@ -1623,6 +1886,8 @@ namespace EngNata.LimpezaWindows
             AplicarAgenda(avisar ? L.T("Agendamento salvo.") : null);
         }
 
+        // Adia a próxima limpeza em N dias, contados a partir da data em que ela aconteceria.
+        // N = 0 cancela o adiamento.
         void Adiar(int dias)
         {
             if (dias == 0) cfg.AdiadaPara = null;
@@ -1670,12 +1935,21 @@ namespace EngNata.LimpezaWindows
         }
     }
 
-    // ------------------------------------------------------------------ Entrada
+    // ------------------------------------------------------------------ 10. Entrada
+    // Todo programa começa pela ação chamada "Main". Aqui ela funciona como uma portaria:
+    // olha os "avisos" (argumentos) recebidos junto com o comando e decide para onde ir.
+    //   /auto        veio do Agendador: limpa sem abrir janela e fecha.
+    //   /uninstall   veio do botão Desinstalar do Windows: remove o programa.
+    //   /install     instala sem perguntar (com /silent, sem mostrar mensagens).
+    //   sem aviso    se o .exe ainda não está na pasta de instalação, oferece instalar;
+    //                se já está instalado, abre a janela principal.
+    // O número devolvido no fim (0 ou 1) diz ao Windows se deu certo (0) ou não (1).
     static class Programa
     {
         [STAThread]
         static int Main(string[] args)
         {
+            // "tem" é uma pequena ação de apoio: responde se um certo aviso foi recebido.
             Func<string, bool> tem = delegate(string a) { return args.Any(x => string.Equals(x, a, StringComparison.OrdinalIgnoreCase)); };
             bool silencioso = tem("/silent");
 
@@ -1709,6 +1983,9 @@ namespace EngNata.LimpezaWindows
             }
 
             // Uma janela por vez; ao reiniciar (troca de idioma) espera a anterior fechar.
+            // O "Mutex" funciona como a chave de um banheiro: só quem está com ela entra.
+            // Se outra cópia do programa já está aberta com a chave, esta espera até 5 segundos
+            // e, se a chave não for devolvida, simplesmente fecha.
             using (Mutex unico = new Mutex(false, "EngNata.LimpezaWindows.Janela"))
             {
                 bool meu = false;
