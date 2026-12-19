@@ -2,6 +2,19 @@
    Cores e cards vem do shared-styles/v2-components; aqui ficam so os blocos
    que este app introduz: selo, download, grade de recursos e fichas de pasta. */
 
+/* PARA QUEM NUNCA PROGRAMOU
+   Um arquivo CSS diz ao navegador COMO mostrar cada elemento da pagina. Cada bloco tem
+   um "seletor" (quem sera pintado: .lw-selo = todo elemento com a classe lw-selo) e,
+   entre chaves, uma lista de "propriedade: valor;". O que fica entre barra-asterisco
+   e asterisco-barra, como este texto, e comentario: o navegador ignora.
+
+   Medidas: 1rem = o tamanho da letra padrao do navegador (em geral 16 pixels); px = pixels.
+   Cores: "#4e7262" e um codigo de vermelho, verde e azul; rgba(...) tem um quarto numero,
+   a opacidade (0 = invisivel, 1 = cheio). var(--cor-borda, #d5d9e0) quer dizer "use a cor
+   de borda do tema do site; se ela nao existir, use este cinza".
+   margin = espaco por fora do elemento; padding = espaco por dentro, entre a borda e o texto. */
+
+/* O selo abaixo do titulo: uma "pilula" de borda arredondada (999px = totalmente redonda). */
 .lw-selo {
     display: inline-block;
     margin-top: 0.6rem;
@@ -12,6 +25,7 @@
     opacity: 0.75;
 }
 
+/* Notas de pe de card: letra um pouco menor e mais apagada (opacity). */
 .lw-nota {
     font-size: 0.9rem;
     opacity: 0.8;
@@ -20,6 +34,8 @@
 
 /* --- Download --- */
 
+/* O botao de download e o texto da versao ficam lado a lado (flex). Se nao couberem, o
+   texto desce para a linha de baixo (flex-wrap). "gap" e o espaco entre eles. */
 .lw-download {
     display: flex;
     flex-wrap: wrap;
@@ -33,6 +49,9 @@
     opacity: 0.8;
 }
 
+/* O botao verde. E um link com aparencia de botao: fundo verde da marca, texto branco,
+   cantos arredondados e sem sublinhado. A "transition" faz a mudanca de opacidade do
+   bloco seguinte levar 0,15 segundo, em vez de ser brusca. */
 .lw-btn {
     display: inline-block;
     padding: 0.7rem 1.3rem;
@@ -45,10 +64,12 @@
     transition: opacity 0.15s;
 }
 
+/* ":hover" = enquanto o mouse esta em cima: o botao clareia um pouco. */
 .lw-btn:hover {
     opacity: 0.88;
 }
 
+/* Botao secundario ("Relatar um problema"): mesmo formato, mas so com contorno. */
 .lw-btn-sec {
     background: transparent;
     color: inherit;
@@ -56,11 +77,14 @@
     border: 1px solid var(--cor-borda, #d5d9e0);
 }
 
+/* A lista numerada dos passos de instalacao. */
 .lw-passos {
     padding-left: 1.3rem;
     line-height: 1.8;
 }
 
+/* Caixa de aviso (SmartScreen e tempo de remocao): borda amarela e fundo amarelo quase
+   transparente (0.08 = 8% de opacidade). */
 .lw-aviso {
     padding: 0.9rem 1.1rem;
     margin: 1.1rem 0;
@@ -69,6 +93,8 @@
     background: rgba(224, 168, 0, 0.08);
 }
 
+/* ".lw-aviso h3" = um titulo h3 que esteja DENTRO de uma caixa de aviso.
+   "margin: 0 0 0.45rem" = nada em cima, nada dos lados, um pouco embaixo. */
 .lw-aviso h3 {
     margin: 0 0 0.45rem;
     font-size: 1rem;
@@ -92,6 +118,9 @@
 
 /* --- Grade de recursos --- */
 
+/* Os seis quadros de "O que ele faz". A grade decide sozinha quantas colunas cabem: cada
+   coluna tem no minimo 240px e todas dividem a largura por igual (1fr). No celular vira
+   uma coluna so. */
 .lw-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -112,6 +141,7 @@
 
 /* --- Fichas de pasta --- */
 
+/* Uma ficha para cada pasta limpa: contorno fino e uma faixa verde mais grossa a esquerda. */
 .lw-pasta {
     padding: 0.95rem 1.1rem;
     margin: 1rem 0;
@@ -125,6 +155,7 @@
     font-size: 1.02rem;
 }
 
+/* O endereco da pasta, sobre um fundo cinza claro, ocupando a linha inteira (block). */
 .lw-caminho {
     display: block;
     padding: 0.4rem 0.6rem;
@@ -145,6 +176,7 @@
 
 /* --- Links --- */
 
+/* Os dois botoes do card "Codigo", lado a lado. */
 .lw-links-botoes {
     display: flex;
     flex-wrap: wrap;
@@ -152,6 +184,8 @@
     margin: 0.9rem 0 0;
 }
 
+/* "@media" = regras que so valem em certas telas. Aqui: com ate 520px de largura
+   (celulares), os botoes ocupam a linha inteira. */
 @media (max-width: 520px) {
     .lw-btn {
         width: 100%;

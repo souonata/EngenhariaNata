@@ -1,8 +1,30 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+<!--
+    PÁGINA DO LIMPEZA WINDOWS (para quem nunca programou)
+    Este arquivo é a página que explica o programa e oferece o download. Está escrito em
+    HTML: o texto fica entre "etiquetas", como h1 (título), p (parágrafo) e a (link), que
+    dizem ao navegador o que é cada pedaço. Blocos como este são comentários e não
+    aparecem na página.
+
+    Três coisas se repetem pelo arquivo:
+      * O atributo class dá um nome ao elemento, para o arquivo de estilos
+        (limpeza-styles.css) saber como mostrá-lo. Os nomes começados em "lw" são só
+        desta página; os outros vêm dos estilos comuns do site.
+      * O atributo data-i18n marca um texto traduzível. O texto escrito aqui é o
+        português; ao trocar de idioma, o script busca o equivalente em
+        src/i18n/limpeza.json, usando o nome que está entre aspas.
+      * A página é dividida em blocos chamados cards, numerados nos comentários.
+
+    O head (cabeça) traz informações para o navegador e para os buscadores; o que o
+    visitante vê está no body (corpo).
+-->
 <head>
+    <!-- Letras acentuadas (UTF-8) e largura ajustada à tela do celular. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Regra de segurança: a página só pode carregar scripts, estilos e imagens do próprio
+         site (mais o contador de visitas). O que vier de outro lugar, o navegador bloqueia. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://souonata.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
 
     <!-- Favicon -->
@@ -16,6 +38,9 @@
     <link rel="canonical" href="https://engnata.eu/limpeza/limpeza.html">
 
     <!-- Styles -->
+    <!-- Os três primeiros arquivos são comuns a todo o site; o último é só desta página.
+         O "?v=" no fim é um carimbo de versão: quando ele muda, o navegador baixa o
+         arquivo de novo em vez de usar a cópia que tinha guardado. -->
     <link rel="stylesheet" href="../assets/css/shared-styles.css?v=2.4.0">
     <link rel="stylesheet" href="../assets/css/dock-global.css?v=1.2.0">
     <link rel="stylesheet" href="../assets/css/v2-components.css?v=2.0.0">
@@ -36,6 +61,10 @@
         </header>
 
         <!-- 1. Download -->
+        <!-- O instalador é gerado por limpeza/app/build.ps1 e fica em public/limpeza.
+             A versão, o tamanho e o SHA-256 escritos neste card são atualizados à mão a cada
+             versão nova; o teste limpeza/instalador.test.js confere se batem com o arquivo.
+             No link, o atributo download faz o navegador baixar o arquivo em vez de abri-lo. -->
         <section class="card lw-baixar">
             <h2 data-i18n="baixar.titulo">⬇️ Baixar e instalar</h2>
             <p data-i18n="baixar.intro">Um único arquivo de 125 KB: ele é o instalador e o próprio programa. Não instala mais nada junto e não usa a internet.</p>
@@ -61,6 +90,8 @@
         </section>
 
         <!-- 2. O que faz -->
+        <!-- Seis quadros iguais (título e texto) dentro de uma grade, que os arruma em
+             colunas conforme a largura da tela. -->
         <section class="card">
             <h2 data-i18n="faz.titulo">⚙️ O que ele faz</h2>
             <div class="lw-grid">
@@ -92,6 +123,12 @@
         </section>
 
         <!-- 3. Pasta por pasta -->
+        <!-- Cada ficha (article) segue o mesmo molde: nome, endereço da pasta, para que o
+             Windows a usa e o que o programa remove. Os prazos em dias citados aqui têm de
+             ser os mesmos da lista "Alvos" em limpeza/app/LimpezaWindows.cs.
+             Nos endereços, os códigos que começam com "e comercial" e terminam em ponto e
+             vírgula são o jeito de escrever, em HTML, os sinais de menor e maior e um
+             espaço que não quebra a linha. -->
         <section class="card">
             <h2 data-i18n="pastas.titulo">📂 O que o Windows guarda em cada pasta</h2>
             <p data-i18n="pastas.intro">O programa mexe em dez lugares. Para cada um: para que o Windows usa a pasta, o que o programa remove e o que muda depois.</p>
@@ -183,6 +220,8 @@
         </section>
 
         <!-- 6. Desfragmentação -->
+        <!-- Resume o que a parte "Discos" do programa faz: nunca desfragmenta um SSD e,
+             num HD, só depois de perguntar. -->
         <section class="card">
             <h2 data-i18n="defrag.titulo">💽 Desfragmentação</h2>
             <p data-i18n="defrag.p1">Discos SSD não precisam ser desfragmentados: o Windows já cuida deles com o comando TRIM, e desfragmentar só gastaria o disco. Nesses casos o programa apenas informa isso.</p>
@@ -197,6 +236,9 @@
         </section>
 
         <!-- 8. Código -->
+        <!-- Dois links com aparência de botão. O primeiro abre o GitHub em outra aba
+             (target="_blank"); rel="noopener noreferrer" impede a página aberta de
+             mexer nesta. O segundo leva à página de relato de problemas do próprio site. -->
         <section class="card">
             <h2 data-i18n="codigo.titulo">🔗 Código</h2>
             <p data-i18n="codigo.texto">O código-fonte e o script que gera o instalador ficam no repositório do Engenharia NATA, na pasta limpeza/app.</p>
@@ -212,6 +254,8 @@
     </footer>
 
     <!-- Botão de retorno à tela inicial -->
+    <!-- A casinha é um SVG: uma imagem descrita por coordenadas, que não perde nitidez ao
+         ser ampliada. O texto que os leitores de tela anunciam vem das traduções. -->
     <a href="../index.html" class="home-button-fixed" data-i18n-aria="aria.home">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true">
             <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
@@ -219,6 +263,8 @@
     </a>
 
     <!-- Scripts Modulares ES6 -->
+    <!-- O único script da página: liga a troca de idioma e de tema (ver limpeza-script.js).
+         Fica no fim para rodar depois que todo o conteúdo acima já foi lido. -->
     <script type="module" src="limpeza-script.js?v=3.1.2"></script>
 </body>
 </html>

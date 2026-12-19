@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  MANIFESTO DO PROGRAMA (para quem nunca programou)
+  Uma ficha que vai embutida dentro do .exe. O Windows a lê antes de abrir o programa,
+  para saber como tratá-lo. Blocos como este são comentários: o computador os ignora.
+  As palavras terminadas em _PLACEHOLDER são lacunas: o build.ps1 as troca pelos valores
+  reais, numa cópia temporária, na hora de compilar.
+-->
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <!-- Identidade: a versão (lacuna preenchida pelo build) e o nome interno do programa. -->
   <assemblyIdentity version="VERSION_PLACEHOLDER" name="EngNata.LimpezaWindows" />
+  <!-- Permissão. A lacuna vira "requireAdministrator" no instalador do site (o Windows
+       pergunta se o aplicativo pode fazer alterações no computador) ou "asInvoker" na
+       versão de teste (abre sem perguntar). uiAccess="false": o programa não controla
+       as janelas de outros programas. -->
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security>
       <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
@@ -8,17 +20,23 @@
       </requestedPrivileges>
     </security>
   </trustInfo>
+  <!-- Pede a versão 6 dos "controles comuns" do Windows: é o que dá aos botões e às
+       listas a aparência atual, em vez do visual quadrado dos Windows antigos. -->
   <dependency>
     <dependentAssembly>
       <assemblyIdentity type="win32" name="Microsoft.Windows.Common-Controls" version="6.0.0.0"
                         processorArchitecture="*" publicKeyToken="6595b64144ccf1df" language="*" />
     </dependentAssembly>
   </dependency>
+  <!-- dpiAware: avisa que o programa sabe se ajustar a telas com ampliação (125%, 150%...).
+       Sem isto, o Windows esticaria a janela como uma foto e o texto ficaria borrado. -->
   <application xmlns="urn:schemas-microsoft-com:asm.v3">
     <windowsSettings>
       <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware>
     </windowsSettings>
   </application>
+  <!-- Declara que o programa foi feito para o Windows 10 e 11 (os dois usam este mesmo
+       código). Sem isto, o Windows o trataria como feito para uma versão antiga. -->
   <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
     <application>
       <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" />

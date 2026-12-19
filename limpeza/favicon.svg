@@ -1,4 +1,9 @@
 <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" >
+<!-- Ícone do Limpeza Windows (o desenho que aparece na aba do navegador).
+     Um SVG é uma imagem descrita por texto: em vez de pontos coloridos, uma lista de formas.
+     Aqui são duas: um quadrado de 60 por 60 com cantos arredondados (rect), pintado com um
+     degradê de dois tons de verde (linearGradient), e uma vassoura no centro (text).
+     É cópia do ícone do card do catálogo, em index.html. -->
 <defs>
 <linearGradient id="gradient-limpeza" x1="0%" y1="0%" x2="100%" y2="100%" >
 <stop offset="0%" style="stop-color: #6a9580; stop-opacity: 1" />
