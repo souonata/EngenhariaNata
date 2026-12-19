@@ -115,11 +115,13 @@
     },
     "codigo": {
       "titulo": "🔗 Código",
-      "texto": "O código-fonte e o script que gera o instalador ficam no repositório do Engenharia NATA, na pasta limpeza/app.",
+      "texto": "O código-fonte e o script que gera o instalador ficam no repositório LimpezaWindows, no GitHub, com licença MIT de código aberto.",
       "repo": "Ver o código no GitHub",
+      "politica": "Política de assinatura (Code signing policy)",
       "bug": "Relatar um problema"
     },
-    "footer": "🧹 Limpeza Windows - Engenharia Nata @ 2026"
+    "footer": "🧹 Limpeza Windows - Engenharia Nata @ 2026",
+    "licenca": "Código aberto sob a licença MIT"
   },
   "it-IT": {
     "titles": {
@@ -236,11 +238,13 @@
     },
     "codigo": {
       "titulo": "🔗 Codice",
-      "texto": "Il codice sorgente e lo script che genera il programma di installazione si trovano nel repository di Engenharia NATA, nella cartella limpeza/app.",
+      "texto": "Il codice sorgente e lo script che genera il programma di installazione si trovano nel repository LimpezaWindows, su GitHub, con licenza open source MIT.",
       "repo": "Vedi il codice su GitHub",
+      "politica": "Criteri di firma del codice (Code signing policy)",
       "bug": "Segnala un problema"
     },
-    "footer": "🧹 Limpeza Windows - Engenharia Nata @ 2026"
+    "footer": "🧹 Limpeza Windows - Engenharia Nata @ 2026",
+    "licenca": "Open source con licenza MIT"
   },
   "sv-SE": {
     "titles": {
@@ -357,10 +361,12 @@
     },
     "codigo": {
       "titulo": "🔗 Kod",
-      "texto": "Källkoden och skriptet som bygger installationsprogrammet finns i Engenharia NATA:s förråd, i mappen limpeza/app.",
+      "texto": "Källkoden och skriptet som bygger installationsprogrammet finns i förrådet LimpezaWindows på GitHub, under MIT-licensen för öppen källkod.",
       "repo": "Se koden på GitHub",
+      "politica": "Policy för kodsignering (Code signing policy)",
       "bug": "Rapportera ett problem"
     },
-    "footer": "🧹 Limpeza Windows - Engenharia Nata @ 2026"
+    "footer": "🧹 Limpeza Windows - Engenharia Nata @ 2026",
+    "licenca": "Öppen källkod under MIT-licensen"
   }
 }
