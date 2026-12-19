@@ -168,7 +168,7 @@ npm run build          # build de produção (gera local/dist)
 
 _Última atualização: 2026-12-18_
 
-- **LIMPEZA WINDOWS 3.0.0 (branch `feat/app-limpeza`, 2026-12-18, ainda não publicado):** primeiro
+- **LIMPEZA WINDOWS 3.1.0 (publicado em 2026-12-18; a 3.1.0 acrescenta ao instalador a janela inicial de escolha de idioma, com as três bandeiras desenhadas em código, e grava o idioma escolhido como o do programa):** primeiro
   app do portfólio que é um **programa para Windows**, não uma página de cálculo. `limpeza/` tem a
   página informativa trilíngue (`limpeza.html` + `src/i18n/limpeza.json`, mesmo molde do
   `audiolab/`, classes `lw-`): download, o que o programa faz e, pasta por pasta, o que o Windows
