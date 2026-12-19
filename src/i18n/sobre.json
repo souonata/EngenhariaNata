@@ -3,12 +3,12 @@
   "pt-BR": {
     "page": {
       "title": "Sobre o Projeto",
-      "subtitle": "Portfólio técnico de apps web",
+      "subtitle": "Ferramentas e aplicativos",
       "titleFull": "📱 Sobre o Projeto - Engenharia NATA"
     },
     "overview": {
       "title": "Visão Geral",
-      "description": "Portfólio de ferramentas práticas para engenharia, energia e finanças, com foco educacional e uso direto no navegador, sem instalação."
+      "description": "O projeto reúne calculadoras que funcionam no navegador, um guia para ajustar o áudio do Jellyfin, um programa para Windows e uma plataforma para criar lojas online."
     },
     "apps": {
       "patentenautica": {
@@ -90,6 +90,10 @@
       "previsao": {
         "name": "Previsão 7 dias",
         "desc": "Previsão meteorológica de 7 dias (Open-Meteo) com gráfico de temperatura e chuva"
+      },
+      "sitesvendas": {
+        "name": "Sites Vendas",
+        "desc": "Lojas online com catálogo, carrinho e Pix para vendas no Brasil"
       }
     },
     "br12c": {
@@ -178,7 +182,11 @@
       "iluminacao": "Calculadora de Iluminação",
       "previsao": "Previsão Meteorológica",
       "salario": "Calculadora de Salário",
-      "ventilacao": "Ventilação Natural"
+      "ventilacao": "Ventilação Natural",
+      "calha": "Calhas NBR 10844 - Águas Pluviais",
+      "audiolab": "AudioLab para Jellyfin",
+      "limpeza": "Limpeza Windows - App para PC",
+      "sitesvendas": "Sites Vendas - Sua loja online"
     },
     "bitola": {
       "description": "Calcula o fio elétrico correto para sua instalação, evitando aquecimento e garantindo segurança."
@@ -536,17 +544,73 @@
         "desc": "O limite não é quanto chove, é a geada: o reservatório precisa ser esvaziado antes dela. A temporada usa o período de vegetação do SMHI, então captação anual não é captação utilizável."
       },
       "nota": "Nos demais apps a Suécia muda só os parâmetros e as normas de referência — SS 436 40 00 para condutores, SS-EN 12464-1 para iluminação, dados do SMHI para clima."
+    },
+    "calha": {
+      "description": "Dimensione calhas, condutores e coletores pela NBR 10844. Informe a cidade e as medidas do telhado para começar e gere um relatório em PDF.",
+      "features": {
+        "simple": {
+          "title": "Modo simples",
+          "desc": "Escolha a cidade, indique a posição da calha e informe as medidas do telhado."
+        },
+        "advanced": {
+          "title": "Modo avançado",
+          "desc": "Reúna várias calhas no mesmo projeto e confira o memorial de cálculo."
+        }
+      },
+      "open": "Dimensionar calhas →"
+    },
+    "audiolab": {
+      "description": "Ajuste o som do player web do Jellyfin com um equalizador de 10 bandas e um limitador de picos. O guia explica como instalar e usar o AudioLab.",
+      "features": {
+        "profiles": {
+          "title": "Perfis de som",
+          "desc": "Escolha entre 28 perfis ou ajuste cada banda de 31 Hz a 16 kHz."
+        },
+        "volume": {
+          "title": "Volume percebido",
+          "desc": "Compare os perfis com compensação de volume e controle de picos."
+        }
+      },
+      "open": "Ver guia de instalação →"
+    },
+    "limpeza": {
+      "description": "Veja quanto espaço os arquivos temporários e logs ocupam antes de apagá-los. Escolha as pastas e agende a limpeza no Windows 10 ou 11 de 64 bits.",
+      "features": {
+        "preview": {
+          "title": "Prévia por pasta",
+          "desc": "Confira a quantidade de arquivos e o espaço ocupado. Desmarque as pastas que quiser manter."
+        },
+        "schedule": {
+          "title": "Limpeza automática",
+          "desc": "A agenda começa com uma limpeza mensal. Você pode mudar o dia, a hora e a frequência ou desativá-la."
+        }
+      },
+      "open": "Ver requisitos e baixar →"
+    },
+    "sitesvendas": {
+      "description": "Crie uma loja online para vender produtos, serviços ou arquivos digitais no Brasil. Organize o catálogo, receba pedidos pelo carrinho e aceite pagamentos via Pix.",
+      "features": {
+        "catalog": {
+          "title": "Catálogo",
+          "desc": "Cadastre itens com preço fixo ou deixe o cliente escolher quanto pagar."
+        },
+        "management": {
+          "title": "Gestão da loja",
+          "desc": "Use o painel para administrar a loja e compartilhe o endereço com os clientes."
+        }
+      },
+      "open": "Criar minha loja →"
     }
   },
   "it-IT": {
     "page": {
       "title": "Sul Progetto",
-      "subtitle": "Portfolio tecnico di app web",
+      "subtitle": "Strumenti e applicazioni",
       "titleFull": "📱 Sul Progetto - Ingegneria NATA"
     },
     "overview": {
       "title": "Panoramica",
-      "description": "Portfolio di strumenti pratici per ingegneria, energia e finanza, con approccio educativo e utilizzo diretto dal browser, senza installazione."
+      "description": "Il progetto riunisce calcolatori utilizzabili nel browser, una guida per regolare l’audio di Jellyfin, un programma per Windows e una piattaforma per creare negozi online."
     },
     "apps": {
       "patentenautica": {
@@ -628,6 +692,10 @@
       "previsao": {
         "name": "Previsioni 7 giorni",
         "desc": "Previsioni meteo a 7 giorni (Open-Meteo) con grafico di temperatura e pioggia"
+      },
+      "sitesvendas": {
+        "name": "Sites Vendas",
+        "desc": "Negozi online per il mercato brasiliano con carrello e Pix, in portoghese"
       }
     },
     "br12c": {
@@ -716,7 +784,11 @@
       "iluminacao": "Calcolatrice Illuminazione",
       "previsao": "Previsioni Meteorologiche",
       "salario": "Calcolatrice Stipendio",
-      "ventilacao": "Ventilazione Naturale"
+      "ventilacao": "Ventilazione Naturale",
+      "calha": "Grondaie NBR 10844 - Acque Meteoriche",
+      "audiolab": "AudioLab per Jellyfin",
+      "limpeza": "Limpeza Windows - App per PC",
+      "sitesvendas": "Sites Vendas - Negozi online (Brasile)"
     },
     "bitola": {
       "description": "Calcola il cavo elettrico corretto per la tua installazione, evitando surriscaldamento e garantendo sicurezza."
@@ -1074,17 +1146,73 @@
         "desc": "Il limite non è quanto piove, è il gelo: il serbatoio va svuotato prima. La stagione segue il periodo vegetativo dello SMHI, quindi la raccolta annua non è raccolta utilizzabile."
       },
       "nota": "Nelle altre app la Svezia cambia solo parametri e norme di riferimento — SS 436 40 00 per i conduttori, SS-EN 12464-1 per l'illuminazione, dati SMHI per il clima."
+    },
+    "calha": {
+      "description": "Dimensiona grondaie, pluviali e collettori secondo la norma brasiliana NBR 10844 e genera una relazione in PDF. Interfaccia in portoghese.",
+      "features": {
+        "simple": {
+          "title": "Modalità semplice",
+          "desc": "Scegli la città e la posizione della grondaia, poi inserisci le misure del tetto."
+        },
+        "advanced": {
+          "title": "Modalità avanzata",
+          "desc": "Raggruppa più grondaie nello stesso progetto e verifica i calcoli."
+        }
+      },
+      "open": "Dimensiona le grondaie →"
+    },
+    "audiolab": {
+      "description": "Regola il suono del lettore web di Jellyfin con un equalizzatore a 10 bande e un limitatore di picco. La guida spiega come installare e usare AudioLab.",
+      "features": {
+        "profiles": {
+          "title": "Profili audio",
+          "desc": "Scegli tra 28 profili o regola le singole bande da 31 Hz a 16 kHz."
+        },
+        "volume": {
+          "title": "Volume percepito",
+          "desc": "Confronta i profili con compensazione del volume e controllo dei picchi."
+        }
+      },
+      "open": "Guida all’installazione →"
+    },
+    "limpeza": {
+      "description": "Verifica quanto spazio occupano file temporanei e log prima di eliminarli. Scegli le cartelle e pianifica la pulizia su Windows 10 o 11 a 64 bit.",
+      "features": {
+        "preview": {
+          "title": "Anteprima per cartella",
+          "desc": "Controlla il numero di file e lo spazio occupato. Deseleziona le cartelle da conservare."
+        },
+        "schedule": {
+          "title": "Pulizia automatica",
+          "desc": "La pulizia è mensile per impostazione predefinita. Puoi cambiare giorno, ora e frequenza o disattivarla."
+        }
+      },
+      "open": "Requisiti e download →"
+    },
+    "sitesvendas": {
+      "description": "Crea un negozio online per vendere prodotti, servizi o file digitali in Brasile, con catalogo, carrello e pagamenti tramite Pix. Sito in portoghese.",
+      "features": {
+        "catalog": {
+          "title": "Catalogo",
+          "desc": "Imposta un prezzo fisso o lascia che il cliente scelga quanto pagare."
+        },
+        "management": {
+          "title": "Gestione del negozio",
+          "desc": "Gestisci il negozio dal pannello di controllo e condividi l’indirizzo con i clienti."
+        }
+      },
+      "open": "Crea il tuo negozio →"
     }
   },
   "sv-SE": {
     "page": {
       "title": "Om projektet",
-      "subtitle": "Teknisk portfölj av webbappar",
+      "subtitle": "Verktyg och appar",
       "titleFull": "📱 Om projektet — Engenharia NATA"
     },
     "overview": {
       "title": "Översikt",
-      "description": "Portfölj av praktiska verktyg för teknik, energi och ekonomi, med pedagogisk ansats och användning direkt i webbläsaren, utan installation."
+      "description": "Här finns kalkylatorer för webbläsaren, en guide till ljudinställningarna i Jellyfin, ett Windowsprogram och en plattform för att skapa nätbutiker."
     },
     "apps": {
       "patentenautica": {
@@ -1166,6 +1294,10 @@
       "previsao": {
         "name": "Prognos 7 dagar",
         "desc": "Sjudagarsprognos (Open-Meteo) med diagram för temperatur, vind i m/s och regn"
+      },
+      "sitesvendas": {
+        "name": "Sites Vendas",
+        "desc": "Nätbutiker på portugisiska med varukorg och Pix för försäljning i Brasilien"
       }
     },
     "br12c": {
@@ -1254,7 +1386,11 @@
       "iluminacao": "Belysningskalkylator",
       "previsao": "Väderprognos",
       "salario": "Lönekalkylator",
-      "ventilacao": "Naturlig ventilation"
+      "ventilacao": "Naturlig ventilation",
+      "calha": "Takrännor NBR 10844 – dagvatten från tak",
+      "audiolab": "AudioLab för Jellyfin",
+      "limpeza": "Limpeza Windows - app för PC",
+      "sitesvendas": "Sites Vendas — nätbutiker (Brasilien)"
     },
     "bitola": {
       "description": "Räknar ut rätt ledararea för din installation, undviker överhettning och ger säkerhet."
@@ -1612,6 +1748,62 @@
         "desc": "Gränsen är inte hur mycket det regnar, det är frosten: tunnan måste tömmas före den. Säsongen följer SMHI:s vegetationsperiod, så årsnederbörd är inte samma sak som användbar uppsamling."
       },
       "nota": "I övriga appar byter Sverige bara parametrar och referensregler — SS 436 40 00 för ledararea, SS-EN 12464-1 för belysning och SMHI:s data för klimat."
+    },
+    "calha": {
+      "description": "Dimensionera takrännor, stuprör och dagvattenledningar enligt den brasilianska standarden NBR 10844 och skapa en PDF-rapport. Gränssnittet är på portugisiska.",
+      "features": {
+        "simple": {
+          "title": "Enkelt läge",
+          "desc": "Välj ort och takrännans placering och ange takets mått."
+        },
+        "advanced": {
+          "title": "Avancerat läge",
+          "desc": "Samla flera takrännor i samma projekt och granska beräkningarna."
+        }
+      },
+      "open": "Dimensionera takrännor →"
+    },
+    "audiolab": {
+      "description": "Justera ljudet i Jellyfins webbspelare med en tiobands equalizer och en toppbegränsare. Guiden visar hur du installerar och använder AudioLab.",
+      "features": {
+        "profiles": {
+          "title": "Ljudprofiler",
+          "desc": "Välj bland 28 profiler eller justera varje band från 31 Hz till 16 kHz."
+        },
+        "volume": {
+          "title": "Upplevd volym",
+          "desc": "Jämför profiler med volymkompensation och begränsning av ljudtoppar."
+        }
+      },
+      "open": "Visa installationsguiden →"
+    },
+    "limpeza": {
+      "description": "Se hur mycket utrymme tillfälliga filer och loggar tar innan du raderar dem. Välj mappar och schemalägg rensningen i 64-bitarsversionen av Windows 10 eller 11.",
+      "features": {
+        "preview": {
+          "title": "Förhandsgranskning",
+          "desc": "Kontrollera antalet filer och utrymmet de tar i varje mapp. Avmarkera mappar du vill behålla."
+        },
+        "schedule": {
+          "title": "Automatisk rensning",
+          "desc": "Rensningen körs en gång i månaden som standard. Du kan ändra dag, tid och intervall eller stänga av den."
+        }
+      },
+      "open": "Visa systemkrav och ladda ner →"
+    },
+    "sitesvendas": {
+      "description": "Skapa en nätbutik för att sälja produkter, tjänster eller digitala filer i Brasilien med katalog, varukorg och betalningar via Pix. Webbplatsen är på portugisiska.",
+      "features": {
+        "catalog": {
+          "title": "Katalog",
+          "desc": "Ange ett fast pris eller låt kunden välja hur mycket den vill betala."
+        },
+        "management": {
+          "title": "Butiksadministration",
+          "desc": "Hantera butiken i kontrollpanelen och dela adressen med kunderna."
+        }
+      },
+      "open": "Skapa min butik →"
     }
   }
 }

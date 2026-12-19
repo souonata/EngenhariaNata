@@ -94,7 +94,7 @@
     <div class="container">
       <header>
         <h1 data-i18n="page.title">📱 Sobre o Projeto</h1>
-        <p class="subtitle" data-i18n="page.subtitle">Portfólio de apps web</p>
+        <p class="subtitle" data-i18n="page.subtitle">Ferramentas e aplicativos</p>
       </header>
 
       <!-- CARTÃO 1: VISÃO GERAL -->
@@ -109,11 +109,7 @@
           <span class="seta-expansao">▼</span>
         </div>
         <div class="card-content conteudo-expansivel">
-          <p data-i18n="overview.description">
-            Portfólio de ferramentas práticas para o dia a dia: calculadoras de
-            engenharia e finanças que você pode usar diretamente no navegador,
-            sem precisar instalar nada.
-          </p>
+          <p data-i18n="overview.description">O projeto reúne calculadoras que funcionam no navegador, um guia para ajustar o áudio do Jellyfin, um programa para Windows e uma plataforma para criar lojas online.</p>
 
           <ul class="tech-list">
             <li>
@@ -249,6 +245,10 @@
                 >Calculadora bilíngue de salário líquido Brasil/Itália com
                 memorial e gráficos</span
               >
+            </li>
+            <li>
+              <strong data-i18n="apps.sitesvendas.name">Sites Vendas</strong> 🛍️ -
+              <span data-i18n="apps.sitesvendas.desc">Lojas online com catálogo, carrinho e Pix para vendas no Brasil</span>
             </li>
             <li>
               <strong data-i18n="apps.ventilacao.name"
@@ -1955,6 +1955,176 @@
                 <span class="stat-label" data-i18n="stat.css">linhas CSS</span>
               </div>
             </div>
+          </div>
+        </div>
+
+        <div class="card highlight card-expansivel" data-app-key="calha">
+          <div class="card-header card-header-clicavel" role="button" aria-expanded="false">
+            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
+              <defs>
+                <linearGradient id="gradient-calha-sobre" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color: #12544a; stop-opacity: 1"></stop>
+                  <stop offset="100%" style="stop-color: #2770a8; stop-opacity: 1"></stop>
+                </linearGradient>
+              </defs>
+              <rect width="60" height="60" rx="12" fill="url(#gradient-calha-sobre)"></rect>
+              <path d="M8 27 L28 12 L48 27" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path>
+              <path d="M38 27 V34 H53 V27" fill="none" stroke="#F5D47B" stroke-width="3.5" stroke-linejoin="round"></path>
+              <path d="M46 34 V51" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path>
+              <path d="M16 36 c-2 3 -2 5 0 6 c2 -1 2 -3 0 -6 z M25 43 c-2 3 -2 5 0 6 c2 -1 2 -3 0 -6 z" fill="#CFE6FF"></path>
+            </svg>
+            <h2 data-i18n="app.calha">Calhas NBR 10844 - Águas Pluviais</h2>
+            <span class="seta-expansao">▼</span>
+          </div>
+          <div class="card-content conteudo-expansivel">
+            <p class="app-description">
+              <strong data-i18n="what.it.does">O que faz:</strong>
+              <span data-i18n="calha.description">Dimensione calhas, condutores e coletores pela NBR 10844. Informe a cidade e as medidas do telhado para começar e gere um relatório em PDF.</span>
+            </p>
+            <div class="features-grid">
+              <div class="feature">
+                <span class="feature-icon" aria-hidden="true">📐</span>
+                <h4 data-i18n="calha.features.simple.title">Modo simples</h4>
+                <p data-i18n="calha.features.simple.desc">Escolha a cidade, indique a posição da calha e informe as medidas do telhado.</p>
+              </div>
+              <div class="feature">
+                <span class="feature-icon" aria-hidden="true">📋</span>
+                <h4 data-i18n="calha.features.advanced.title">Modo avançado</h4>
+                <p data-i18n="calha.features.advanced.desc">Reúna várias calhas no mesmo projeto e confira o memorial de cálculo.</p>
+              </div>
+            </div>
+            <p>
+              <a href="../calha/index.html" data-i18n="calha.open">Dimensionar calhas →</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="card highlight card-expansivel" data-app-key="audiolab">
+          <div class="card-header card-header-clicavel" role="button" aria-expanded="false">
+            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
+              <defs>
+                <linearGradient id="gradient-audiolab-sobre" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color: #7b3fe4; stop-opacity: 1"></stop>
+                  <stop offset="100%" style="stop-color: #00b3a4; stop-opacity: 1"></stop>
+                </linearGradient>
+              </defs>
+              <rect width="60" height="60" rx="12" fill="url(#gradient-audiolab-sobre)"></rect>
+              <text x="30" y="40" font-size="28" text-anchor="middle" fill="#FFFFFF" style="
+                  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+                  font-weight: bold;
+                ">
+                🎛️
+              </text>
+            </svg>
+            <h2 data-i18n="app.audiolab">AudioLab para Jellyfin</h2>
+            <span class="seta-expansao">▼</span>
+          </div>
+          <div class="card-content conteudo-expansivel">
+            <p class="app-description">
+              <strong data-i18n="what.it.does">O que faz:</strong>
+              <span data-i18n="audiolab.description">Ajuste o som do player web do Jellyfin com um equalizador de 10 bandas e um limitador de picos. O guia explica como instalar e usar o AudioLab.</span>
+            </p>
+            <div class="features-grid">
+              <div class="feature">
+                <span class="feature-icon" aria-hidden="true">🎛️</span>
+                <h4 data-i18n="audiolab.features.profiles.title">Perfis de som</h4>
+                <p data-i18n="audiolab.features.profiles.desc">Escolha entre 28 perfis ou ajuste cada banda de 31 Hz a 16 kHz.</p>
+              </div>
+              <div class="feature">
+                <span class="feature-icon" aria-hidden="true">🔊</span>
+                <h4 data-i18n="audiolab.features.volume.title">Volume percebido</h4>
+                <p data-i18n="audiolab.features.volume.desc">Compare os perfis com compensação de volume e controle de picos.</p>
+              </div>
+            </div>
+            <p>
+              <a href="../audiolab/audiolab.html" data-i18n="audiolab.open">Ver guia de instalação →</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="card highlight card-expansivel" data-app-key="limpeza">
+          <div class="card-header card-header-clicavel" role="button" aria-expanded="false">
+            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
+              <defs>
+                <linearGradient id="gradient-limpeza-sobre" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color: #6a9580; stop-opacity: 1"></stop>
+                  <stop offset="100%" style="stop-color: #3e6051; stop-opacity: 1"></stop>
+                </linearGradient>
+              </defs>
+              <rect width="60" height="60" rx="12" fill="url(#gradient-limpeza-sobre)"></rect>
+              <text x="30" y="40" font-size="28" text-anchor="middle" fill="#FFFFFF" style="
+                  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+                  font-weight: bold;
+                ">
+                🧹
+              </text>
+            </svg>
+            <h2 data-i18n="app.limpeza">Limpeza Windows - App para PC</h2>
+            <span class="seta-expansao">▼</span>
+          </div>
+          <div class="card-content conteudo-expansivel">
+            <p class="app-description">
+              <strong data-i18n="what.it.does">O que faz:</strong>
+              <span data-i18n="limpeza.description">Veja quanto espaço os arquivos temporários e logs ocupam antes de apagá-los. Escolha as pastas e agende a limpeza no Windows 10 ou 11 de 64 bits.</span>
+            </p>
+            <div class="features-grid">
+              <div class="feature">
+                <span class="feature-icon" aria-hidden="true">📁</span>
+                <h4 data-i18n="limpeza.features.preview.title">Prévia por pasta</h4>
+                <p data-i18n="limpeza.features.preview.desc">Confira a quantidade de arquivos e o espaço ocupado. Desmarque as pastas que quiser manter.</p>
+              </div>
+              <div class="feature">
+                <span class="feature-icon" aria-hidden="true">📅</span>
+                <h4 data-i18n="limpeza.features.schedule.title">Limpeza automática</h4>
+                <p data-i18n="limpeza.features.schedule.desc">A agenda começa com uma limpeza mensal. Você pode mudar o dia, a hora e a frequência ou desativá-la.</p>
+              </div>
+            </div>
+            <p>
+              <a href="../limpeza/limpeza.html" data-i18n="limpeza.open">Ver requisitos e baixar →</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="card highlight card-expansivel" data-app-key="sitesvendas">
+          <div class="card-header card-header-clicavel" role="button" aria-expanded="false">
+            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
+              <defs>
+                <linearGradient id="gradient-sitesvendas-sobre" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color: #6b4d38; stop-opacity: 1"></stop>
+                  <stop offset="100%" style="stop-color: #b8925a; stop-opacity: 1"></stop>
+                </linearGradient>
+              </defs>
+              <rect width="60" height="60" rx="12" fill="url(#gradient-sitesvendas-sobre)"></rect>
+              <path d="M12 14 H21 V23 a4.5 4.5 0 0 1 -9 0 Z M30 14 H39 V23 a4.5 4.5 0 0 1 -9 0 Z" fill="#FFFFFF"></path>
+              <path d="M21 14 H30 V23 a4.5 4.5 0 0 1 -9 0 Z M39 14 H48 V23 a4.5 4.5 0 0 1 -9 0 Z" fill="#F5D47B"></path>
+              <path d="M15 29 V46 H45 V29" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"></path>
+              <rect x="25.5" y="34" width="9" height="12" rx="1" fill="#F5D47B"></rect>
+              <rect x="18.5" y="32" width="5" height="5" rx="0.8" fill="#FFFFFF"></rect>
+              <rect x="36.5" y="32" width="5" height="5" rx="0.8" fill="#FFFFFF"></rect>
+            </svg>
+            <h2 data-i18n="app.sitesvendas">Sites Vendas - Sua loja online</h2>
+            <span class="seta-expansao">▼</span>
+          </div>
+          <div class="card-content conteudo-expansivel">
+            <p class="app-description">
+              <strong data-i18n="what.it.does">O que faz:</strong>
+              <span data-i18n="sitesvendas.description">Crie uma loja online para vender produtos, serviços ou arquivos digitais no Brasil. Organize o catálogo, receba pedidos pelo carrinho e aceite pagamentos via Pix.</span>
+            </p>
+            <div class="features-grid">
+              <div class="feature">
+                <span class="feature-icon" aria-hidden="true">🛒</span>
+                <h4 data-i18n="sitesvendas.features.catalog.title">Catálogo</h4>
+                <p data-i18n="sitesvendas.features.catalog.desc">Cadastre itens com preço fixo ou deixe o cliente escolher quanto pagar.</p>
+              </div>
+              <div class="feature">
+                <span class="feature-icon" aria-hidden="true">🏪</span>
+                <h4 data-i18n="sitesvendas.features.management.title">Gestão da loja</h4>
+                <p data-i18n="sitesvendas.features.management.desc">Use o painel para administrar a loja e compartilhe o endereço com os clientes.</p>
+              </div>
+            </div>
+            <p>
+              <a href="https://sites.engnata.eu/" data-i18n="sitesvendas.open">Criar minha loja →</a>
+            </p>
           </div>
         </div>
 

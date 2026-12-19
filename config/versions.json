@@ -1,5 +1,5 @@
 {
-  "index": "2.1.4",
+  "index": "2.1.5",
   "bombaagua": "2.0.0",
   "iluminacao": "2.0.0",
   "ventilacao": "2.0.0",
@@ -15,9 +15,9 @@
   "bugs": "2.0.0",
   "audiolab": "1.0.0",
   "limpeza": "3.1.2",
-  "sobre": "2.1.0",
+  "sobre": "2.2.0",
   "previsao": "3.0.0",
-  "lastUpdate": "2026-11-01T00:00:00.000Z",
+  "lastUpdate": "2026-12-19T00:00:00.000Z",
   "br12c": "2.0.0",
   "patentenautica": "3.9.2",
   "pintor": "0.7.11",
