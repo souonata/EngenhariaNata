@@ -168,6 +168,13 @@ npm run build          # build de produção (gera local/dist)
 
 _Última atualização: 2026-12-19_
 
+- **Portal 2.1.6 e Sobre 2.2.1** (branch `codex/revisao-cards-publicos`) revisam os
+  demais cards públicos em PT, IT e SV. O teste em `src/catalogo.test.js` confere a mesma
+  descrição na home e no card expansível em cada idioma, o resumo da visão geral e o
+  texto inicial em português nas duas páginas. A Fazenda usa PT e IT. O bolån pode ser
+  selecionado nos três idiomas. Para conferir a publicação, compare os textos renderizados
+  das duas páginas com os JSON em `src/i18n/` nos três idiomas.
+
 - **Portal 2.1.5 e Sobre 2.2.0** incluem Calhas, AudioLab, Limpeza Windows e Sites Vendas
   nos cards expansíveis do Sobre. A home já tinha os quatro cards e ganhou descrições
   revisadas. `src/catalogo.test.js` compara os atalhos públicos com os cards e a visão geral.
