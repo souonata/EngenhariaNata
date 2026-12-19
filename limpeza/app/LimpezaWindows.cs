@@ -27,7 +27,7 @@
 //    6. Agenda      cria a limpeza automática no Agendador de Tarefas do Windows.
 //    7. Instalador  instala e desinstala o programa.
 //    8. Tema        cores do modo claro e do modo escuro.
-//    9. SobreForm e MainForm   as janelas que o usuário vê.
+//    9. SobreForm, SeletorIdioma e MainForm   as janelas que o usuário vê.
 //   10. Programa    o ponto de partida: decide o que fazer quando o .exe é aberto.
 //
 //  Dica: para entender o que o programa APAGA, vá direto à parte 4 (Motor), em "Alvos".
@@ -58,8 +58,8 @@ using Microsoft.Win32;
 [assembly: AssemblyCompany("Engenharia NATA (engnata.eu)")]
 [assembly: AssemblyProduct("Limpeza Windows")]
 [assembly: AssemblyCopyright("© 2026 Engenharia NATA - engnata.eu")]
-[assembly: AssemblyVersion("3.0.0.0")]
-[assembly: AssemblyFileVersion("3.0.0.0")]
+[assembly: AssemblyVersion("3.1.0.0")]
+[assembly: AssemblyFileVersion("3.1.0.0")]
 
 namespace EngNata.LimpezaWindows
 {
@@ -69,7 +69,7 @@ namespace EngNata.LimpezaWindows
     static class Info
     {
         public const string Nome = "Limpeza Windows";
-        public const string Versao = "3.0.0";
+        public const string Versao = "3.1.0";
         public const string Tarefa = "Limpeza Windows";
         public const string Autor = "Engenharia NATA (engnata.eu)";
         public const string Site = "https://www.engnata.eu";
@@ -1048,6 +1048,9 @@ namespace EngNata.LimpezaWindows
         // já não existir, os outros ainda assim são removidos.
         static void Tentar(Action a) { try { a(); } catch { } }
 
+        // Idioma escolhido na janela das bandeiras (0 = nenhum: instalação silenciosa).
+        public static int IdiomaEscolhido;
+
         // Remove a instalação antiga, de quando o aplicativo se chamava "Limpeza Semanal".
         static void RemoverVersaoAntiga()
         {
@@ -1105,6 +1108,8 @@ namespace EngNata.LimpezaWindows
                 }
 
                 Config c = Config.Carregar();   // mantém as preferências se já existirem
+                // O idioma escolhido na janela das bandeiras vira o idioma do programa instalado.
+                if (IdiomaEscolhido > 0) c.Idioma = IdiomaEscolhido;
                 c.Salvar();
                 Agenda.Aplicar(c);
 
@@ -1332,6 +1337,127 @@ namespace EngNata.LimpezaWindows
             LinkLabel l = new LinkLabel { Text = texto, Location = new Point(21, y), AutoSize = true };
             l.LinkClicked += delegate { Info.Abrir(destino); };
             Controls.Add(l);
+        }
+    }
+
+    // ------------------------------------------------------------------ 9a-2. Janela de escolha do idioma
+    // A primeira janela que o instalador mostra: três botões, cada um com uma bandeira.
+    // Como ainda não se sabe que língua a pessoa fala, o convite aparece nas três de uma vez.
+    // O idioma escolhido vale para as mensagens da instalação e fica gravado como o idioma
+    // do programa instalado (pode ser trocado depois, no rodapé da janela principal).
+    class SeletorIdioma : Form
+    {
+        public int Idioma;          // a resposta: 1 português, 2 italiano, 3 sueco; 0 = fechou sem escolher
+        string capturaTela;         // uso interno (testes)
+
+        public SeletorIdioma(Icon icone, string capturaTela)
+        {
+            this.capturaTela = capturaTela;
+            Tema.Definir(Config.Carregar().Tema);
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            Text = Info.Nome + " - engnata.eu";
+            Font = new Font("Segoe UI", 9F);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false; MinimizeBox = false;
+            StartPosition = FormStartPosition.CenterScreen;
+            ClientSize = new Size(500, 262);
+            if (icone != null) Icon = icone;
+
+            Panel topo = new Panel { Location = new Point(0, 0), Size = new Size(500, 66), BackColor = Info.Verde, Tag = "topo" };
+            if (icone != null)
+                topo.Controls.Add(new PictureBox { Image = new Icon(icone, 48, 48).ToBitmap(), Location = new Point(16, 11), Size = new Size(44, 44), SizeMode = PictureBoxSizeMode.Zoom });
+            topo.Controls.Add(new Label { Text = Info.Nome, ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 16F), Location = new Point(70, 6), AutoSize = true });
+            topo.Controls.Add(new Label { Text = "engnata.eu", ForeColor = Color.FromArgb(225, 238, 231), Location = new Point(73, 39), AutoSize = true });
+            Controls.Add(topo);
+
+            Controls.Add(new Label { Text = "Escolha o idioma   •   Scegli la lingua   •   Välj språk", Location = new Point(0, 80),
+                Size = new Size(500, 22), TextAlign = ContentAlignment.MiddleCenter, Font = new Font("Segoe UI Semibold", 10F) });
+
+            // O tamanho da bandeira acompanha a ampliação da tela (100%, 125%, 150%...).
+            float e;
+            using (Graphics g = CreateGraphics()) e = g.DpiX / 96F;
+            string[] nomes = { "Português", "Italiano", "Svenska" };
+            for (int i = 0; i < 3; i++)
+            {
+                int qual = i + 1;
+                Button b = new Button { Text = nomes[i], Location = new Point(22 + i * 158, 114), Size = new Size(140, 126),
+                    Image = Bandeira(qual, (int)(96 * e), (int)(64 * e)), TextImageRelation = TextImageRelation.ImageAboveText,
+                    Font = new Font("Segoe UI Semibold", 10F) };
+                b.Click += delegate { Idioma = qual; DialogResult = DialogResult.OK; Close(); };
+                Controls.Add(b);
+                // Já deixa em destaque o idioma do Windows: basta apertar Enter.
+                if (qual == L.Idioma) { ActiveControl = b; AcceptButton = b; }
+            }
+            Tema.Aplicar(this);
+
+            if (capturaTela != null) Shown += delegate
+            {
+                try
+                {
+                    TopMost = true; Activate(); Refresh(); Application.DoEvents();
+                    Thread.Sleep(700); Application.DoEvents();
+                    using (Bitmap bmp = new Bitmap(Width, Height))
+                    {
+                        using (Graphics g = Graphics.FromImage(bmp)) g.CopyFromScreen(Location, Point.Empty, Size);
+                        bmp.Save(this.capturaTela, System.Drawing.Imaging.ImageFormat.Png);
+                    }
+                }
+                catch { }
+                Close();
+            };
+        }
+
+        // Desenha a bandeira com retângulos e formas simples, em vez de guardar três imagens
+        // dentro do programa. qual: 1 Brasil, 2 Itália, 3 Suécia. w e h são largura e altura.
+        static Bitmap Bandeira(int qual, int w, int h)
+        {
+            Bitmap bmp = new Bitmap(w, h);
+            using (Graphics g = Graphics.FromImage(bmp))
+            {
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                if (qual == 2)
+                {
+                    // Itália: três faixas verticais iguais (verde, branca, vermelha).
+                    float t = w / 3F;
+                    using (SolidBrush p = new SolidBrush(Color.FromArgb(0, 146, 70))) g.FillRectangle(p, 0, 0, t + 1, h);
+                    g.FillRectangle(Brushes.White, t, 0, t + 1, h);
+                    using (SolidBrush p = new SolidBrush(Color.FromArgb(206, 43, 55))) g.FillRectangle(p, 2 * t, 0, t + 1, h);
+                }
+                else if (qual == 3)
+                {
+                    // Suécia: fundo azul e cruz amarela deslocada para a esquerda.
+                    using (SolidBrush p = new SolidBrush(Color.FromArgb(0, 106, 167))) g.FillRectangle(p, 0, 0, w, h);
+                    using (SolidBrush p = new SolidBrush(Color.FromArgb(254, 204, 0)))
+                    {
+                        g.FillRectangle(p, w * 5 / 16F, 0, w * 2 / 16F, h);
+                        g.FillRectangle(p, 0, h * 4 / 10F, w, h * 2 / 10F);
+                    }
+                }
+                else
+                {
+                    // Brasil: fundo verde, losango amarelo, círculo azul e a faixa branca.
+                    using (SolidBrush p = new SolidBrush(Color.FromArgb(0, 156, 59))) g.FillRectangle(p, 0, 0, w, h);
+                    float mx = w * 0.085F, my = h * 0.12F;
+                    using (SolidBrush p = new SolidBrush(Color.FromArgb(255, 223, 0)))
+                        g.FillPolygon(p, new[] { new PointF(mx, h / 2F), new PointF(w / 2F, my), new PointF(w - mx, h / 2F), new PointF(w / 2F, h - my) });
+                    float r = h * 0.25F;
+                    RectangleF circulo = new RectangleF(w / 2F - r, h / 2F - r, 2 * r, 2 * r);
+                    using (SolidBrush p = new SolidBrush(Color.FromArgb(0, 39, 118))) g.FillEllipse(p, circulo);
+                    // A faixa é um arco de um círculo maior, desenhado só dentro do círculo azul.
+                    using (System.Drawing.Drawing2D.GraphicsPath recorte = new System.Drawing.Drawing2D.GraphicsPath())
+                    {
+                        recorte.AddEllipse(circulo);
+                        g.SetClip(recorte);
+                        using (Pen caneta = new Pen(Color.White, Math.Max(2F, h * 0.055F)))
+                            g.DrawArc(caneta, w / 2F - r * 2.1F, h / 2F - r * 0.35F, r * 4.2F, r * 4.2F, 200, 140);
+                        g.ResetClip();
+                    }
+                }
+                // Contorno fino, para a faixa branca não sumir no fundo claro.
+                using (Pen borda = new Pen(Color.FromArgb(90, 0, 0, 0))) g.DrawRectangle(borda, 0, 0, w - 1, h - 1);
+            }
+            return bmp;
         }
     }
 
@@ -1970,9 +2096,31 @@ namespace EngNata.LimpezaWindows
             if (i >= 0 && i + 1 < args.Length) captura = args[i + 1];
 
             bool instalado = string.Equals(Path.GetFullPath(Application.ExecutablePath), Path.GetFullPath(Info.ExeInstalado), StringComparison.OrdinalIgnoreCase);
+            // Uso interno (testes): mostra só a janela de idioma e salva uma imagem dela.
+            if (tem("/seletor") && captura != null)
+            {
+                Icon ic = null;
+                try { ic = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
+                using (SeletorIdioma s = new SeletorIdioma(ic, captura)) s.ShowDialog();
+                return 0;
+            }
+
             if (!instalado && captura == null && !tem("/gui"))
             {
                 // Executado fora da pasta de instalação: funciona como instalador.
+                // Primeiro passo: a janela das bandeiras. Fechar a janela sem escolher cancela
+                // a instalação. O idioma escolhido passa a valer já na pergunta seguinte.
+                if (L.Forcado == 0)
+                {
+                    Icon ic = null;
+                    try { ic = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
+                    using (SeletorIdioma s = new SeletorIdioma(ic, null))
+                    {
+                        if (s.ShowDialog() != DialogResult.OK || s.Idioma == 0) return 0;
+                        L.Definir(s.Idioma);
+                        Instalador.IdiomaEscolhido = s.Idioma;
+                    }
+                }
                 DialogResult r = MessageBox.Show(
                     L.F("Instalar o {0} {1} neste computador?\n\n• Atalho no menu Iniciar\n• Limpeza automática mensal (pode ser alterada no aplicativo)\n• Desinstalação pelo Painel de Controle\n\nCriado por engnata.eu - Engenharia NATA", Info.Nome, Info.Versao),
                     L.F("Instalar {0}", Info.Nome), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
