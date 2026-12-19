@@ -19,7 +19,7 @@ Portfólio **estático** de apps web educativos (engenharia, energia, utilidades
   `https://souonata.github.io/EngenhariaNata/` redirecionam pra cá). Ver seção 4 (Deploy).
 - **Domínios de app são subdomínios diretos**, ex.: `https://sites.engnata.eu` (sem `www.`; `www.<app>...` **não resolve** no DNS).
 - **Sites Vendas** (construtor de lojas) é outro site standalone: `https://sites.engnata.eu`, só em
-  pt-BR, código no repo `SiteVendaTemplate`. Aqui ficam apenas o ícone e o card do catálogo.
+  pt-BR, código no repo `SiteVendaTemplate`. Aqui ficam o ícone e os cards da home e do Sobre.
 
 ## 2. Estrutura
 
@@ -166,7 +166,11 @@ npm run build          # build de produção (gera local/dist)
 - **Portal 2.1.4 (2026-12-09)** mantém Casa Suíça, Livecost Swiss e Solution Atlas ocultos
   na grade, inclusive após os toques no dock. Troque `hidden` por `data-app-secreto` para reativar um atalho.
 
-_Última atualização: 2026-12-18_
+_Última atualização: 2026-12-19_
+
+- **Portal 2.1.5 e Sobre 2.2.0** incluem Calhas, AudioLab, Limpeza Windows e Sites Vendas
+  nos cards expansíveis do Sobre. A home já tinha os quatro cards e ganhou descrições
+  revisadas. `src/catalogo.test.js` compara os atalhos públicos com os cards e a visão geral.
 
 - **FAVICON POR APP (branch `feat/favicon-por-app`, 2026-12-18):** cada pasta de app tem o
   próprio `<app>/favicon.svg`, cópia do ícone do catálogo (`index.html`); as páginas apontam para
@@ -237,7 +241,7 @@ _Última atualização: 2026-12-18_
 - **SITES VENDAS NO CATÁLOGO (branch `feat/app-sites-vendas`, 2026-09-27):** ícone e card
   "Sites Vendas" abrem o construtor de lojas em `https://sites.engnata.eu/` na mesma aba. É site
   standalone, só em pt-BR, com código no repo `SiteVendaTemplate`: aqui não há pasta, página
-  interna, entrada no `sobre`, sitemap nem versão (sem etiqueta `V.` no ícone). O
+  interna, sitemap nem versão (sem etiqueta `V.` no ícone). O
   card tem texto nos três idiomas porque o validador de paridade exige; em IT/SV ele avisa que é
   para vender no Brasil e que o site é em português. Ícone: vitrine de toldo listrado nas cores da
   plataforma.
