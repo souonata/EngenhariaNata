@@ -168,6 +168,14 @@ npm run build          # build de produção (gera local/dist)
 
 _Última atualização: 2026-12-18_
 
+- **FAVICON POR APP (branch `feat/favicon-por-app`, 2026-12-18):** cada pasta de app tem o
+  próprio `<app>/favicon.svg`, cópia do ícone do catálogo (`index.html`); as páginas apontam para
+  `href="favicon.svg"` em vez do escudo `../favicon.svg` (que continua na home). A Previsão não
+  tinha favicon e ganhou. O Pintor, cujo ícone do catálogo é CSS, ganhou um SVG equivalente.
+  Cache do SW do br12c subiu para `br12c-guide-v7`. **App novo:** copie o SVG do card para
+  `<app>/favicon.svg`. **Pendente:** `npm run build` não rodado (sem Node neste PC); conferir
+  no build que o Vite emite os `favicon.svg` dos apps do bundle.
+
 - **LIMPEZA WINDOWS 3.1.0 (publicado em 2026-12-18; a 3.1.0 acrescenta ao instalador a janela inicial de escolha de idioma, com as três bandeiras desenhadas em código, e grava o idioma escolhido como o do programa):** primeiro
   app do portfólio que é um **programa para Windows**, não uma página de cálculo. `limpeza/` tem a
   página informativa trilíngue (`limpeza.html` + `src/i18n/limpeza.json`, mesmo molde do
