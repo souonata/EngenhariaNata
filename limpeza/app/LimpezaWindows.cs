@@ -58,8 +58,8 @@ using Microsoft.Win32;
 [assembly: AssemblyCompany("Engenharia NATA (engnata.eu)")]
 [assembly: AssemblyProduct("Limpeza Windows")]
 [assembly: AssemblyCopyright("© 2026 Engenharia NATA - engnata.eu")]
-[assembly: AssemblyVersion("3.1.0.0")]
-[assembly: AssemblyFileVersion("3.1.0.0")]
+[assembly: AssemblyVersion("3.1.1.0")]
+[assembly: AssemblyFileVersion("3.1.1.0")]
 
 namespace EngNata.LimpezaWindows
 {
@@ -69,7 +69,7 @@ namespace EngNata.LimpezaWindows
     static class Info
     {
         public const string Nome = "Limpeza Windows";
-        public const string Versao = "3.1.0";
+        public const string Versao = "3.1.1";
         public const string Tarefa = "Limpeza Windows";
         public const string Autor = "Engenharia NATA (engnata.eu)";
         public const string Site = "https://www.engnata.eu";
@@ -1814,7 +1814,12 @@ namespace EngNata.LimpezaWindows
         {
             ocupado = sim;
             barra.Visible = sim;
-            btnAnalisar.Enabled = btnLimpar.Enabled = btnDefrag.Enabled = chkTudo.Enabled = cboIdioma.Enabled = !sim;
+            btnAnalisar.Enabled = btnLimpar.Enabled = btnDefrag.Enabled = cboIdioma.Enabled = !sim;
+            // A opção não recomendada não é "desativada" (Enabled) como os botões: o Windows
+            // desenha o texto de uma caixa desativada num cinza em relevo que fica ilegível no
+            // tema escuro. Em vez disso ela continua com a cor de alerta e só deixa de reagir
+            // ao clique (AutoCheck) enquanto houver uma limpeza em andamento.
+            chkTudo.AutoCheck = !sim;
             lblStatus.Text = texto;
         }
 
@@ -1863,7 +1868,12 @@ namespace EngNata.LimpezaWindows
                     Ocupar(false, "");
                     AtualizarTotal();
                     AtualizarDiscos();
-                    if (capturaTela != null) Capturar();
+                    if (capturaTela != null)
+                    {
+                        // Uso interno (testes): captura a janela como ela fica durante uma limpeza.
+                        if (Environment.GetCommandLineArgs().Contains("/ocupado")) Ocupar(true, "...");
+                        Capturar();
+                    }
                 });
             });
         }
