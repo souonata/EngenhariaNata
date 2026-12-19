@@ -61,7 +61,8 @@
         </header>
 
         <!-- 1. Download -->
-        <!-- O instalador é gerado por limpeza/app/build.ps1 e fica em public/limpeza.
+        <!-- O instalador é gerado pelo build.ps1 do repositório souonata/LimpezaWindows e
+             copiado para public/limpeza.
              A versão, o tamanho e o SHA-256 escritos neste card são atualizados à mão a cada
              versão nova; o teste limpeza/instalador.test.js confere se batem com o arquivo.
              No link, o atributo download faz o navegador baixar o arquivo em vez de abri-lo. -->
@@ -125,7 +126,7 @@
         <!-- 3. Pasta por pasta -->
         <!-- Cada ficha (article) segue o mesmo molde: nome, endereço da pasta, para que o
              Windows a usa e o que o programa remove. Os prazos em dias citados aqui têm de
-             ser os mesmos da lista "Alvos" em limpeza/app/LimpezaWindows.cs.
+             ser os mesmos da lista "Alvos" em LimpezaWindows.cs, no repositório souonata/LimpezaWindows.
              Nos endereços, os códigos que começam com "e comercial" e terminam em ponto e
              vírgula são o jeito de escrever, em HTML, os sinais de menor e maior e um
              espaço que não quebra a linha. -->
@@ -236,14 +237,17 @@
         </section>
 
         <!-- 8. Código -->
-        <!-- Dois links com aparência de botão. O primeiro abre o GitHub em outra aba
+        <!-- Três links com aparência de botão. Os dois primeiros abrem o GitHub em outra aba
              (target="_blank"); rel="noopener noreferrer" impede a página aberta de
-             mexer nesta. O segundo leva à página de relato de problemas do próprio site. -->
+             mexer nesta. O segundo leva à política de assinatura de código (o nome em
+             inglês, "Code signing policy", é exigido pela SignPath, que assina o
+             instalador). O terceiro leva à página de relato de problemas do próprio site. -->
         <section class="card">
             <h2 data-i18n="codigo.titulo">🔗 Código</h2>
-            <p data-i18n="codigo.texto">O código-fonte e o script que gera o instalador ficam no repositório do Engenharia NATA, na pasta limpeza/app.</p>
+            <p data-i18n="codigo.texto">O código-fonte e o script que gera o instalador ficam no repositório LimpezaWindows, no GitHub, com licença MIT de código aberto.</p>
             <div class="lw-links-botoes">
-                <a class="lw-btn" href="https://github.com/souonata/EngenhariaNata/tree/main/limpeza/app" target="_blank" rel="noopener noreferrer" data-i18n="codigo.repo">Ver o código no GitHub</a>
+                <a class="lw-btn" href="https://github.com/souonata/LimpezaWindows" target="_blank" rel="noopener noreferrer" data-i18n="codigo.repo">Ver o código no GitHub</a>
+                <a class="lw-btn lw-btn-sec" href="https://github.com/souonata/LimpezaWindows#code-signing-policy" target="_blank" rel="noopener noreferrer" data-i18n="codigo.politica">Política de assinatura (Code signing policy)</a>
                 <a class="lw-btn lw-btn-sec" href="../bugs/bugs.html" data-i18n="codigo.bug">Relatar um problema</a>
             </div>
         </section>
