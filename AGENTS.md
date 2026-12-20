@@ -166,7 +166,7 @@ npm run build          # build de produção (gera local/dist)
 - **Portal 2.1.4 (2026-12-09)** mantém Casa Suíça, Livecost Swiss e Solution Atlas ocultos
   na grade, inclusive após os toques no dock. Troque `hidden` por `data-app-secreto` para reativar um atalho.
 
-_Última atualização: 2026-12-19_
+_Última atualização: 2026-12-20_
 
 - **Portal 2.1.6 e Sobre 2.2.1** (branch `codex/revisao-cards-publicos`) revisam os
   demais cards públicos em PT, IT e SV. O teste em `src/catalogo.test.js` confere a mesma
@@ -237,6 +237,12 @@ _Última atualização: 2026-12-19_
 - **Custo de Vida suíço 1.1.1 (2026-12-07):** ação na aba Premissas para aplicar
   CHF 2.500 de aluguel base a um orçamento salvo, com recálculo de totais e projeções.
   Os CHF 250 de encargos continuam em campo próprio. Coberto pelo teste do painel.
+- **Custo de Vida suíço 1.1.2 (2026-12-20):** o painel parte de um cenário genérico e
+  ajustável: dois adultos com ou sem um filho, comparação salarial em CHF 70k, 100k e 130k e
+  meta de economia de €1.000/mês. Os testes do painel conferem esse cenário e exigem que
+  `src/i18n/livecostswiss-dashboard.json` tenha só os textos do template e os rótulos gerados
+  pelo script. Valores salvos em `livecost-swiss-v1` para linhas de despesa que saíram do
+  template deixam de ser lidos; o restante do orçamento salvo continua valendo.
 
 - **Diário Lichia Bonsai (2026-12-02):** registro em PT e IT da mudança da muda para Turate em
   27/10/2026 e da instalação dentro de casa sob a lâmpada de cultivo. A galeria usa três WebP das
