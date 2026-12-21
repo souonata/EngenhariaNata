@@ -29,13 +29,13 @@ test('dashboard renders costs, pie and salary scenarios without remote dependenc
     assert.equal(doc.getElementById('kb-rent').value, '2500');
     assert.equal(amount(doc.querySelector('#kb-cost-table td')), 2500);
     assert.match(doc.getElementById('kb-net').textContent, /6.689/);
-    assert.match(doc.getElementById('kb-cost-total').textContent, /5.846/);
-    assert.ok(doc.querySelectorAll('#kb-cost-table tr').length >= 20);
+    assert.match(doc.getElementById('kb-cost-total').textContent, /5.666/);
+    assert.equal(doc.querySelectorAll('#kb-cost-table tr').length, 18);
     assert.match(doc.getElementById('kb-pie').getAttribute('aria-label'), /Abitazione/);
     assert.ok(doc.getElementById('kb-legend').children.length >= 6);
     assert.equal(doc.querySelectorAll('script[src]').length, 0);
-    change(w, 'kb-salary', '80000');
-    assert.match(doc.getElementById('kb-net').textContent, /5.456/);
+    change(w, 'kb-salary', '70000');
+    assert.match(doc.getElementById('kb-net').textContent, /4.831/);
     assert.match(doc.getElementById('kb-save').textContent, /-/);
     dom.window.close();
 });
@@ -54,7 +54,7 @@ test('theme, rent, family and custom costs survive reopening without touching Ca
     assert.equal(d.getElementById('kb-rent').value, '2100');
     assert.equal(d.getElementById('kb-child').value, '1');
     assert.equal(d.querySelector('[data-expense="Waste bags / fees"]').value, '42');
-    assert.match(d.getElementById('kb-cost-table').textContent, /Assicurazione sanitaria neonato/);
+    assert.match(d.getElementById('kb-cost-table').textContent, /Assicurazione sanitaria bambino/);
     change(reopened.window, 'kb-theme', 'light', 'change');
     assert.equal(d.documentElement.dataset.kbTheme, 'light');
     change(reopened.window, 'kb-theme', 'auto', 'change');
@@ -158,9 +158,9 @@ test('all dashboard text has PT/IT/SV translations and switching preserves value
     change(w, 'kb-rent', '2200');
     change(w, 'kb-child', '1');
     const expected = {
-        'pt-BR': ['Custos mensais', 'Seguro-saúde do bebê', 'Líquido estimado'],
+        'pt-BR': ['Custos mensais', 'Seguro-saúde da criança', 'Líquido estimado'],
         'sv-SE': ['Månadskostnader', 'Barnets sjukförsäkring', 'Beräknat netto'],
-        'it-IT': ['Costi mensili', 'Assicurazione sanitaria neonato', 'Netto stimato']
+        'it-IT': ['Costi mensili', 'Assicurazione sanitaria bambino', 'Netto stimato']
     };
     for (const [locale, words] of Object.entries(expected)) {
         const saved = w.localStorage.getItem('livecost-swiss-v1');
@@ -174,7 +174,7 @@ test('all dashboard text has PT/IT/SV translations and switching preserves value
         assert.equal(doc.getElementById('kb-rent').value, '2200');
         assert.equal(doc.getElementById('kb-child').value, '1');
         assert.equal(w.localStorage.getItem('livecost-swiss-v1'), saved);
-        change(w, 'kb-salary', '90000');
+        change(w, 'kb-salary', '130000');
         assert.ok(doc.getElementById('kb-compare').textContent.includes(words[2]));
     }
     w.dispatchEvent(new w.MessageEvent('message', {
@@ -182,6 +182,94 @@ test('all dashboard text has PT/IT/SV translations and switching preserves value
     }));
     assert.equal(doc.documentElement.lang, 'it-IT');
     dom.window.close();
+});
+
+// Cenário padrão do painel, descrito pelo que ele contém. Os rótulos que o script do template
+// gera em tempo de execução (linhas de custo, grupos do gráfico, comparação e meta) não estão
+// no HTML estático, por isso ficam listados aqui, ao lado das linhas de despesa editáveis.
+const despesasPadrao = [
+    'Service charges / heating / water',
+    'Electricity',
+    'Health insurance · two adults',
+    'Groceries / household consumables',
+    'Internet / two mobiles',
+    'Public transport / bicycle upkeep',
+    'Medical / dental reserve',
+    'Restaurants / leisure',
+    'Clothes / personal / replacements',
+    'Household insurance / liability',
+    'Broadcasting fee / Serafe',
+    'German lessons / other provision',
+    'Car ownership · zero initially',
+    'Waste bags / fees',
+    'Banking / currency exchange',
+    'Service-charge adjustment reserve'
+];
+const rotulosGerados = [
+    'Base rent',
+    'Travel provision',
+    'Child health insurance',
+    'Child supplies / food / clothing',
+    'Housing / utilities',
+    'Health / insurance',
+    'Food / daily life',
+    'Transport / banking',
+    'Travel',
+    'Child supplies',
+    'Learning / leisure',
+    'Total',
+    'Monthly costs total CHF',
+    'Above target by €',
+    'Below target by €',
+    ' / month',
+    'Estimated net',
+    'Expenses including rent',
+    'Retained savings · EUR',
+    'Ordinary-month net · CHF'
+];
+
+test('cenário padrão: entradas, domicílio, comparação salarial e despesas editáveis', () => {
+    const modelo = new JSDOM(template), m = modelo.window.document;
+    assert.deepEqual(
+        [...m.querySelectorAll('#kb-child option')].map(opcao => opcao.textContent),
+        ['Two adults · no children', 'Two adults · one child']
+    );
+    assert.deepEqual(
+        [...m.getElementById('kb-compare').closest('table').querySelectorAll('thead th')].map(th => th.textContent),
+        ['Salary comparison · CHF/month', 'CHF 70k', 'CHF 100k', 'CHF 130k']
+    );
+    modelo.window.close();
+    const dom = dashboard(), doc = dom.window.document;
+    const entradas = {};
+    for (const campo of ['salary', 'rent', 'child', 'fx', 'target', 'travel']) {
+        entradas[campo] = doc.getElementById('kb-' + campo).value;
+    }
+    assert.deepEqual(entradas, { salary: '100000', rent: '2500', child: '0', fx: '0.93', target: '1000', travel: '3500' });
+    // A meta padrão também entra no cálculo: €1.099 de economia ficam €99 acima dela.
+    assert.equal(amount(doc.getElementById('kb-save')), 1099);
+    assert.equal(amount(doc.getElementById('kb-goal')), 99);
+    // O líquido de cada coluna corresponde ao salário do cabeçalho (70k, 100k e 130k).
+    assert.deepEqual([...doc.querySelectorAll('#kb-compare tr:first-child td')].map(amount), [4831, 6689, 8480]);
+    assert.deepEqual([...doc.querySelectorAll('[data-expense]')].map(campo => campo.dataset.expense), despesasPadrao);
+    dom.window.close();
+});
+
+test('catálogo do painel tem só os textos do template e os rótulos gerados pelo script', () => {
+    const modelo = new JSDOM(template), m = modelo.window.document;
+    const raiz = m.getElementById('kriens-budget');
+    const usados = new Set([...despesasPadrao, ...rotulosGerados]);
+    const walker = m.createTreeWalker(raiz, 4);
+    let texto;
+    while ((texto = walker.nextNode())) {
+        const chave = texto.nodeValue.trim();
+        if (chave && chave !== '·' && !/^CHF \d+k$/.test(chave)) usados.add(chave);
+    }
+    raiz.querySelectorAll('[aria-label]').forEach(elemento => usados.add(elemento.getAttribute('aria-label')));
+    modelo.window.close();
+    for (const rotulo of rotulosGerados) assert.ok(template.includes(rotulo), rotulo);
+    for (const locale of ['pt-BR', 'it-IT', 'sv-SE']) {
+        assert.deepEqual(new Set(Object.keys(translations[locale])), usados, locale);
+    }
 });
 
 test('site session language initializes the app and toolbar selection updates that session', () => {
