@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { JSDOM } from '../local/node_modules/jsdom/lib/api.js';
 
 import { renderDashboard } from './dashboard-language.mjs';
@@ -23,6 +24,28 @@ function change(w, id, value, event = 'input') {
 }
 function amount(element) {
     return Number(element.textContent.replace(/[^\d-]/g, ''));
+}
+// Termos privados que não podem chegar ao template público. Ficam só como SHA-256 da
+// expressão normalizada (minúsculas, sem acentos, palavras separadas por um espaço),
+// para que o próprio teste não publique a lista. Para incluir um termo, gere o hash
+// da forma normalizada e acrescente-o aqui; a expressão pode ter até 5 palavras.
+const TERMOS_PRIVADOS_SHA256 = new Set([
+    '3c73fac64b334a12d67baf7b5434dd8e7d082619a58a2500618594693bc0e776',
+    '7989e4a0d8282735301cbe56938a72a33f6069847ee79f0eca00e03c99f93cb4',
+    '320ca20f494c7463376b7075c798614e0949f5a658d5ee543e00a2cf5701e8aa'
+]);
+const PALAVRAS_POR_TERMO = 5;
+function termosPrivadosEncontrados(texto) {
+    const palavras = texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+        .split(/[^\p{L}]+/u).filter(Boolean);
+    const achados = new Set();
+    for (let i = 0; i < palavras.length; i++) {
+        for (let n = 1; n <= PALAVRAS_POR_TERMO && i + n <= palavras.length; n++) {
+            const hash = createHash('sha256').update(palavras.slice(i, i + n).join(' ')).digest('hex');
+            if (TERMOS_PRIVADOS_SHA256.has(hash)) achados.add(hash);
+        }
+    }
+    return [...achados];
 }
 test('dashboard renders costs, pie and salary scenarios without remote dependencies', () => {
     const dom = dashboard(), w = dom.window, doc = w.document;
@@ -136,7 +159,7 @@ test('launcher stays hidden, noindex and omitted from public sitemap', () => {
     }
     assert.doesNotMatch(readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8'), /livecostswiss/);
     assert.match(readFileSync(new URL('./index.html', import.meta.url), 'utf8'), /noindex, nofollow/);
-    assert.doesNotMatch(template, /Italy baseline from your figures|Volvo Penta|Turbigo/);
+    assert.deepEqual(termosPrivadosEncontrados(template), []);
     dom.window.close();
 });
 
