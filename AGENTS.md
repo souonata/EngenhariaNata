@@ -163,6 +163,15 @@ npm run build          # build de produção (gera local/dist)
 
 ## 9. Estado atual / handoff  ⟵ ATUALIZE AO FIM DE CADA SESSÃO
 
+- **Contador do homelab (branch `cursor/contador-homelab-ca6d`, 2026-12-27):** o site deixa o
+  GoatCounter e passa a contar em `https://contador.engnata.eu`. As páginas que tinham o script
+  antigo fazem `POST /hit`; a home lê `GET /publico` e mostra visitantes únicos e visitas totais.
+  País, cidade e reset não entram no site público. Se o contador falhar, a home mostra travessão
+  e o restante da página segue. O script clássico `assets/js/contador-hit.js` precisa da cópia no
+  `deploy.yml`. Portal 2.1.7. No navegador, `https://contador.engnata.eu` respondeu sem
+  `Access-Control-Allow-Origin`, então a home local mostrou travessão e o restante da página
+  seguiu. Sem merge e sem deploy nesta fatia.
+
 - **Portal 2.1.4 (2026-12-09)** mantém Casa Suíça, Livecost Swiss e Solution Atlas ocultos
   na grade, inclusive após os toques no dock. Troque `hidden` por `data-app-secreto` para reativar um atalho.
 

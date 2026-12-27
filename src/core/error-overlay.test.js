@@ -39,7 +39,7 @@ describe('global error overlay', () => {
 
     it('ignores blocked third-party scripts', () => {
         const script = dom.window.document.createElement('script');
-        script.src = 'https://gc.zgo.at/count.js';
+        script.src = 'https://contador.engnata.eu/hit';
         dom.window.document.body.appendChild(script);
         script.dispatchEvent(new dom.window.Event('error'));
 
