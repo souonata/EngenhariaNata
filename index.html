@@ -11,7 +11,7 @@
     <!-- Content Security Policy (fallback caso .htaccess não seja aplicado) -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://souonata.goatcounter.com https://*.open-meteo.com https://docs.google.com https://script.google.com; frame-src https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; upgrade-insecure-requests;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://contador.engnata.eu https://*.open-meteo.com https://docs.google.com https://script.google.com; frame-src https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; upgrade-insecure-requests;"
     />
 
     <!-- Favicon -->
@@ -100,7 +100,7 @@
     <!-- Mude ?v=1.0.0 para ?v=1.0.1 quando atualizar o CSS -->
     <link rel="stylesheet" href="assets/css/shared-styles.css?v=2.4.0" />
     <link rel="stylesheet" href="assets/css/dock-global.css?v=1.2.0" />
-    <link rel="stylesheet" href="index-styles.css?v=1.0.9" />
+    <link rel="stylesheet" href="index-styles.css?v=1.1.0" />
 
     <!-- Cortina de boot (anti-piscada): tema + i18n (it->pt) + reordenação dos
          cards rodam DEPOIS do 1º paint, então o site "piscava" 2-3 vezes ao abrir.
@@ -158,27 +158,7 @@
       document.documentElement.classList.add("boot");
     </script>
 
-    <!-- Analytics: GoatCounter (privacy-friendly, LGPD/GDPR-compliant) -->
-    <script>
-      window.goatcounter = window.goatcounter || {};
-      // Permite contar acessos durante desenvolvimento local (localhost).
-      window.goatcounter.allow_local = true;
-      window.goatcounter.scriptLoaded = false;
-      window.goatcounter.scriptBlocked = false;
-      (function () {
-        var gcScript = document.createElement("script");
-        gcScript.async = true;
-        gcScript.src = "https://gc.zgo.at/count.js";
-        gcScript.dataset.goatcounter = "https://souonata.goatcounter.com/count";
-        gcScript.onload = function () {
-          window.goatcounter.scriptLoaded = true;
-        };
-        gcScript.onerror = function () {
-          window.goatcounter.scriptBlocked = true;
-        };
-        document.head.appendChild(gcScript);
-      })();
-    </script>
+    <script src="assets/js/contador-hit.js?v=1.0.0"></script>
     <!-- Rede de seguranca global de erros (ver GUIA_FALHA_CONGELAMENTO.md) -->
     <script src="assets/js/error-overlay.js"></script>
   </head>
@@ -1607,12 +1587,21 @@
                 aria-live="polite"
               >
                 <span class="dock-visitors-label" data-i18n="app-visitantes"
-                  >Visitantes</span
+                  >Visitantes únicos</span
+                >
+                <span
+                  class="visitors-count-led dock-visitors-value js-visitors-unique"
+                  title=""
+                  data-i18n-title="app-visitantes-tooltip"
+                  >—</span
+                >
+                <span class="dock-visitors-label" data-i18n="app-visitas"
+                  >Visitas</span
                 >
                 <span
                   class="visitors-count-led dock-visitors-value js-visitors-count"
                   title=""
-                  data-i18n-title="app-visitantes-tooltip"
+                  data-i18n-title="app-visitas-tooltip"
                   >—</span
                 >
               </span>
@@ -2964,7 +2953,7 @@
     </footer>
 
     <!-- Script Modular -->
-    <script type="module" src="index-script.js?v=1.1.2"></script>
+    <script type="module" src="index-script.js?v=1.1.3"></script>
 
     <!-- Limpeza de legado: remove Service Workers antigos do site, mas PRESERVA o
          do guia offline do BR 12C Niobium (escopo /br12c/). -->

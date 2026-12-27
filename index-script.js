@@ -7,6 +7,7 @@
 
 import { App } from './src/core/app.js';
 import { i18n } from './src/core/i18n.js';
+import { CONTADOR_PUBLICO, lerContagemPublica } from './src/contador-publico.js';
 
 // ============================================
 // VERSÕES DOS APLICATIVOS
@@ -51,6 +52,7 @@ class IndexApp extends App {
         this.intervaloRelogio = null;
         this.versoesApps = { ...versoesAppsPadrao };
         this.totalVisitas = null;
+        this.visitantesUnicos = null;
         this.toquesEasterEgg = [];
         this.janelaToquesEasterEggMs = 6000;
         this.easterEggDesbloqueado = false;
@@ -413,111 +415,45 @@ class IndexApp extends App {
     }
 
     async carregarTotalVisitas() {
-        if (window.goatcounter && window.goatcounter.scriptBlocked) {
-            this.totalVisitas = null;
-            this.renderizarContagemVisitantes();
-            return;
-        }
-
-        // Primeiro tenta via API oficial do count.js (visit_count), conforme docs.
-        const totalViaVisitCount = await this.carregarTotalVisitasViaVisitCount();
-        if (Number.isFinite(totalViaVisitCount)) {
-            this.totalVisitas = totalViaVisitCount;
-            this.renderizarContagemVisitantes();
-            return;
-        }
-
-        if (window.goatcounter && window.goatcounter.scriptBlocked) {
-            this.totalVisitas = null;
-            this.renderizarContagemVisitantes();
-            return;
-        }
-
-        // Fallback para endpoint JSON direto (mantem compatibilidade).
+        this.visitantesUnicos = null;
+        this.totalVisitas = null;
         try {
-            const resposta = await fetch('https://souonata.goatcounter.com/counter/TOTAL.json', {
+            if (window.engnataContadorHit) {
+                await window.engnataContadorHit;
+            }
+            const resposta = await fetch(CONTADOR_PUBLICO, {
                 cache: 'no-store'
             });
             if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
-            const dados = await resposta.json();
-            // GoatCounter retorna count como string formatada ("1,234"). Extrai apenas dígitos.
-            const raw = dados && dados.count != null ? String(dados.count).replace(/[^\d]/g, '') : '';
-            const n = raw.length > 0 ? parseInt(raw, 10) : NaN;
-            this.totalVisitas = Number.isFinite(n) ? n : null;
+            const contagem = lerContagemPublica(await resposta.json());
+            if (contagem) {
+                this.visitantesUnicos = contagem.unicos;
+                this.totalVisitas = contagem.totais;
+            }
         } catch (_erro) {
+            this.visitantesUnicos = null;
             this.totalVisitas = null;
         }
         this.renderizarContagemVisitantes();
     }
 
-    async carregarTotalVisitasViaVisitCount() {
-        const carregou = await this.aguardarVisitCountDisponivel(5000);
-        if (!carregou) return null;
-
-        const idContainer = `gc-total-tmp-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
-        const container = document.createElement('div');
-        container.id = idContainer;
-        container.style.display = 'none';
-        container.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(container);
-
-        try {
-            window.goatcounter.visit_count({
-                append: `#${idContainer}`,
-                path: 'TOTAL',
-                type: 'html',
-                no_branding: true
-            });
-
-            // Aguarda o count.js renderizar o HTML do contador no container oculto.
-            await this.esperar(350);
-
-            const texto = (container.textContent || '').trim();
-            const apenasDigitos = texto.replace(/[^\d]/g, '');
-            if (!apenasDigitos) return null;
-
-            const numero = parseInt(apenasDigitos, 10);
-            return Number.isFinite(numero) ? numero : null;
-        } catch (_erro) {
-            return null;
-        } finally {
-            container.remove();
-        }
-    }
-
-    async aguardarVisitCountDisponivel(timeoutMs = 5000) {
-        const inicio = Date.now();
-        while (Date.now() - inicio < timeoutMs) {
-            if (window.goatcounter && window.goatcounter.scriptBlocked) {
-                return false;
-            }
-            if (
-                window.goatcounter &&
-                typeof window.goatcounter.visit_count === 'function'
-            ) {
-                return true;
-            }
-            await this.esperar(100);
-        }
-        return false;
-    }
-
-    esperar(ms) {
-        return new Promise(resolve => {
-            setTimeout(resolve, ms);
-        });
-    }
-
     renderizarContagemVisitantes() {
-        const elementosContagem = document.querySelectorAll('.js-visitors-count');
-        if (!elementosContagem.length) return;
+        const unicos = document.querySelectorAll('.js-visitors-unique');
+        const totais = document.querySelectorAll('.js-visitors-count');
+        if (!unicos.length && !totais.length) return;
 
-        const texto = this.totalVisitas == null
+        const textoUnicos = this.visitantesUnicos == null
+            ? '—'
+            : this.formatarNumeroVisitantes(this.visitantesUnicos);
+        const textoTotais = this.totalVisitas == null
             ? '—'
             : this.formatarNumeroVisitantes(this.totalVisitas);
 
-        elementosContagem.forEach((elementoContagem) => {
-            elementoContagem.textContent = texto;
+        unicos.forEach((elemento) => {
+            elemento.textContent = textoUnicos;
+        });
+        totais.forEach((elemento) => {
+            elemento.textContent = textoTotais;
         });
 
         this.prepararDockEasterEgg();
